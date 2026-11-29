@@ -192,6 +192,13 @@
           .tier-pop-tag { display:inline-block; font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:#fff; background:var(--clay); border-radius:999px; padding:.2rem .6rem; font-weight:800; margin-bottom:.5rem; }
           .tier-new { font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; color:var(--sage-deep); font-weight:800; border:1px solid var(--sage-deep); border-radius:999px; padding:.12rem .48rem; vertical-align:middle; margin-left:.4rem; }
           .tier-where { font-size:.85rem; color:var(--ink); background:var(--paper-2); border:1px solid var(--line); border-radius:8px; padding:.5rem .7rem; margin:.15rem 0 .95rem; line-height:1.5; }
+          .why-card { display:flex; align-items:center; gap:.9rem; margin:1rem 0 .2rem; padding:1rem 1.15rem; background:#FFF4E8; border:2px solid var(--clay); border-radius:12px; text-decoration:none; color:var(--ink); box-shadow:0 6px 18px -10px rgba(194,91,58,.55); transition:transform .16s ease, box-shadow .16s ease; }
+          .why-card:hover, .why-card:focus-visible { transform:translateY(-2px); box-shadow:0 12px 26px -12px rgba(194,91,58,.65); }
+          .why-ico { font-size:1.7rem; flex:none; }
+          .why-txt { flex:1; font-size:1rem; line-height:1.45; }
+          .why-txt strong { color:var(--clay-deep); font-size:1.08rem; }
+          .why-go { flex:none; background:var(--clay); color:#fff; font-weight:800; font-size:.92rem; padding:.6rem 1rem; border-radius:8px; white-space:nowrap; }
+          @media (max-width:560px) { .why-card { flex-wrap:wrap; } .why-go { width:100%; text-align:center; } }
           .checkin { font-size:.86rem; color:var(--sage-deep); background:#EDF3ED; border:1px solid #CFE0CF; border-radius:8px; padding:.45rem .7rem; margin:.2rem 0 .9rem; line-height:1.5; }
           .checkin strong { color:var(--sage-deep); }
           .tier-where b { display:block; color:var(--bay-deep); text-transform:uppercase; letter-spacing:.07em; font-size:.68rem; margin-bottom:.15rem; }
@@ -212,7 +219,11 @@
             <a class="tier-cta sample-cta" href="premium-example.html" target="_blank" rel="noopener">&#128064;&nbsp;See a live sample &rarr;</a>
           </div>
           <p style="color:var(--ink-soft); font-size:.86rem; margin:.65rem 0 0;">We build this one with you, so it starts with a quick call, no online checkout. Take a real Premium page for a spin first, this is exactly what yours would look like.</p>
-          <p style="font-size:.9rem; margin:.55rem 0 0;"><a href="premium-business-page.html" style="color:var(--clay-deep); font-weight:700;">Already have a website? Why Premium still helps, and won't compete with it &rarr;</a></p>
+          <a class="why-card" href="premium-business-page.html">
+            <span class="why-ico" aria-hidden="true">&#128161;</span>
+            <span class="why-txt"><strong>Already have a website?</strong> Here's why Premium still helps, and why it won't compete with your site. Real Google rankings inside.</span>
+            <span class="why-go">Read it &rarr;</span>
+          </a>
           <p style="color:var(--ink); font-weight:700; font-size:.86rem; margin:.75rem 0 0;">See a sample for your kind of business:</p>
           <div class="sample-types"><a href="premium-example.html" target="_blank" rel="noopener">Café</a><a href="premium-example-restaurant.html" target="_blank" rel="noopener">Restaurant</a><a href="premium-example-bar.html" target="_blank" rel="noopener">Bar</a><a href="premium-example-salon.html" target="_blank" rel="noopener">Salon</a><a href="premium-example-services.html" target="_blank" rel="noopener">Barber</a><a href="premium-example-wellness.html" target="_blank" rel="noopener">Spa &amp; wellness</a><a href="premium-example-fitness.html" target="_blank" rel="noopener">Fitness</a><a href="premium-example-dental.html" target="_blank" rel="noopener">Dental</a><a href="premium-example-pets.html" target="_blank" rel="noopener">Pet care</a><a href="premium-example-auto.html" target="_blank" rel="noopener">Auto</a><a href="premium-example-trades.html" target="_blank" rel="noopener">Home services</a><a href="premium-example-professional.html" target="_blank" rel="noopener">Professional</a></div>
           <p style="color:var(--sage-deep); font-weight:700; font-size:.85rem; margin:.55rem 0 0;">&#9733; Setup waived: we waive the $199 setup for 3 new Premium businesses each month.</p>
