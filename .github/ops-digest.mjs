@@ -27,6 +27,7 @@ const SECTIONS = [
   { label: 'this-weekend-freshness', heading: 'Homepage "This Weekend" lead' },
   { label: 'local-buzz-freshness', heading: 'Local Buzz needs events' },
   { label: 'events-freshness', heading: 'Events page: missing or running thin' },
+  { label: 'premium-rankings', heading: 'Premium article: rankings to refresh (quarterly)' },
 ];
 
 async function openIssues(label) {
@@ -40,7 +41,7 @@ async function openIssues(label) {
     const arr = await r.json();
     return (Array.isArray(arr) ? arr : [])
       .filter((i) => !i.pull_request)
-      .map((i) => ({ number: i.number, title: i.title, url: i.html_url, created: i.created_at }));
+      .map((i) => ({ number: i.number, title: i.title, url: i.html_url, created: i.created_at, updated: i.updated_at, body: i.body || '' }));
   } catch { return []; }
 }
 
@@ -48,7 +49,7 @@ function fmtDate(iso) {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' });
 }
 
-function buildDigest(found) {
+function buildDigest(found, scoreboard = []) {
   const total = found.reduce((n, s) => n + s.issues.length, 0);
   const L = [];
   L.push('Hi Jason,', '');
@@ -65,6 +66,15 @@ function buildDigest(found) {
     } else {
       L.push('- Nothing flagged this week.');
     }
+    L.push('');
+  }
+
+  // Monthly scoreboard (site-scoreboard.yml, on the 4th): printed in full the first Monday
+  // after it refreshes, then left out until next month so it isn't repeated every week.
+  const board = scoreboard[0];
+  if (board && Date.now() - Date.parse(board.updated) < 8 * 86400000) {
+    L.push(`## ${board.title}`);
+    L.push(board.body);
     L.push('');
   }
 
@@ -87,7 +97,8 @@ function buildDigest(found) {
 const found = [];
 for (const s of SECTIONS) found.push({ ...s, issues: await openIssues(s.label) });
 
-const { subject, body } = buildDigest(found);
+const scoreboard = await openIssues('site-scoreboard');
+const { subject, body } = buildDigest(found, scoreboard);
 const total = found.reduce((n, s) => n + s.issues.length, 0);
 console.log(`Ops digest assembled: ${total} flagged item(s) across ${SECTIONS.length} scans.`);
 

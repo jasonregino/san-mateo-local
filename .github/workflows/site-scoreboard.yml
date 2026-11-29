@@ -1,0 +1,46 @@
+name: Site scoreboard (monthly) + Premium rankings (quarterly)
+
+# Runs on GitHub's servers on the 4th of each month (Search Console data lags ~3 days).
+# Writes last month's visitors / Google search / newsletter numbers into ONE issue labeled
+# site-scoreboard, which the Monday Ops Digest prints in full. In Jan, Apr, Jul and Oct it
+# also checks the searches in the Premium article's rankings table (issue: premium-rankings).
+# Read-only: it NEVER edits the site.
+# Auth: Workload Identity Federation. No key file exists; Google only trusts this repo.
+
+on:
+  schedule:
+    - cron: '30 15 4 * *'   # 4th of each month, 15:30 UTC (~8:30am Pacific)
+  workflow_dispatch:
+    inputs:
+      force_quarterly:
+        description: 'Also run the Premium rankings check now (1 = yes)'
+        required: false
+        default: '0'
+
+permissions:
+  contents: read
+  issues: write
+  id-token: write
+
+jobs:
+  scoreboard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/916326327666/locations/global/workloadIdentityPools/github/providers/san-mateo-local
+          service_account: sml-ga4-reader@project-904c9dfe-0f36-4746-892.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/webmasters.readonly
+      - name: Build scoreboard
+        env:
+          GOOGLE_TOKEN: ${{ steps.auth.outputs.access_token }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          FORCE_QUARTERLY: ${{ github.event.inputs.force_quarterly }}
+        run: node .github/site-scoreboard.mjs
