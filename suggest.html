@@ -107,6 +107,10 @@
             <option>Best Mechanics</option>
             <option>Best Mexican Food</option>
             <option>Best Date Night</option>
+            <option>Best Plumbers</option>
+            <option>Best Handymen</option>
+            <option>Best Hair Stylists</option>
+            <option>Best Nail Salons</option>
             <option>Something else</option>
           </select>
         </div>
@@ -188,6 +192,7 @@
         // Topic-tag the email subject so submissions filter/sort cleanly in the inbox.
         var topic = (document.getElementById('topic') || {}).value || 'General';
         data.set('subject', 'Best Of Submission: ' + topic);
+        try { if (window.gtag) gtag('event', 'bestof_vote', { topic: topic }); } catch (e) {}
         try {
           var res = await fetch('https://api.web3forms.com/submit', { method:'POST', body:data });
           var j = await res.json();
@@ -200,6 +205,23 @@
           box.textContent = "That didn't go through. Try again, or email your pick to hello@sanmateolocal.com.";
         }
       });
+    })();
+  </script>
+  <script>
+    // Preselect the topic from the link (?topic=burrito picks "Best Burritos"), so a vote link on
+    // a guide or the homepage drops people straight into the right list.
+    (function () {
+      try {
+        var t = (new URLSearchParams(location.search).get('topic') || '').toLowerCase();
+        var sel = document.getElementById('topic'); if (!t || !sel) return;
+        var first = t.split(/[\s&]+/)[0];
+        var tries = [t].concat(first.length > 2 ? [first] : []);
+        for (var k = 0; k < tries.length; k++) {
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value && sel.options[i].text.toLowerCase().indexOf(tries[k]) >= 0) { sel.selectedIndex = i; return; }
+          }
+        }
+      } catch (e) {}
     })();
   </script>
 </body>
