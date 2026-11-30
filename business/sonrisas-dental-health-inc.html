@@ -40,6 +40,9 @@
     .masthead-nav a:hover { color:var(--teal-deep); }
     .masthead-nav .sub { color:var(--teal-deep); font-weight:700; }
     @media (max-width:880px){ .masthead-nav { display:none; } html { font-size:17px; } }
+    .mast-biz { display:none; }
+    @media (max-width:880px){ .mast-biz { display:inline-block; flex:none; white-space:nowrap; font-size:0.7rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--teal-deep); border:1.5px solid var(--teal-deep); border-radius:999px; padding:0.45rem 0.8rem; } }
+    @media (max-width:420px){ .masthead-top { padding:0.8rem 1rem; gap:0.6rem; } .brand-name { font-size:1.35rem; } }
     .hero { position:relative; overflow:hidden; background:linear-gradient(135deg, var(--teal-deep) 0%, var(--teal) 55%, var(--sage) 100%); border-bottom:1.5px solid var(--ink); }
     .hero::after { content:''; position:absolute; right:-70px; top:-70px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle, rgba(255,255,255,.15), transparent 70%); pointer-events:none; }
     .hero-inner { position:relative; max-width:44rem; margin:0 auto; padding:1.2rem 1.5rem 1.8rem; z-index:1; }
@@ -146,6 +149,7 @@
         <a href="/events.html">Events Around Town</a>
         <a href="/guides.html">Guides</a>
       </nav>
+      <a class="mast-biz" href="/for-business-owners.html">For Businesses</a>
     </div>
   </header>
   <div class="hero">
