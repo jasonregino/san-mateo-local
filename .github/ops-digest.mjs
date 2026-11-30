@@ -50,6 +50,16 @@ function fmtDate(iso) {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' });
 }
 
+function guidesThisMonth() {
+  try {
+    const list = JSON.parse(readFileSync('.github/guides-index.json', 'utf8'));
+    const ym = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date()).slice(0, 7);
+    const mine = list.filter((p) => /^(best of|guide)$/i.test(p.kicker || '') && (p.date || '').startsWith(ym));
+    const month = new Date(ym + '-15T12:00:00Z').toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
+    return { count: mine.length, month, names: mine.map((p) => p.slug) };
+  } catch { return null; }
+}
+
 function wordSearchWeeksLeft() {
   try {
     const js = readFileSync('wordsearch-bank.js', 'utf8');
@@ -86,6 +96,14 @@ function buildDigest(found, scoreboard = []) {
     L.push(`## ${board.title}`);
     L.push(board.body);
     L.push('');
+  }
+
+  // Local guides pace (Jason, 2026-11-29): 2 new Best Of / Guide pages a month. Counts from
+  // .github/guides-index.json, which build-blog.mjs writes on every build.
+  const g = guidesThisMonth();
+  if (g) {
+    L.push('## Local guides this month');
+    L.push(`- ${g.count} of 2 new guides so far in ${g.month}${g.count ? ` (${g.names.join(', ')})` : ''}.${g.count < 2 ? ' Tell Code "next local guide" to start one. The topic queue is in SML_OPERATIONS_CADENCE.md.' : ' On pace.'}`, '');
   }
 
   // Word search bank (wordsearch-bank.js): warn when fewer than 3 future puzzles are queued.
