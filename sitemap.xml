@@ -23,7 +23,9 @@
   <url><loc>https://sanmateolocal.com/fashion-island.html</loc><lastmod>2026-07-06</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://sanmateolocal.com/photos.html</loc><lastmod>2026-10-10</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <!-- BLOG:START -->
-  <url><loc>https://sanmateolocal.com/guides.html</loc><lastmod>2026-11-24</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sanmateolocal.com/guides.html</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sanmateolocal.com/best-tacos-in-san-mateo.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://sanmateolocal.com/best-burritos-in-san-mateo.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sanmateolocal.com/this-weekend.html</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sanmateolocal.com/best-playgrounds-in-san-mateo.html</loc><lastmod>2026-11-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sanmateolocal.com/hillsdale-mall-redevelopment-environmental-review.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -42,7 +44,6 @@
   <url><loc>https://sanmateolocal.com/best-dog-parks-in-san-mateo.html</loc><lastmod>2026-08-21</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sanmateolocal.com/best-mechanics-in-san-mateo.html</loc><lastmod>2026-08-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sanmateolocal.com/best-burgers-in-san-mateo.html</loc><lastmod>2026-08-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://sanmateolocal.com/best-burritos-in-san-mateo.html</loc><lastmod>2026-08-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sanmateolocal.com/aldos-pizza-san-mateo.html</loc><lastmod>2026-08-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sanmateolocal.com/perfect-summer-saturday-san-mateo.html</loc><lastmod>2026-07-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sanmateolocal.com/san-mateo-citywide-yard-sale-2026.html</loc><lastmod>2026-07-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -52,7 +53,6 @@
   <url><loc>https://sanmateolocal.com/best-sushi-in-san-mateo.html</loc><lastmod>2026-07-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sanmateolocal.com/best-happy-hour-in-san-mateo.html</loc><lastmod>2026-07-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sanmateolocal.com/best-of-25th-avenue-san-mateo.html</loc><lastmod>2026-07-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://sanmateolocal.com/best-tacos-in-san-mateo.html</loc><lastmod>2026-07-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sanmateolocal.com/best-pizza-in-san-mateo.html</loc><lastmod>2026-07-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sanmateolocal.com/best-of-downtown-san-mateo.html</loc><lastmod>2026-07-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://sanmateolocal.com/best-of-bay-meadows-san-mateo.html</loc><lastmod>2026-07-02</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -74,6 +74,12 @@
   <url><loc>https://sanmateolocal.com/west-san-mateo.html</loc><lastmod>2026-07-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://sanmateolocal.com/sunnybrae.html</loc><lastmod>2026-07-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://sanmateolocal.com/crystal-springs.html</loc><lastmod>2026-07-05</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sanmateolocal.com/shopping-centers-in-san-mateo.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sanmateolocal.com/hillsdale-shopping-center.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sanmateolocal.com/laurelwood-shopping-center.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sanmateolocal.com/crystal-springs-shopping-center.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sanmateolocal.com/bridgepointe-shopping-center.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sanmateolocal.com/borel-square-san-mateo.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <!-- NEIGHBORHOODS:END -->
   <url><loc>https://sanmateolocal.com/local-buzz.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://sanmateolocal.com/open-late-in-san-mateo.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
