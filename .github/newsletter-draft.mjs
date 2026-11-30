@@ -233,13 +233,15 @@ function buildBody({ posts, events, news, council, buzz = [], openings = [], ws 
     L.push('');
   }
   if (!news.length && !council.length && !events.length && !posts.length && !buzz.length && !openings.length) {
-    L.push('Light week, nothing major to flag. Back next Friday.', '');
+    L.push('Light week, nothing major to flag. Back next Thursday.', '');
   }
 
   if (ws) {
     L.push(`## This week's word search: ${ws.title}`);
     L.push(`${ws.intro ? ws.intro + ' ' : ''}[Play it](${SITE}/wordsearch.html).`, '');
   }
+  // The sign-up gift, in every issue: Buttondown's free plan can't send a custom welcome email.
+  L.push(`New here? [Grab your free San Mateo Puzzle Pack](${SITE}/downloads/san-mateo-puzzle-pack.pdf), three printable word searches with answer keys.`, '');
   L.push('## Think you know your hometown?');
   L.push(`Twenty questions, no Googling. [Take the quiz](${SITE}/quiz.html).`, '');
   L.push("That's the week. Thanks for reading, and feel free to reply anytime. I read every one.", '');
