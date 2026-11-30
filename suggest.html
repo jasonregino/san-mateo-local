@@ -95,22 +95,66 @@
           <label class="fld" for="topic">Which Best Of are you helping with?</label>
           <select id="topic" name="topic" required>
             <option value="" disabled selected>Pick a topic</option>
-            <option>Best Burgers</option>
-            <option>Best Burritos</option>
-            <option>Best Tacos</option>
-            <option>Best Breakfast</option>
-            <option>Best Pizza</option>
-            <option>Best Coffee</option>
-            <option>Best Ramen</option>
-            <option>Best Sushi</option>
-            <option>Best Happy Hour</option>
-            <option>Best Mechanics</option>
-            <option>Best Mexican Food</option>
-            <option>Best Date Night</option>
-            <option>Best Plumbers</option>
-            <option>Best Handymen</option>
-            <option>Best Hair Stylists</option>
-            <option>Best Nail Salons</option>
+            <optgroup label="Eat &amp; Drink">
+              <option>Best Burgers</option>
+              <option>Best Burritos</option>
+              <option>Best Tacos</option>
+              <option>Best Taco Trucks</option>
+              <option>Best Pizza</option>
+              <option>Best Breakfast &amp; Brunch</option>
+              <option>Best Coffee</option>
+              <option>Best Bakeries</option>
+              <option>Best Desserts &amp; Ice Cream</option>
+              <option>Best Boba</option>
+              <option>Best Ramen</option>
+              <option>Best Sushi</option>
+              <option>Best Mexican Food</option>
+              <option>Best Chinese Food</option>
+              <option>Best Korean Food</option>
+              <option>Best Happy Hour</option>
+              <option>Best Cocktail Bars</option>
+              <option>Best Wine Bars</option>
+              <option>Best Date Night</option>
+              <option>Best Dinner Downtown</option>
+            </optgroup>
+            <optgroup label="Things to Do">
+              <option>Best Parks</option>
+              <option>Best Playgrounds</option>
+              <option>Best Dog Parks</option>
+              <option>Best Kids &amp; Family Activities</option>
+              <option>Best Classes &amp; Lessons</option>
+              <option>Best Farmers Markets</option>
+            </optgroup>
+            <optgroup label="Shopping">
+              <option>Best Local Shops</option>
+              <option>Best Grocery Stores &amp; Markets</option>
+              <option>Best Gift Shops</option>
+            </optgroup>
+            <optgroup label="Services">
+              <option>Best Mechanics</option>
+              <option>Best Hair Salons</option>
+              <option>Best Barbers</option>
+              <option>Best Nail Salons</option>
+              <option>Best Dentists</option>
+              <option>Best Massage</option>
+              <option>Best Gyms</option>
+              <option>Best Pilates</option>
+              <option>Best Day Spas</option>
+              <option>Best Med Spas</option>
+              <option>Best Chiropractors</option>
+              <option>Best Dry Cleaners</option>
+              <option>Best Pet Groomers</option>
+              <option>Best Veterinarians</option>
+            </optgroup>
+            <optgroup label="Home Services">
+              <option>Best Plumbers</option>
+              <option>Best Handymen</option>
+              <option>Best Electricians</option>
+              <option>Best Roofers</option>
+              <option>Best Painters</option>
+              <option>Best Landscapers</option>
+              <option>Best House Cleaners</option>
+            </optgroup>
             <option>Something else</option>
           </select>
         </div>
@@ -169,6 +213,8 @@
     </div>
   </div>
 
+  <div data-sml-news="vote"></div>
+  <script src="/newsletter.js" defer></script>
   <footer>
     <div class="wrap">
       <div class="fnav">
