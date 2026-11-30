@@ -138,7 +138,7 @@
       .menu-btn { display: inline-flex; }
       .masthead.nav-open { background: var(--paper); border-bottom-color: var(--ink); }
       .masthead.nav-open .brand-name { color: var(--ink); }
-      .masthead.nav-open .mobile-nav { display: flex; flex-direction: column; padding: 0.2rem 1.5rem 0.9rem; }
+      .masthead.nav-open .mobile-nav { max-height:calc(100vh - 4.5rem); max-height:calc(100dvh - 4.5rem); overflow-y:auto; overscroll-behavior:contain; display: flex; flex-direction: column; padding: 0.2rem 1.5rem 0.9rem; }
       .mobile-nav a { padding: 0.85rem 0.2rem; font-size: 1.05rem; font-weight: 600; color: var(--ink); border-top: 1px solid var(--line-soft); }
       .mobile-nav a:first-child { border-top: none; }
       .mobile-nav a.sub { color: var(--bay); }

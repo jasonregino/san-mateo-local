@@ -48,7 +48,7 @@
   .menu-btn { display:none; background:none; border:1.5px solid var(--line); border-radius:8px; width:38px; height:38px; cursor:pointer; color:var(--ink); align-items:center; justify-content:center; padding:0; flex:none; }
   .menu-btn svg { width:20px; height:20px; }
   .mobile-nav { display:none; }
-  @media (max-width:880px){ .masthead-nav { display:none; } html { font-size:17px; } .menu-btn { display:inline-flex; } .masthead.nav-open .mobile-nav { display:flex; flex-direction:column; padding:0.2rem 1.5rem 0.9rem; } .mobile-nav a { padding:0.85rem 0.2rem; font-size:1.12rem; font-weight:600; color:var(--ink); border-top:1px solid var(--line-soft); } .mobile-nav a:first-child { border-top:none; } .mobile-nav a.sub { color:var(--bay-deep); } }
+  @media (max-width:880px){ .masthead-nav { display:none; } html { font-size:17px; } .menu-btn { display:inline-flex; } .masthead.nav-open .mobile-nav { max-height:calc(100vh - 11rem); max-height:calc(100dvh - 11rem); overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; padding:0.2rem 1.5rem 0.9rem; } .mobile-nav a { padding:0.85rem 0.2rem; font-size:1.12rem; font-weight:600; color:var(--ink); border-top:1px solid var(--line-soft); } .mobile-nav a:first-child { border-top:none; } .mobile-nav a.sub { color:var(--bay-deep); } }
   /* lively hero */
   .buzz-hero { background:linear-gradient(rgba(24,17,12,.55),rgba(24,17,12,.62)), url('/images/sml-downtown-life.jpg'); background-size:cover; background-position:center; color:#fff; padding:4.2rem 0 3.8rem; text-align:center; position:relative; overflow:hidden; }
   .buzz-hero .emoji-row { display:flex; justify-content:center; gap:1.4rem; opacity:0.92; margin-bottom:1rem; color:#fff; }
