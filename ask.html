@@ -152,6 +152,7 @@
     bubble('bot', "Hi! I'm your San Mateo Local guide. Looking for a place to eat, a local service, or something to do? Tell me what you need.");
 
     var busy = false;
+    var nudged = false;
     async function ask(text){
       text = (text || '').trim();
       if (busy || !text) return;
@@ -173,6 +174,11 @@
         var reply = data.reply || data.error || "Sorry, I had trouble there. Try asking again.";
         bubble('bot', reply);
         if (data.reply) messages.push({ role: 'assistant', content: data.reply });
+        // One gentle newsletter nudge per visit, after the second real answer (never a pop-up).
+        if (data.reply && !nudged && messages.filter(function (m) { return m.role === 'assistant'; }).length === 2) {
+          nudged = true;
+          bubble('bot', "By the way, if you like finding spots like these, the free San Mateo Local newsletter has new openings and the weekend's best picks every Thursday. [Sign up here](/index.html#newsletter) and you'll get a free printable puzzle pack too.");
+        }
       } catch (e) {
         typing.remove();
         bubble('bot', "Sorry, I couldn't reach the guide just now. Try again in a moment.");
