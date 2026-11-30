@@ -106,6 +106,16 @@
       "permanent": true
     },
     {
+      "source": "/business/marina-food-market.html",
+      "destination": "/business/hashi-market.html",
+      "permanent": true
+    },
+    {
+      "source": "/business/visible-changes-salon-and-day-spa-san-mateo.html",
+      "destination": "/local-services.html",
+      "permanent": true
+    },
+    {
       "source": "/business/art-academia.html",
       "destination": "/things-to-do.html",
       "permanent": true
