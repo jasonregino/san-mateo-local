@@ -187,12 +187,22 @@ function newOpenings(cards) {
   return cards.filter(c => /new opening|now open|grand opening/i.test(c.type) && c.added && c.added.getTime() >= cutoff).slice(0, 4);
 }
 
-// This week's word search (wordsearch.html carries the puzzle as JSON with "title"/"intro").
+// This week's word search, from the dated bank in wordsearch-bank.js (same rule the page uses):
+// the site shows the newest puzzle whose early date was 7+ days ago; subscribers get the newest
+// whose early date has passed, a week before the site does.
 function wordSearch() {
-  let html;
-  try { html = readFileSync('wordsearch.html', 'utf8'); } catch { return null; }
-  const t = html.match(/"title":\s*"([^"]+)"/), i = html.match(/"intro":\s*"([^"]+)"/);
-  return t ? { title: decodeEntities(t[1]), intro: i ? decodeEntities(i[1]) : '' } : null;
+  let bank;
+  try {
+    const js = readFileSync('wordsearch-bank.js', 'utf8');
+    bank = JSON.parse(js.slice(js.indexOf('['), js.lastIndexOf(']') + 1));
+  } catch { return null; }
+  const day = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(d);
+  const plus7 = (s) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 7); return d.toISOString().slice(0, 10); };
+  const today = day(new Date());
+  let pub = null, early = null;
+  for (const p of bank) { if (plus7(p.early) <= today) pub = p; if (p.early <= today) early = p; }
+  if (!pub) return null;
+  return { title: pub.title, intro: pub.intro, early: early && early !== pub ? { title: early.title, intro: early.intro } : null };
 }
 
 // --- Assemble the issue in the proven format (## headings, never bold) --------------
@@ -239,6 +249,10 @@ function buildBody({ posts, events, news, council, buzz = [], openings = [], ws 
   if (ws) {
     L.push(`## This week's word search: ${ws.title}`);
     L.push(`${ws.intro ? ws.intro + ' ' : ''}[Play it](${SITE}/wordsearch.html).`, '');
+    if (ws.early) {
+      L.push(`## Subscriber early edition: ${ws.early.title}`);
+      L.push(`You get next week's puzzle a week before everyone else. ${ws.early.intro} [Play it early](${SITE}/wordsearch.html?early=1).`, '');
+    }
   }
   // The sign-up gift, in every issue: Buttondown's free plan can't send a custom welcome email.
   L.push(`New here? [Grab your free San Mateo Puzzle Pack](${SITE}/downloads/san-mateo-puzzle-pack.pdf), three printable word searches with answer keys.`, '');

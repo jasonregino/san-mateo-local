@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // Weekly Ops Digest — runs in GitHub Actions (.github/workflows/ops-digest.yml).
 //
 // Every Monday morning, after the three scans have run, this collects what they found
@@ -49,6 +50,15 @@ function fmtDate(iso) {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' });
 }
 
+function wordSearchWeeksLeft() {
+  try {
+    const js = readFileSync('wordsearch-bank.js', 'utf8');
+    const bank = JSON.parse(js.slice(js.indexOf('['), js.lastIndexOf(']') + 1));
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+    return bank.filter((p) => p.early > today).length;
+  } catch { return null; }
+}
+
 function buildDigest(found, scoreboard = []) {
   const total = found.reduce((n, s) => n + s.issues.length, 0);
   const L = [];
@@ -78,10 +88,17 @@ function buildDigest(found, scoreboard = []) {
     L.push('');
   }
 
+  // Word search bank (wordsearch-bank.js): warn when fewer than 3 future puzzles are queued.
+  const ws = wordSearchWeeksLeft();
+  if (ws !== null && ws < 3) {
+    L.push('## Word search bank is running low');
+    L.push(`- Only ${ws} new puzzle${ws === 1 ? '' : 's'} left in the queue. Tell Code "make more word searches" so subscribers keep getting one early every Thursday.`, '');
+  }
+
   L.push('## Your weekly to-do');
   L.push('- Review and approve any new businesses flagged above');
   L.push('- Write the new "This Weekend" homepage lead if it was flagged as stale');
-  L.push('- Thursday: review the newsletter preview and click Send if it looks good');
+  L.push('- Thursday: review the newsletter preview and click Send if it looks good. Keep the subscriber early-edition word search and the free puzzle pack line in it');
   L.push('- Review any community Best-Of submissions in the suggest.html queue');
   L.push('');
 

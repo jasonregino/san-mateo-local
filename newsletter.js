@@ -10,7 +10,7 @@
     events:  { h: 'Get what’s happening, every Thursday.', p: 'Events, new openings and the weekend’s best picks in one short email. Free.' },
     hood:    { h: 'Know San Mateo like a local.', p: 'New spots, the weekend’s best picks, and a local story or two, every Thursday. Free.' },
     biz:     { h: 'Get San Mateo’s new spots first.', p: 'New openings and the weekend’s best picks, every Thursday. Free.' },
-    puzzle:  { h: 'Want three more to print?', p: 'Join the free Thursday newsletter and get the San Mateo Puzzle Pack: three printable word searches, including a neighborhoods puzzle that’s only in the pack.' }
+    puzzle:  { h: 'Get next week’s puzzle now.', p: 'Newsletter subscribers get each new San Mateo word search a week before everyone else, plus the free San Mateo Puzzle Pack: three printable puzzles, including one that’s only in the pack.' }
   };
   // The sign-up gift. Built by scripts/make-puzzle-pack.py.
   var PACK = '/downloads/san-mateo-puzzle-pack.pdf';
@@ -55,7 +55,7 @@
     box.className = 'sml-news' + (kind === 'biz' ? ' compact' : '');
     box.setAttribute('aria-label', 'San Mateo Local newsletter');
     box.innerHTML = '<span class="k">The San Mateo Local newsletter</span><h2></h2><p></p>'
-      + (kind === 'puzzle' ? '' : '<p class="gift">Free when you join: <b>the San Mateo Puzzle Pack</b>, three printable word searches.</p>')
+      + (kind === 'puzzle' ? '' : '<p class="gift">Free when you join: <b>the San Mateo Puzzle Pack</b>, plus each new word search a week before everyone else.</p>')
       + '<form action="https://buttondown.com/api/emails/embed-subscribe/sanmateolocal" method="post" target="_blank">'
       + '<input type="email" name="email" placeholder="you@email.com" required aria-label="Email address" autocomplete="email">'
       + '<button type="submit">Get it free</button></form>'
