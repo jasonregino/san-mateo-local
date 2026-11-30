@@ -1,0 +1,37 @@
+name: Search opportunities (on demand)
+
+# Pulls the last 90 days of Search Console data (search + page) so Code can find the searches
+# where a page is close to the top. Read-only. Run it from the Actions tab; the data is saved
+# as the "search-data" artifact.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/916326327666/locations/global/workloadIdentityPools/github/providers/san-mateo-local
+          service_account: sml-ga4-reader@project-904c9dfe-0f36-4746-892.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+      - name: Pull Search Console data
+        env:
+          GOOGLE_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: node .github/search-opportunities.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: search-data
+          path: search-data.json
+          retention-days: 14
