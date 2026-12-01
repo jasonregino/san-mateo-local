@@ -95,7 +95,7 @@
 
   <div class="wrap">
     <div class="card">
-      <div class="kick">&#10022; This week's San Mateo word search</div>
+      <div class="kick" id="wsKick">&#10022; This week's San Mateo word search</div>
       <h1 id="title"></h1>
       <p class="lede" id="intro"></p>
       <p class="early-note" id="earlyNote" hidden></p>
@@ -121,6 +121,27 @@
     </div>
   </div>
 
+  <section class="ws-past" id="pastPuzzles" hidden style="max-width:44rem;margin:1.5rem auto 0;padding:0 1.25rem;">
+    <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.6rem;margin:0 0 .5rem;">Past puzzles</h2>
+    <p style="margin:0 0 .7rem;color:var(--ink-soft);">Missed one? Every earlier San Mateo word search is still here to play.</p>
+    <ul id="pastList" style="list-style:none;padding:0;margin:0;display:grid;gap:.45rem;"></ul>
+  </section>
+  <script>
+  document.addEventListener('DOMContentLoaded', function(){
+    try {
+      var bank = window.SML_WS_BANK || [], today = wsDay(new Date()), cur = PUZZLE && PUZZLE.id, ul = document.getElementById('pastList'), n = 0;
+      bank.slice().reverse().forEach(function(p){
+        if (wsPlus7(p.early) > today || p.id === cur) return;
+        var li = document.createElement('li'), a = document.createElement('a');
+        a.href = 'wordsearch.html?p=' + p.id; a.textContent = p.title;
+        a.style.cssText = 'display:block;padding:.6rem .85rem;background:var(--paper-2);border-left:3px solid var(--bay);border-radius:0 8px 8px 0;font-weight:600;color:var(--ink);text-decoration:none;';
+        li.appendChild(a); ul.appendChild(li); n++;
+      });
+      if (WS_PAST) { var li = document.createElement('li'), a = document.createElement('a'); a.href = 'wordsearch.html'; a.textContent = "This week's puzzle \u2192"; a.style.cssText = 'display:block;padding:.6rem .85rem;font-weight:700;color:var(--bay-deep);'; li.appendChild(a); ul.insertBefore(li, ul.firstChild); n++; }
+      if (n) document.getElementById('pastPuzzles').hidden = false;
+    } catch (e) {}
+  });
+  </script>
   <div data-sml-news="puzzle"></div>
   <script src="/newsletter.js" defer></script>
   <footer>San Mateo Local &middot; The San Mateo only locals know &middot; <a href="https://www.youtube.com/@sanmateolocal" target="_blank" rel="noopener">Watch on YouTube &rarr;</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></footer>
@@ -130,13 +151,15 @@
   // Which puzzle to show comes from /wordsearch-bank.js by date (Pacific time). The public page shows
   // the newest puzzle whose early date was 7+ days ago; ?early=1 (the newsletter link) shows next week's.
   // The puzzle between the markers is only a fallback if the bank file doesn't load.
-  var EARLY = /[?&]early=1/.test(location.search), EARLY_UNTIL = null;
+  var EARLY = /[?&]early=1/.test(location.search), EARLY_UNTIL = null; var WS_PAST = false;
   function wsDay(d){ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles'}).format(d); }
   function wsPlus7(day){ var d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 7); return d.toISOString().slice(0,10); }
   var PUZZLE = (function(fallback){
     try {
       var bank = window.SML_WS_BANK || [], today = wsDay(new Date()), pub = null, early = null;
       bank.forEach(function(p){ if (wsPlus7(p.early) <= today) pub = p; if (p.early <= today) early = p; });
+      var want = (location.search.match(/[?&]p=([\w-]+)/) || [])[1];
+      if (want) { for (var i = 0; i < bank.length; i++) if (bank[i].id === want && wsPlus7(bank[i].early) <= today) { WS_PAST = true; return bank[i]; } }
       if (EARLY && early && early !== pub) { EARLY_UNTIL = wsPlus7(early.early); return early; }
       if (pub) return pub;
     } catch (e) {}
@@ -149,6 +172,7 @@
 
   document.getElementById('title').textContent = PUZZLE.title;
   document.getElementById('intro').textContent = PUZZLE.intro;
+  if (WS_PAST) { document.getElementById('wsKick').innerHTML = '&#10022; From the puzzle archive'; }
   if (EARLY_UNTIL) {
     var en = document.getElementById('earlyNote');
     en.textContent = 'Subscriber early edition. Everyone else gets this one on ' + new Date(EARLY_UNTIL + 'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'}) + '.';

@@ -15,7 +15,8 @@
 // fast Haiku for general asks (Sonnet emits a leading thinking block, so the text is
 // extracted by block type). The big grounding block is prompt-cached.
 
-const { places, sections } = require('../concierge-data.json');
+const { places, sections, parking = [] } = require('../concierge-data.json');
+const PARKING = parking.map(f => `- ${f.name} | ${f.where} | ${f.rate} | ${f.limits}${f.ev ? ' | EV: ' + f.ev : ''} | ${f.url}`).join('\n');
 
 // Model (hybrid, updated 2026-09-12): Sonnet handles any LOCATION/proximity question (whenever
 // we can place the visitor), because a live re-test showed Haiku slipping on distance ranking
@@ -84,7 +85,10 @@ THE GUIDE (name | type | area | address | phone | price | about | optional DEAL 
 ${LIST}
 
 SECTIONS (guide pages you may link as [title](/url)):
-${SECTIONS}`;
+${SECTIONS}
+
+DOWNTOWN PARKING (City of San Mateo garages and lots; use ONLY these facts). Parking is FREE on the street and in all of these after 6pm every day, all day Sunday, and on City holidays. Otherwise street parking is $1.50/hr in the downtown core and $1.00/hr on the perimeter (3-hour limit, Mon to Sat 8am to 6pm). All City garages and lots close 2am to 5am. When someone asks where to park downtown, or near a downtown place, suggest the closest fitting one below, mention the free times, and link [Downtown Parking](/downtown-san-mateo-parking.html):
+${PARKING}`;
 
 // ---- Proximity: rank by REAL distance when we can tell where the visitor is ----
 // Guard against bad geocodes: a handful of listings carry coordinates in the wrong
