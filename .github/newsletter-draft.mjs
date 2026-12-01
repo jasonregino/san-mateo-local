@@ -72,6 +72,15 @@ function pageMeta(slug) {
   return { title, dek: d ? decodeEntities(d[2]) : '' };
 }
 
+// Non-post site updates (new pages, features), from .github/site-updates.json. Listed when dated
+// within the last DAYS_NEW + 3 days so nothing shipped between issues is missed.
+function siteUpdates() {
+  try {
+    const cutoff = Date.now() - (DAYS_NEW + 3) * 864e5;
+    return JSON.parse(readFileSync('.github/site-updates.json', 'utf8')).updates.filter((u) => new Date(u.date + 'T12:00:00Z').getTime() >= cutoff);
+  } catch { return []; }
+}
+
 function recentPosts() {
   let xml;
   try { xml = readFileSync('sitemap.xml', 'utf8'); } catch { return []; }
@@ -206,15 +215,16 @@ function wordSearch() {
 }
 
 // --- Assemble the issue in the proven format (## headings, never bold) --------------
-function buildBody({ posts, events, news, council, buzz = [], openings = [], ws = null }) {
+function buildBody({ posts, events, news, council, buzz = [], openings = [], ws = null, updates = [] }) {
   const L = [];
   L.push('Hi there,', '');
   L.push("Here's what's worth knowing around San Mateo this week.", '');
 
-  if (openings.length || posts.length) {
+  if (openings.length || posts.length || updates.length) {
     L.push('## New on San Mateo Local');
     for (const o of openings) L.push(`- **${o.name}**: ${o.blurb} [Take a look](${o.url})`);
     for (const p of posts) L.push(`- [${p.title}](${p.url})${p.dek ? `. ${p.dek}` : ''}`);
+    for (const u of updates) L.push(`- [${u.title}](${u.url}). ${u.line}`);
     L.push('');
   }
 
@@ -287,7 +297,8 @@ const openings = newOpenings(cards);
 const buzz = buzzSpecials(cards);
 const ws = wordSearch();
 const subject = buildSubject({ openings, events, posts, ws });
-const body = buildBody({ posts, events, news, council, buzz, openings, ws });
+const updates = siteUpdates();
+const body = buildBody({ posts, events, news, council, buzz, openings, ws , updates });
 
 console.log(`Assembled: ${openings.length} opening(s), ${posts.length} post(s), ${events.length} event(s), ${news.length} news item(s), ${council.length} council item(s), ${buzz.length} special(s), word search: ${ws ? ws.title : 'none'}.`);
 

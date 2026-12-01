@@ -1,0 +1,43 @@
+{
+ "_about": "Site updates that are NOT blog posts (new pages, features, memorial additions). The Thursday newsletter draft lists entries dated within the last 10 days under 'New on San Mateo Local'. Add one whenever a non-post page or feature ships; check-site.mjs warns when a new page has no entry.",
+ "updates": [
+  {
+   "date": "2026-12-01",
+   "title": "Downtown parking map",
+   "url": "https://sanmateolocal.com/downtown-san-mateo-parking.html",
+   "line": "Every City garage and lot downtown on one map, with rates, EV chargers and when parking is free."
+  },
+  {
+   "date": "2026-12-01",
+   "title": "Gone But Not Forgotten: Donut Delite and Draeger's",
+   "url": "https://sanmateolocal.com/gone-but-not-forgotten.html",
+   "line": "Two downtown favorites join the memorial page. Share your memories."
+  },
+  {
+   "date": "2026-11-30",
+   "title": "Vote for the Best Of",
+   "url": "https://sanmateolocal.com/suggest.html",
+   "line": "Tell us your favorite spots in 57 categories, from tacos to plumbers. Your votes shape the next guides."
+  },
+  {
+   "date": "2026-11-29",
+   "title": "Shopping center guides",
+   "url": "https://sanmateolocal.com/shopping-centers-in-san-mateo.html",
+   "line": "The local spots at Hillsdale, Laurelwood, Marina Plaza, Parkside Plaza and five more.",
+   "covers": [
+    "hillsdale-shopping-center.html",
+    "laurelwood-shopping-center.html",
+    "crystal-springs-shopping-center.html",
+    "bridgepointe-shopping-center.html",
+    "borel-square-san-mateo.html",
+    "shoreview-shopping-center.html",
+    "marina-plaza-san-mateo.html",
+    "parkside-plaza-san-mateo.html",
+    "bel-mateo-bowl-area-san-mateo.html"
+   ]
+  }
+ ],
+ "notForNewsletter": {
+  "premium-business-page.html": "Owner-facing sales article; the newsletter is for residents."
+ }
+}
