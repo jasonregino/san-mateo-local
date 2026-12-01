@@ -7,7 +7,7 @@ name: Weekly coverage scan
 
 on:
   schedule:
-    - cron: '41 15 * * 1'   # Mondays 15:41 UTC (~8:41am Pacific), just after the DSMA scan
+    - cron: '41 7 * * 1'   # Mondays 07:41 UTC (~11:41pm Sunday Pacific), just after the DSMA scan
   workflow_dispatch: {}       # lets Jason run it on demand from the Actions tab
 
 permissions:

@@ -8,7 +8,7 @@ name: Local Buzz freshness check
 
 on:
   schedule:
-    - cron: '47 15 * * 1'   # Mondays 15:47 UTC (~8:47am Pacific), just after the This Weekend check
+    - cron: '47 7 * * 1'   # Mondays 07:47 UTC (~11:47pm Sunday Pacific), just after the This Weekend check
   workflow_dispatch: {}       # lets Jason run it on demand from the Actions tab
 
 permissions:

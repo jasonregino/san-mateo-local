@@ -7,7 +7,7 @@ name: DSMA weekly scan
 
 on:
   schedule:
-    - cron: '37 15 * * 1'   # Mondays 15:37 UTC (~8:37am Pacific)
+    - cron: '37 7 * * 1'   # Mondays 07:37 UTC (~11:37pm Sunday Pacific). Moved overnight 2026-11-30: GitHub starts scheduled jobs hours late
   workflow_dispatch: {}       # lets Jason run it on demand from the Actions tab
 
 permissions:

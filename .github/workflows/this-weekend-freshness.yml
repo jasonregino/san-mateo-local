@@ -7,7 +7,7 @@ name: This Weekend freshness check
 
 on:
   schedule:
-    - cron: '45 15 * * 1'   # Mondays 15:45 UTC (~8:45am Pacific), just after the DSMA + coverage scans
+    - cron: '45 7 * * 1'   # Mondays 07:45 UTC (~11:45pm Sunday Pacific), just after the DSMA + coverage scans
     - cron: '45 15 * * 3'   # Wednesdays, a second nudge so the new post is up by Thursday
   workflow_dispatch: {}       # lets Jason run it on demand from the Actions tab
 

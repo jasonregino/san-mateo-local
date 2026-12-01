@@ -10,7 +10,7 @@ name: Weekly Ops Digest
 
 on:
   schedule:
-    - cron: '15 16 * * 1'   # Mondays 16:15 UTC (~9:15am Pacific), after the 8:37-8:45 scans
+    - cron: '15 8 * * 1'   # Mondays 08:15 UTC (~12:15am Pacific), after the scans. Overnight so GitHub's hours-late starts still land by morning
   workflow_dispatch: {}       # lets Jason run it on demand from the Actions tab
 
 permissions:

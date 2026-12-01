@@ -11,7 +11,7 @@ name: Weekly newsletter draft
 
 on:
   schedule:
-    - cron: '30 15 * * 4'   # Thursdays 15:30 UTC (~8:30am Pacific)
+    - cron: '30 7 * * 4'   # Thursdays 07:30 UTC (~11:30pm Wednesday Pacific). Overnight so the preview is waiting Thursday morning despite GitHub's late starts; re-run by hand after the Thursday This Weekend update
   workflow_dispatch: {}       # lets Jason run it on demand from the Actions tab
 
 permissions:
