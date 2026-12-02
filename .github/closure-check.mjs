@@ -39,7 +39,7 @@ for (const [id, p] of Object.entries(map)) {
 }
 const unmatched = Object.entries(map).filter(([, p]) => !p.placeId);
 
-const line = x => `- **${x.name}** ([page](https://www.sanmateolocal.com/business/${x.id}.html))`;
+const line = x => `- **${x.name}** ([page](https://sanmateolocal.com/business/${x.id}.html))`;
 const parts = [];
 if (closed.length) parts.push(`### Permanently closed, per Google: ${closed.length}`, '', ...closed.map(line), '');
 if (temp.length) parts.push(`### Temporarily closed, per Google: ${temp.length}`, '', ...temp.map(line), '');

@@ -50,7 +50,7 @@ for (const f of features) {
   if (f.story) {
     const st = count(`/${f.story}`, f.since);
     total += st.all;
-    L.push(`- Story: ${st.all} views total, ${st.last30} in the last 30 days (https://www.sanmateolocal.com/${f.story}.html)`);
+    L.push(`- Story: ${st.all} views total, ${st.last30} in the last 30 days (https://sanmateolocal.com/${f.story}.html)`);
   }
   total += biz.all;
   L.push(`- Business page: ${biz.all} views total, ${biz.last30} in the last 30 days`, '');
