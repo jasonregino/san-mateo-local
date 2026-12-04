@@ -395,6 +395,8 @@
   <section class="hero" id="home-hero">
     <div class="hero-slides">
       <div class="hero-slide active" style="background-image:url('images/sml-lagoon-reflection.jpg')" role="img" aria-label="Marina Lagoon and the San Mateo waterfront"></div>
+      <div class="hero-slide" data-night style="background-image:url('images/holidays-2026/hillsdale-holiday-tree.jpg'); background-position:center 28%" role="img" aria-label="The lit holiday tree at Hillsdale Shopping Center at night"></div>
+      <div class="hero-slide" data-night="only" style="background-image:url('images/sml-b-street-night.jpg'); background-position:center 64%" role="img" aria-label="The B Street plaza at night, with string lights in the trees"></div>
       <div class="hero-slide" style="background-image:url('images/sml-b-street-plaza.jpg')" role="img" aria-label="The B Street pedestrian plaza in downtown San Mateo, with its painted street mural and sidewalk dining"></div>
       <div class="hero-slide" style="background-image:url('images/sml-bridge.jpg')" role="img" aria-label="The San Mateo Bridge over calm blue water"></div>
       <div class="hero-slide" style="background-image:url('images/central-park-japanese-garden.jpg')" role="img" aria-label="The Japanese Tea Garden in Central Park, San Mateo"></div>
@@ -831,11 +833,21 @@
   <script>
     /* Hero: crossfade the background slides one at a time */
     (function () {
-      var slides = document.querySelectorAll('.hero-slide');
-      if (slides.length < 2) return;
+      /* Day mode rotates every slide except data-night="only"; night mode rotates only data-night slides */
+      var all = [].slice.call(document.querySelectorAll('.hero-slide'));
+      var root = document.documentElement, slides = [], i = 0;
+      function pick() {
+        var night = root.getAttribute('data-theme') === 'dark';
+        slides = all.filter(function (s) { var n = s.getAttribute('data-night'); return night ? n !== null : n !== 'only'; });
+        all.forEach(function (s) { s.classList.remove('active'); });
+        i = 0;
+        if (slides[0]) slides[0].classList.add('active');
+      }
+      pick();
+      new MutationObserver(pick).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var i = 0;
       setInterval(function () {
+        if (slides.length < 2) return;
         slides[i].classList.remove('active');
         i = (i + 1) % slides.length;
         slides[i].classList.add('active');
