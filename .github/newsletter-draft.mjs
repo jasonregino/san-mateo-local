@@ -273,11 +273,20 @@ function buildBody({ posts, events, news, council, buzz = [], openings = [], ws 
   return L.join('\n');
 }
 
+// Leads with our own new guides (short form: "Christmas Trees", not the full SEO title).
+// A Downtown event is only a fallback: the DSMA feed's first item is whatever posted first,
+// and on 2026-12-03 that put "Children's Bible Story Time (at ...)" in the subject.
+const shortTitle = (t) => t.split(':')[0].replace(/\s+in San Mateo\b/i, '').replace(/\s+20\d\d$/, '').trim();
 function buildSubject({ openings, events, posts, ws }) {
   const bits = [];
   if (openings[0]) bits.push(`${openings[0].name} opens`);
-  if (events[0]) bits.push(events[0].title.replace(/\s+at\s+.*$/i, ''));
-  if (bits.length < 2 && posts[0]) bits.push(posts[0].title);
+  for (const p of posts) {
+    if (bits.length >= 2) break;
+    if (/this-weekend/.test(p.url) || !p.title) continue;
+    const t = shortTitle(p.title);
+    if (t && !bits.includes(t)) bits.push(t);
+  }
+  if (bits.length < 2 && events[0]) bits.push(events[0].title.replace(/\s*\(?\bat\s+.*$/i, ''));
   if (bits.length < 2 && ws) bits.push(`the ${ws.title} word search`);
   if (!bits.length) return `San Mateo Local, this week (${fmtDay(Date.now())})`;
   const subj = 'This week in San Mateo: ' + bits.slice(0, 2).join(', ');
