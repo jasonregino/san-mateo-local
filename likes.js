@@ -20,7 +20,8 @@
     '.likes .sep{opacity:.5}.likes .recent{color:#C2185B}.likes .count{color:var(--ink,#222);font-weight:800}' +
     '[data-theme="dark"] .likes .heart svg{stroke:#F48FB1}[data-theme="dark"] .likes .heart.on svg{fill:#F48FB1}' +
     '[data-theme="dark"] .likes .heart.on,[data-theme="dark"] .likes .recent{color:#F48FB1}[data-theme="dark"] .likes .heart.on{border-color:#F48FB1}' +
-    '.hero .likes{justify-content:center;margin:.9rem 0 0;color:rgba(255,255,255,.9)}' +
+    '.hero .likes{margin:0;align-self:center;color:rgba(255,255,255,.9)}' +
+    '.hero .likes .heart{min-height:44px;font-size:.9rem;font-weight:700;padding:0 1.15rem 0 .95rem}' +
     '.hero .likes .heart{border-color:rgba(255,255,255,.5);background:rgba(0,0,0,.18)}' +
     '.hero .likes .count{color:#fff}.hero .likes .recent{color:#FFB3CF}' +
     '.hero .likes .heart svg{stroke:#FF8FB8}.hero .likes .heart.on svg{fill:#FF8FB8}.hero .likes .heart.on{color:#FFB3CF;border-color:#FF8FB8}';
