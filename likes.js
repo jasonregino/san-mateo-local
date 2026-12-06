@@ -24,7 +24,8 @@
     '.hero .likes .heart{min-height:44px;font-size:.9rem;font-weight:700;padding:0 1.15rem 0 .95rem}' +
     '.hero .likes .heart{border-color:rgba(255,255,255,.5);background:rgba(0,0,0,.18)}' +
     '.hero .likes .count{color:#fff}.hero .likes .recent{color:#FFB3CF}' +
-    '.hero .likes .heart svg{stroke:#FF8FB8}.hero .likes .heart.on svg{fill:#FF8FB8}.hero .likes .heart.on{color:#FFB3CF;border-color:#FF8FB8}';
+    '.hero .likes .heart svg{stroke:#FF8FB8}.hero .likes .heart.on svg{fill:#FF8FB8}.hero .likes .heart.on{color:#FFB3CF;border-color:#FF8FB8}' +
+    'li > .likes{margin:.45rem 0 .1rem}.spot .likes{margin:.5rem 0 .1rem}.ol-body .likes{margin:.45rem 0 0}.bcard .likes{margin:.2rem 0 .1rem}';
   document.head.appendChild(css);
 
   var liked = {};
@@ -65,5 +66,9 @@
       .then(function (d) { if (d && typeof d.n === 'number') { counts[id] = d.n; boxes.forEach(function (b) { if (b.getAttribute('data-like') === id) paint(b); }); } })
       .catch(function () {});
     if (window.gtag) gtag('event', like ? 'like_business' : 'unlike_business', { business_id: id });
+  });
+  // Local Buzz cards are links, so their heart is a span with role="button"; give it the keyboard too.
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-like] span.heart')) { e.preventDefault(); e.target.click(); }
   });
 })();

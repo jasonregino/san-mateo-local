@@ -226,7 +226,7 @@
     <section class="quick-picks" style="margin:1.4rem 0 0.4rem; padding:1.1rem 1.25rem; background:var(--card, #fff); border:1.5px solid var(--line); border-top:4px solid var(--bay); border-radius:10px;">
       <h2 style="margin:0 0 0.6rem; font-size:1.35rem;">Quick picks</h2>
       <ul style="list-style:none; padding:0; margin:0;">
-        <li style="padding:0.55rem 0; border-top:1px solid var(--line); line-height:1.45;"><span style="display:block; font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; color:var(--bay-deep);">Closest to home</span><a href="/business/abc-tree-farms-san-mateo.html" style="font-weight:700; color:var(--ink);">ABC Tree Farms</a> <span style="color:var(--ink-soft);">The tree lot on South Norfolk, open into the evening through Christmas Eve.</span></li>
+        <li style="padding:0.55rem 0; border-top:1px solid var(--line); line-height:1.45;"><span style="display:block; font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; color:var(--bay-deep);">Closest to home</span><a href="/business/abc-tree-farms-san-mateo.html" style="font-weight:700; color:var(--ink);">ABC Tree Farms</a> <span style="color:var(--ink-soft);">The tree lot on South Norfolk, open into the evening through Christmas Eve.</span><div class="likes" data-like="abc-tree-farms-san-mateo"><button type="button" class="heart" aria-pressed="false" title="Tap to like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.1 5 2.9 1.4-1.8 2.9-2.9 5-2.9 3.8 0 6.1 3.8 4.6 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="lbl">Picked by a local</span></button></div></li>
         <li style="padding:0.55rem 0; border-top:1px solid var(--line); line-height:1.45;"><span style="display:block; font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; color:var(--bay-deep);">Want it delivered</span><a href="https://www.honeybeartrees.net/" style="font-weight:700; color:var(--ink);">Honey Bear Trees</a> <span style="color:var(--ink-soft);">A family lot in San Carlos for over 40 years, with tall trees and delivery.</span></li>
         <li style="padding:0.55rem 0; border-top:1px solid var(--line); line-height:1.45;"><span style="display:block; font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; color:var(--bay-deep);">Cut your own, easy drive</span><a href="https://www.santastreefarm.com/" style="font-weight:700; color:var(--ink);">Santa's Tree Farm</a> <span style="color:var(--ink-soft);">Just off Highway 92 before Half Moon Bay, with a farm train ride.</span></li>
         <li style="padding:0.55rem 0; border-top:1px solid var(--line); line-height:1.45;"><span style="display:block; font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; color:var(--bay-deep);">Cut your own, mountain trip</span><a href="http://www.skylinetreefarm.com/" style="font-weight:700; color:var(--ink);">Skyline Ranch</a> <span style="color:var(--ink-soft);">57 acres on Skyline Boulevard. Every tree is $88, any size.</span></li>
@@ -237,6 +237,7 @@
         <h3><a href="/business/abc-tree-farms-san-mateo.html" target="_blank" rel="noopener">ABC Tree Farms</a></h3>
         <div class="m">1863 S. Norfolk St · San Mateo</div>
         <p>The pumpkin patch on South Norfolk turns into a tree lot in late November and sells through Christmas Eve. Firs and pines from 2 feet up to 15, plus wreaths and garland. Their site lists hours of about 9am to 9pm most days, but call ahead at (408) 393-6303.</p>
+        <div class="likes" data-like="abc-tree-farms-san-mateo"><button type="button" class="heart" aria-pressed="false" title="Tap to like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.1 5 2.9 1.4-1.8 2.9-2.9 5-2.9 3.8 0 6.1 3.8 4.6 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="lbl">Picked by a local</span></button></div>
       </div>
       <h2>A few minutes down El Camino</h2>
       <div class="spot">
@@ -295,5 +296,6 @@
   </footer>
 <script>(function(){var h=document.querySelector('.masthead');function c(){if(h.classList.contains('nav-open')){h.classList.remove('nav-open');var b=h.querySelector('.menu-btn');if(b)b.setAttribute('aria-expanded','false');}}document.querySelectorAll('.mobile-nav a').forEach(function(a){a.addEventListener('click',c);});window.addEventListener('scroll',c,{passive:true});document.addEventListener('click',function(e){if(h.classList.contains('nav-open')&&!h.contains(e.target))c();});})();</script>
   <script src="/ask-widget.js" defer></script>
+  <script src="/likes.js" defer></script>
 </body>
 </html>
