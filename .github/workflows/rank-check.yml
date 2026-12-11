@@ -1,0 +1,33 @@
+name: Business page numbers (manual)
+
+# Manual check: are per-business view numbers big enough for a weekly or monthly
+# "your page" report? Emails Jason the named list; the public log shows counts only.
+# Auth: Workload Identity Federation. No key file exists; Google only trusts this repo.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/916326327666/locations/global/workloadIdentityPools/github/providers/san-mateo-local
+          service_account: sml-ga4-reader@project-904c9dfe-0f36-4746-892.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/analytics.readonly
+      - name: Pull numbers + email Jason
+        env:
+          GA_TOKEN: ${{ steps.auth.outputs.access_token }}
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: node .github/rank-check.mjs
