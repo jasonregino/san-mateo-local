@@ -3,7 +3,7 @@
 // shows "Picked by a local" even without JS. This script adds the live parts from /api/like:
 //   "· Recent local like"  a real like in the last 30 days (count under 10)
 //   "· N local likes"      only at 10+ real likes (early numbers are too small to show)
-// Jason's own pick is never counted. A visitor's likes are remembered in localStorage.
+// Jason's own pick is never counted, nor are clicks from his internal-flagged browser. A visitor's likes are remembered in localStorage.
 (function () {
   var SHOW_AT = 10, KEY = 'sml-liked';
   var boxes = [].slice.call(document.querySelectorAll('[data-like]'));
@@ -57,6 +57,9 @@
     if (!btn) return;
     e.preventDefault();
     var box = btn.closest('[data-like]'), id = box.getAttribute('data-like'), like = !liked[id];
+    // Jason's browser (?internal=1, same flag GA uses) toggles the heart locally but is never counted.
+    var internal = false; try { internal = localStorage.getItem('sml-internal') === '1'; } catch (e) {}
+    if (internal) { if (like) liked[id] = 1; else delete liked[id]; save(); boxes.forEach(function (b) { if (b.getAttribute('data-like') === id) paint(b); }); return; }
     if (like) { liked[id] = 1; counts[id] = (counts[id] || 0) + 1; recent[id] = 1; }
     else { delete liked[id]; counts[id] = Math.max(0, (counts[id] || 0) - 1); }
     save();
