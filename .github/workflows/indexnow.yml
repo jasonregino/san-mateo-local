@@ -1,0 +1,36 @@
+name: IndexNow (tell Bing about new pages)
+
+# Bing powers ChatGPT search. On every push, send Bing the pages that changed in that push.
+# Run it by hand (Actions tab) to send the whole sitemap. No secrets needed: the public key file proves ownership.
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Wait for Vercel to publish
+        if: github.event_name == 'push'
+        run: sleep 90
+      - name: Submit to IndexNow
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            CHANGED=$(git diff --name-only HEAD~1 HEAD -- '*.html' | grep -v '^embed/' | head -500)
+            if [ -z "$CHANGED" ]; then echo 'No public pages changed.'; exit 0; fi
+            node .github/indexnow.mjs $CHANGED
+          else
+            node .github/indexnow.mjs
+          fi
