@@ -47,7 +47,7 @@
     .masthead-top { display:flex; align-items:center; justify-content:space-between; padding:0.95rem 1.5rem; max-width:1180px; margin:0 auto; }
     .brand { display:flex; align-items:center; gap:0.6rem; }
     .brand svg { width:30px; height:30px; flex:none; }
-    .brand-name { font-family:'Cormorant Garamond',serif; font-weight:700; font-size:1.6rem; letter-spacing:-0.01em; }
+    .brand-name { font-family:'Cormorant Garamond',serif; font-weight:700; font-size:1.6rem; letter-spacing:-0.01em; white-space:nowrap; } .brand { flex:none; } .masthead-right { flex:1 1 auto; justify-content:flex-end; min-width:0; } .masthead-nav { flex-wrap:wrap; justify-content:flex-end; row-gap:.55rem; } .masthead-nav a { white-space:nowrap; } /* header never squishes the logo (2026-12-13) */
     .masthead-right { display:flex; align-items:center; gap:1.1rem; }
     .masthead-nav { display:flex; gap:1.35rem; align-items:center; }
     .masthead-nav a { font-size:0.74rem; font-weight:600; letter-spacing:0.13em; text-transform:uppercase; color:var(--ink-soft); }
@@ -177,7 +177,7 @@
   <script>(function(){try{document.documentElement.classList.add('js');var s=localStorage.getItem('sml-theme');var t=s||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
-  <div style="background:var(--paper-2); border-bottom:1px solid var(--line); font-size:0.82rem; text-align:center; padding:0.5rem 1rem;">Own a San Mateo business? <a href="for-business-owners.html#compare" style="color:var(--bay-deep); font-weight:700;">Free</a> &middot; <a href="for-business-owners.html#compare" style="color:var(--bay-deep); font-weight:700;">Featured</a> &middot; <a href="for-business-owners.html#compare" style="color:var(--bay-deep); font-weight:700;">Premium</a> <a href="for-business-owners.html#compare" style="color:var(--ink-soft);">Compare &rarr;</a></div>
+  <div style="background:var(--paper-2); border-bottom:1px solid var(--line); font-size:0.98rem; text-align:center; padding:0.65rem 1rem;">Own a San Mateo business? <a href="for-business-owners.html#compare" style="color:var(--bay-deep); font-weight:700;">Free</a> &middot; <a href="for-business-owners.html#compare" style="color:var(--bay-deep); font-weight:700;">Featured</a> &middot; <a href="for-business-owners.html#compare" style="color:var(--bay-deep); font-weight:700;">Premium</a> <a href="for-business-owners.html#compare" style="color:var(--ink-soft);">Compare &rarr;</a></div>
   <div style="background:var(--paper); border-bottom:1px solid var(--line); font-size:0.8rem; text-align:center; padding:0.4rem 1rem; color:var(--ink-soft);">Now featuring <strong style="color:var(--bay-deep); font-weight:700;">1,095</strong> local, independent San Mateo businesses and counting</div>
   <header class="masthead">
     <div class="masthead-top">
