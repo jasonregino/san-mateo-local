@@ -28,7 +28,7 @@ const HAIKU = 'claude-haiku-4-5-20251001';
 const SONNET = 'claude-sonnet-5';
 
 // FEATURED PARTNERS (paid top-slot placement). Add a business's EXACT name here when
-// it signs up for a Featured spot. It then gets the top recommendation ONLY among
+// it signs up for a Featured spot OR a Premium page (Premium includes Featured, Jason 2026-12-13). It then gets the top recommendation ONLY among
 // genuinely-close, fitting options, with an honest "even closer option" note. This is
 // the only place to flag one, no data rebuild needed. Keep it honest: the guardrails in
 // the prompt make sure a featured place never jumps ahead of a much-closer one.
