@@ -193,7 +193,7 @@
         ['2027-09-06','2027-09-06','Labor Day'],['2027-10-31','2027-10-31','Halloween'],['2027-11-11','2027-11-11','Veterans Day'],
         ['2027-11-25','2027-11-25','Thanksgiving']
       ];
-      function holCell(day) { return HOL.filter(function (h) { return h[0] === day; }).map(function (h) { return h[0] === h[1] ? h[2] : h[2] + ' begins'; }); }
+      function holCell(day) { return HOL.filter(function (h) { return h[0] === day || h[1] === day; }).map(function (h) { return h[0] === h[1] ? h[2] : (h[0] === day ? h[2] + ' begins' : 'Last day of ' + h[2]); }); }
       function holOn(day) { return HOL.filter(function (h) { return day >= h[0] && day <= h[1]; }).map(function (h) { return h[2]; }); }
       var SCH = null, MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
       function iso(y, m, d) { return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
