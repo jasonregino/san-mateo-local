@@ -193,6 +193,7 @@
         ['2027-09-06','2027-09-06','Labor Day'],['2027-10-31','2027-10-31','Halloween'],['2027-11-11','2027-11-11','Veterans Day'],
         ['2027-11-25','2027-11-25','Thanksgiving']
       ];
+      function holCell(day) { return HOL.filter(function (h) { return h[0] === day; }).map(function (h) { return h[0] === h[1] ? h[2] : h[2] + ' begins'; }); }
       function holOn(day) { return HOL.filter(function (h) { return day >= h[0] && day <= h[1]; }).map(function (h) { return h[2]; }); }
       var SCH = null, MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
       function iso(y, m, d) { return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
@@ -218,8 +219,8 @@
         for (var i = 0; i < first; i++) h += '<div class="cal-c cal-x"></div>';
         for (var d = 1; d <= days; d++) {
           var day = iso(cy, cm, d), ev = evOn(day), sc = schoolOn(day), past = day < today;
-          h += '<button type="button" class="cal-c' + (day === today ? ' is-today' : '') + (day === sel ? ' is-sel' : '') + (past ? ' is-past' : '') + (ev.length ? ' has-ev' : '') + (holOn(day).length ? ' has-hol' : '') + '" data-day="' + day + '" aria-label="' + MONTHS[cm] + ' ' + d + ', ' + ev.length + ' events' + (holOn(day).length ? ', ' + holOn(day).join(', ') : '') + (sc.length ? ', public schools off' : '') + '">' +
-            '<span class="cal-n">' + d + '</span>' + holOn(day).map(function (x) { return '<span class="cal-h">' + esc(x) + '</span>'; }).join('') + (sc.length ? '<span class="cal-s">Schools off</span>' : '') +
+          h += '<button type="button" class="cal-c' + (day === today ? ' is-today' : '') + (day === sel ? ' is-sel' : '') + (past ? ' is-past' : '') + (ev.length ? ' has-ev' : '') + (holCell(day).length ? ' has-hol' : '') + '" data-day="' + day + '" aria-label="' + MONTHS[cm] + ' ' + d + ', ' + ev.length + ' events' + (holOn(day).length ? ', ' + holOn(day).join(', ') : '') + (sc.length ? ', public schools off' : '') + '">' +
+            '<span class="cal-n">' + d + '</span>' + holCell(day).map(function (x) { return '<span class="cal-h">' + esc(x) + '</span>'; }).join('') + (sc.length ? '<span class="cal-s">Schools off</span>' : '') +
             ev.slice(0, 2).map(function (e) { return '<span class="cal-e">' + esc(e.n) + '</span>'; }).join('') +
             (ev.length > 2 ? '<span class="cal-more">+' + (ev.length - 2) + ' more</span>' : '') +
             (ev.length ? '<span class="cal-dots">' + ev.slice(0, 3).map(function () { return '<i></i>'; }).join('') + '</span>' : '') + '</button>';
