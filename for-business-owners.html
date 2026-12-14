@@ -169,6 +169,47 @@
     </div>
   </div>
 
+  <!-- ===== COMPARE: Free vs Featured vs Premium at a glance (Jason, 2026-12-13). Every fact mirrors the tier cards below; update both together. ===== -->
+  <div class="wrap">
+    <section id="compare" style="padding:2.4rem 0 0;">
+      <style>
+        .cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:1rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+        .cmp{width:100%;min-width:560px;border-collapse:collapse;font-size:.93rem;line-height:1.4}
+        .cmp th,.cmp td{padding:.8rem .85rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+        .cmp thead th{background:var(--paper-2);font-size:1.02rem;color:var(--ink)}
+        .cmp thead th small{display:block;font-weight:800;color:var(--bay-deep);font-size:.98rem;margin-top:.2rem}
+        .cmp thead th span{display:block;font-weight:500;color:var(--ink-soft);font-size:.78rem;margin-top:.15rem}
+        .cmp tbody th{font-weight:700;color:var(--ink);width:24%}
+        .cmp td{color:var(--ink-soft)}
+        .cmp .yes{color:var(--sage-deep);font-weight:800}
+        .cmp .no{color:#A9A08E}
+        .cmp .star{background:#FBF3E3}
+        .cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+        .cmp a{display:inline-block;font-weight:800;color:var(--bay-deep)}
+      </style>
+      <p class="sec-label" style="text-align:left; color:var(--bay-deep);">Compare at a glance</p>
+      <h2 style="margin-top:.3rem;">Free, Featured or Premium?</h2>
+      <p style="color:var(--ink-soft); margin-top:.4rem;">Every business starts with a free listing. Upgrade only if you want more. Month to month, no contracts.</p>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th></th><th>Free Listing<small>$0</small></th><th>Featured<small>$39/mo</small><span>or $49 for 30 days</span></th><th class="star">Premium Page<small>$59/mo</small><span>+ $199 setup, waived for 3 new businesses a month</span></th></tr></thead>
+          <tbody>
+            <tr><th>Your page</th><td>A basic page with your address, phone and map</td><td>Your basic page, with your details verified</td><td class="star">A full page: menu or services, Google rating, your deal and FAQs</td></tr>
+            <tr><th>Where you show up</th><td>Your category and neighborhood pages</td><td>Pinned to the top of your category, with a Featured badge</td><td class="star">Your own full business page on San Mateo Local</td></tr>
+            <tr><th>Our AI guide</th><td class="no">&ndash;</td><td>Named as the top pick in your category when locals ask</td><td class="star">An &ldquo;ask about this business&rdquo; helper on your page</td></tr>
+            <tr><th>Photos</th><td class="no">&ndash;</td><td>A cover photo</td><td class="star">Hero photo and a photo gallery</td></tr>
+            
+            <tr><th>Monthly check-in to keep it current</th><td class="no">&ndash;</td><td><span class="yes">&#10003;</span> On the monthly plan</td><td class="star"><span class="yes">&#10003;</span></td></tr>
+            <tr><th>Your effort</th><td>None. We add you ourselves.</td><td>Tell us about your spot. We handle the rest.</td><td class="star">A quick call. We build the first draft, you confirm.</td></tr>
+            <tr><th>Best for</th><td>Every San Mateo business</td><td>Standing out when locals are deciding where to go</td><td class="star">A richer page, with or without your own website</td></tr>
+            <tr><th></th><td><a href="#getlisted">Add my business &rarr;</a></td><td><a href="#feature">See Featured &rarr;</a></td><td class="star"><a href="#premium">See Premium &rarr;</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--ink-soft); font-size:.85rem; margin-top:.6rem;">Only 6 Featured spots per category. Paid spots are always clearly marked, so the guide stays honest. Want your own website or more Google reviews instead? <a href="#services" style="color:var(--bay-deep); font-weight:700;">See those services &rarr;</a></p>
+    </section>
+  </div>
+
   <!-- ===== PREMIUM (flagship, first thing owners see) ===== -->
   <div class="wrap">
     <section id="premium" style="padding:2.4rem 0 0;">
@@ -410,8 +451,8 @@
         <div class="tier">
           <div class="tier-top"><h3>Featured Listing<span class="tier-new">Now with AI</span></h3><span class="tier-price">$39<span>/mo or $49 once</span></span></div>
           <p class="tier-win">Be the top pick locals see, on the guide and in our new AI guide, right when they're deciding where to go.</p>
-          <p class="tier-relief">We handle the placement, the badge, your verified details, and your spot in the matching Best-Of list. You just keep doing what you do.</p>
-          <div class="tier-where"><b>Where you show up</b>Pinned to the top of your category page (like Eat &amp; Drink) with a Featured badge, a spot in the matching Best-Of guide, and named as the top pick in your category when nearby locals ask our AI guide.</div>
+          <p class="tier-relief">We handle the placement, the badge and your verified details. You just keep doing what you do. (Our Best-Of guides stay unpaid, so locals can trust them.)</p>
+          <div class="tier-where"><b>Where you show up</b>Pinned to the top of your category page (like Eat &amp; Drink) with a Featured badge, and named as the top pick in your category when nearby locals ask our AI guide.</div>
           <p class="checkin">&#10003; <strong>Monthly check-in:</strong> on the monthly plan, we check in each month so your hours, menu and details stay current on the guide and in the AI guide.</p>
           <button type="button" id="featStart" class="tier-cta">Get featured &rarr;</button>
         </div>
