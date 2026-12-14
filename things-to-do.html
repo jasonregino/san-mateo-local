@@ -904,6 +904,7 @@
 
       </article>
     </div>
+    <div id="showMore" hidden style="text-align:center; margin:1.4rem 0 2.2rem;"><button type="button" class="more-btn" style="font:inherit; font-weight:700; font-size:1rem; padding:.8rem 1.6rem; min-height:48px; border-radius:999px; border:1.5px solid var(--ink); background:var(--paper); color:var(--ink); cursor:pointer;">Show more</button></div>
     <section class="cat-faq">
       <h2>Frequently asked</h2>
       <details><summary>How many things to do are on San Mateo Local?</summary><p>San Mateo Local features 73 local, independent parks, trails, museums, and activities across San Mateo, and the list grows every week.</p></details>
@@ -943,6 +944,9 @@
   <script>
     (function(){
       var activeBucket = 'all', searchQ = '';
+      // Paging (Jason, 2026-12-14): long pages (Local Services had 606 cards on one screen) show 24 at a time
+      // with "Show more". Search and the chips still look through EVERY card; paging only limits what's drawn.
+      var PAGE = 24, shownLimit = PAGE;
       var cards = [].slice.call(document.querySelectorAll('.listing'));
       var noRes = document.getElementById('noResults');
       (function(){
@@ -989,9 +993,10 @@
           var okB = activeBucket === 'all' || (activeBucket === 'open-now' ? l.classList.contains('open-now') : (' ' + l.getAttribute('data-bucket') + ' ').indexOf(' ' + activeBucket + ' ') !== -1);
           var okS = matchText((l.textContent + ' ' + (l.getAttribute('data-kw') || '')).toLowerCase(), q);
           var vis = okB && okS;
-          l.style.display = vis ? '' : 'none';
-          if (vis) shown++;
+          if (vis) { shown++; l.style.display = shown <= shownLimit ? '' : 'none'; } else l.style.display = 'none';
         });
+        var more = document.getElementById('showMore');
+        if (more) { var left = shown - shownLimit; more.hidden = left <= 0; if (left > 0) more.querySelector('button').textContent = 'Show ' + Math.min(PAGE, left) + ' more (' + left + ' left)'; }
         if (noRes) {
           var scoped = activeBucket !== 'all';
           var onChip = document.querySelector('.chip.is-on');
@@ -1015,7 +1020,7 @@
           document.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('is-on'); });
           c.classList.add('is-on');
           activeBucket = c.getAttribute('data-filter');
-          apply();
+          shownLimit = PAGE; apply();
         });
       });
       if (noRes) noRes.addEventListener('click', function(e){
@@ -1024,12 +1029,17 @@
         var allChip = document.querySelector('.chip[data-filter="all"]');
         document.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('is-on'); });
         if (allChip) allChip.classList.add('is-on');
-        activeBucket = 'all'; apply();
+        activeBucket = 'all'; shownLimit = PAGE; apply();
       });
       var si = document.getElementById('listingSearch');
       // Debounce input so fast typing across hundreds of cards (Local Services has 528)
       // doesn't re-filter the whole DOM on every keystroke and stutter on mobile.
-      var _sd; if (si) si.addEventListener('input', function(){ searchQ = si.value; clearTimeout(_sd); _sd = setTimeout(apply, 20); });
+      var _sd; if (si) si.addEventListener('input', function(){ searchQ = si.value; shownLimit = PAGE; clearTimeout(_sd); _sd = setTimeout(apply, 20); });
+      var mb = document.getElementById('showMore');
+      if (mb) mb.querySelector('button').addEventListener('click', function(){ shownLimit += PAGE; apply(); if (window.gtag) gtag('event', 'show_more', { page: location.pathname }); });
+      // A link straight to one business card (#id) shows everything so the jump lands.
+      if (location.hash && document.getElementById(location.hash.slice(1))) shownLimit = cards.length;
+      apply();
     })();
     (function () {
       var els = [].slice.call(document.querySelectorAll('.reveal'));
