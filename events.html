@@ -54,6 +54,32 @@
   .ev-hero h1 { font-size:clamp(2.4rem,7vw,3.8rem); color:#fff; margin:0 0 0.5rem; text-shadow:0 2px 14px rgba(0,0,0,0.18); }
   .ev-hero p { color:rgba(255,255,255,0.94); font-size:1.12rem; max-width:40rem; margin:0 auto; }
   /* Points browsers of the calendar to the hand-picked weekly roundup (stable URL, refreshed weekly). */
+  .cal { margin:1.6rem 0 1.2rem; padding:1.1rem; border:1.5px solid var(--line); border-radius:14px; background:var(--card); }
+  .cal-top { display:flex; align-items:center; justify-content:space-between; gap:.8rem; margin-bottom:.8rem; }
+  .cal-title { text-align:center; } .cal-title h2 { font-size:1.7rem; } .cal-title span { display:block; font-size:.8rem; color:var(--ink-soft); }
+  .cal-nav { width:44px; height:44px; border-radius:50%; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font-size:1.5rem; line-height:1; cursor:pointer; }
+  .cal-nav:disabled { opacity:.35; cursor:default; } .cal-nav:focus-visible { outline:2px solid var(--clay); outline-offset:2px; }
+  .cal-long { font-size:.88rem; color:var(--ink-soft); margin:0 0 .7rem; } .cal-long a { color:var(--clay-deep); font-weight:600; }
+  .cal-grid { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:4px; }
+  .cal-w { font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); text-align:center; padding:.2rem 0; }
+  .cal-c { min-height:92px; display:flex; flex-direction:column; align-items:stretch; gap:2px; padding:.3rem .35rem; border:1px solid var(--line); border-radius:8px; background:var(--paper); color:var(--ink); font:inherit; text-align:left; cursor:pointer; overflow:hidden; }
+  .cal-c:focus-visible { outline:2px solid var(--clay); outline-offset:1px; }
+  .cal-x { border:0; background:transparent; cursor:default; }
+  .cal-c.is-past { opacity:.5; } .cal-c.is-today { border-color:var(--clay); box-shadow:inset 0 0 0 1px var(--clay); } .cal-c.is-sel { background:var(--paper-2); border-color:var(--ink); }
+  .cal-n { font-weight:700; font-size:.85rem; }
+  .cal-s { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:#0C5B62; background:#E2EEF0; border-radius:4px; padding:1px 4px; align-self:flex-start; }
+  .cal-e { font-size:.72rem; line-height:1.25; color:var(--ink); border-left:3px solid var(--clay); padding-left:4px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .cal-more { font-size:.68rem; color:var(--ink-soft); font-weight:600; }
+  .cal-dots { display:none; gap:3px; } .cal-dots i { width:6px; height:6px; border-radius:50%; background:var(--clay); display:block; }
+  .cal-key { font-size:.78rem; color:var(--ink-soft); margin:.6rem 0 0; display:flex; gap:.4rem; align-items:center; flex-wrap:wrap; }
+  .cal-key .k-ev { width:9px; height:9px; border-radius:50%; background:var(--clay); display:inline-block; } .cal-key .k-sch { width:14px; height:9px; border-radius:3px; background:#E2EEF0; display:inline-block; margin-left:.6rem; }
+  .cal-day { margin-top:1rem; border-top:1px solid var(--line); padding-top:.9rem; }
+  .cal-day h3 { font-size:1.3rem; margin-bottom:.5rem; } .cal-day ul { list-style:none; display:grid; gap:.5rem; }
+  .cal-day li a { color:var(--ink); } .cal-day li a strong { border-bottom:1.5px solid var(--clay); } .cal-day li span { display:block; font-size:.86rem; color:var(--ink-soft); }
+  .cal-sline { font-size:.9rem; color:#0C5B62; margin-bottom:.5rem; } .cal-sline a, .cal-none a { color:var(--clay-deep); font-weight:700; }
+  .cal-none { color:var(--ink-soft); font-size:.92rem; }
+  [data-theme="dark"] .cal-s, [data-theme="dark"] .cal-key .k-sch { background:#1E3A3E; color:#9FD3D8; } [data-theme="dark"] .cal-sline { color:#9FD3D8; }
+  @media (max-width:640px) { .cal { padding:.8rem .6rem; } .cal-c { min-height:54px; align-items:center; padding:.25rem .1rem; } .cal-e, .cal-more { display:none; } .cal-dots { display:flex; } .cal-s { font-size:0; padding:0; width:70%; height:4px; align-self:center; } .cal-title h2 { font-size:1.4rem; } }
   .ev-picks { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin:1.6rem 0 0.4rem; padding:1.05rem 1.3rem; border-radius:12px; background:var(--card); border:1.5px solid var(--line); color:var(--ink); }
   .ev-picks:hover { border-color:var(--bay); }
   .ev-picks-k { font-size:0.72rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--clay-deep); display:block; margin-bottom:0.2rem; }
@@ -137,8 +163,80 @@
       <span><span class="ev-picks-k">For parents</span><span class="ev-picks-t">Is there school tomorrow? Every San Mateo school day off and break</span></span>
       <span class="ev-picks-go">Check the dates &rarr;</span>
     </a>
+    <section class="cal" id="calendar" aria-label="Events calendar">
+      <div class="cal-top">
+        <button type="button" class="cal-nav" id="calPrev" aria-label="Previous month">&lsaquo;</button>
+        <div class="cal-title"><h2 id="calMonth">This month</h2><span>Events we've picked, plus school days off</span></div>
+        <button type="button" class="cal-nav" id="calNext" aria-label="Next month">&rsaquo;</button>
+      </div>
+      <p class="cal-long" id="calLong" hidden></p>
+      <div class="cal-grid" id="calGrid" role="grid"></div>
+      <p class="cal-key"><span class="k-ev"></span> Event <span class="k-sch"></span> No school (some or all public schools)</p>
+      <div class="cal-day" id="calDay" aria-live="polite"></div>
+    </section>
+    <script>
+    (function () {
+      var EV = [{"id":"san-mateo-on-ice-2026","n":"San Mateo on Ice","d":"2026-11-19","e":"2027-01-10","t":"Daily, see site for sessions","l":"Central Park, 50 E 5th Ave, San Mateo","c":"Family"},{"id":"shop-small-win-big-2026","n":"Shop Small to Win Big","d":"2026-11-23","e":"2026-12-14","t":"All day","l":"Local businesses across San Mateo","c":"Shopping"},{"id":"sounds-of-the-season-1213","n":"Sounds of the Season: Business Casual","d":"2026-12-13","e":"2026-12-13","t":"1 to 2 PM","l":"B Street, Downtown San Mateo","c":"Holiday"},{"id":"kids-christmas-santa-piasc-1213","n":"Kids Christmas with Santa","d":"2026-12-13","e":"2026-12-13","t":"Check with the club for times","l":"Peninsula Italian American Social Club, 100 N B St","c":"Holiday"},{"id":"holiday-ceramics-sale-1213","n":"Holiday Ceramics Show & Sale","d":"2026-12-13","e":"2026-12-13","t":"10 AM to 4 PM","l":"Ceramics studio in Central Park, across from San Mateo on Ice (Fitzgerald Field)","c":"Market"},{"id":"persian-storytime-yalda-1213","n":"Persian Storytime: Yalda & Winter Solstice Celebration","d":"2026-12-13","e":"2026-12-13","t":"11:30 AM","l":"Main Library, 55 W 3rd Ave, Oak Room","c":"Family"},{"id":"spin-the-wheel-cmm-1213","n":"Spin the Wheel Night at Color Me Mine","d":"2026-12-13","e":"2026-12-13","t":"5 to 8 PM","l":"Color Me Mine, 43 E 3rd Ave","c":"Workshop"},{"id":"planning-commission-block-20-1215","n":"Planning Commission Hearing: Block 20 Downtown Housing and a Hayward Ave Preschool","d":"2026-12-15","e":"2026-12-15","t":"7 PM","l":"San Mateo Planning Commission (check the city's meeting agenda for the room and online link)","c":"Community"},{"id":"christmas-kiln-cutoff-1216","n":"Christmas Kiln Cut-Off at Color Me Mine","d":"2026-12-16","e":"2026-12-16","t":"During studio hours","l":"Color Me Mine, 43 E 3rd Ave","c":"Holiday"},{"id":"hot-cocoa-pottery-1218","n":"Hot Cocoa & Pottery Night","d":"2026-12-18","e":"2026-12-18","t":"5 to 8 PM","l":"Color Me Mine, 43 E 3rd Ave","c":"Holiday"},{"id":"head-west-marketplace-1219","n":"HEAD WEST Marketplace (with Santa)","d":"2026-12-19","e":"2026-12-19","t":"11 AM to 5 PM; Santa 1 to 3 PM","l":"B Street between 1st and 3rd Aves","c":"Market"},{"id":"library-desmond-pringle-1219","n":"Rejoice! Rejoice! Desmond Pringle in Concert","d":"2026-12-19","e":"2026-12-19","t":"3 to 5 PM","l":"Main Library, 55 W 3rd Ave, Oak Room","c":"Holiday"},{"id":"cinnamon-rolls-class-1219","n":"Cinnamon Rolls from Scratch Class","d":"2026-12-19","e":"2026-12-19","t":"2 to 4 PM","l":"Baking Arts & Coffee, 18 E 3rd Ave","c":"Workshop"},{"id":"muffins-with-mama-1220","n":"Muffins with Mama","d":"2026-12-20","e":"2026-12-20","t":"11 AM to 3 PM","l":"Color Me Mine, 43 E 3rd Ave","c":"Family"},{"id":"library-teen-winter-party-1222","n":"Teen Winter Party","d":"2026-12-22","e":"2026-12-22","t":"2 to 4 PM","l":"Main Library, 55 W 3rd Ave, Oak Room","c":"Holiday"},{"id":"cmm-christmas-movie-1222","n":"Christmas Movie Night at Color Me Mine","d":"2026-12-22","e":"2026-12-22","t":"5 to 8 PM","l":"Color Me Mine, 43 E 3rd Ave","c":"Holiday"},{"id":"cmm-ugly-sweater-raffle-1223","n":"Ugly Christmas Sweater Night & Raffle","d":"2026-12-23","e":"2026-12-23","t":"5 to 8 PM","l":"Color Me Mine, 43 E 3rd Ave","c":"Holiday"},{"id":"kiddo-winter-camp-1228","n":"Kiddo Adventure Winter Camp","d":"2026-12-28","e":"2026-12-28","t":"Dec 28 to Jan 1, 8:30 AM to 3:30 PM","l":"Kiddo Adventure, 24 E 4th Ave","c":"Family"},{"id":"nye-dinner-dance-piasc-1231","n":"New Year's Eve Dinner Dance","d":"2026-12-31","e":"2026-12-31","t":"Check with the club for times","l":"Peninsula Italian American Social Club, 100 N B St","c":"Holiday"}];
+      var SCH = null, MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      function iso(y, m, d) { return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'); }
+      var now = new Date(), today = iso(now.getFullYear(), now.getMonth(), now.getDate());
+      var cy = now.getFullYear(), cm = now.getMonth(), sel = today;
+      var maxIso = EV.reduce(function (m, e) { return e.d > m ? e.d : m; }, today);
+      function span(e) { return (new Date(e.e) - new Date(e.d)) / 864e5; }
+      function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      function evOn(day) { return EV.filter(function (e) { return e.d <= day && e.e >= day && (span(e) <= 7 || e.d === day); }); }
+      function schoolOn(day) {
+        if (!SCH) return [];
+        var out = [], dow = new Date(day + 'T12:00:00').getDay();
+        if (dow === 0 || dow === 6) return out;
+        [['smfcsd', 'Elementary & middle'], ['smuhsd', 'High school']].forEach(function (k) {
+          (SCH[k[0]].days || []).forEach(function (x) { if (day >= x[0] && day <= x[1] && x[3] !== 'min' && x[3] !== 'key') out.push(k[1] + ': ' + x[2]); });
+        });
+        return out;
+      }
+      function draw() {
+        document.getElementById('calMonth').textContent = MONTHS[cm] + ' ' + cy;
+        var first = new Date(cy, cm, 1).getDay(), days = new Date(cy, cm + 1, 0).getDate(), h = '';
+        ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(function (w) { h += '<div class="cal-w">' + w + '</div>'; });
+        for (var i = 0; i < first; i++) h += '<div class="cal-c cal-x"></div>';
+        for (var d = 1; d <= days; d++) {
+          var day = iso(cy, cm, d), ev = evOn(day), sc = schoolOn(day), past = day < today;
+          h += '<button type="button" class="cal-c' + (day === today ? ' is-today' : '') + (day === sel ? ' is-sel' : '') + (past ? ' is-past' : '') + (ev.length ? ' has-ev' : '') + '" data-day="' + day + '" aria-label="' + MONTHS[cm] + ' ' + d + ', ' + ev.length + ' events' + (sc.length ? ', no school' : '') + '">' +
+            '<span class="cal-n">' + d + '</span>' + (sc.length ? '<span class="cal-s">No school</span>' : '') +
+            ev.slice(0, 2).map(function (e) { return '<span class="cal-e">' + esc(e.n) + '</span>'; }).join('') +
+            (ev.length > 2 ? '<span class="cal-more">+' + (ev.length - 2) + ' more</span>' : '') +
+            (ev.length ? '<span class="cal-dots">' + ev.slice(0, 3).map(function () { return '<i></i>'; }).join('') + '</span>' : '') + '</button>';
+        }
+        document.getElementById('calGrid').innerHTML = h;
+        var long = EV.filter(function (e) { return span(e) > 7 && e.d <= iso(cy, cm, days) && e.e >= iso(cy, cm, 1); });
+        var L = document.getElementById('calLong');
+        L.hidden = !long.length;
+        L.innerHTML = long.length ? '<strong>All month:</strong> ' + long.map(function (e) { return '<a href="#ev-' + esc(e.id) + '">' + esc(e.n) + '</a> (through ' + MONTHS[+e.e.slice(5, 7) - 1].slice(0, 3) + ' ' + (+e.e.slice(8)) + ')'; }).join(', ') : '';
+        document.getElementById('calPrev').disabled = (cy === now.getFullYear() && cm === now.getMonth());
+        document.getElementById('calNext').disabled = iso(cy, cm + 1 > 11 ? 0 : cm + 1, 1) > maxIso && iso(cy, cm, days) >= maxIso && !(SCH && cy * 12 + cm < 2027 * 12 + 5);
+        showDay(sel);
+      }
+      function showDay(day) {
+        var ev = EV.filter(function (e) { return e.d <= day && e.e >= day; }), sc = schoolOn(day);
+        var label = new Date(day + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+        var h = '<h3>' + label + '</h3>';
+        if (sc.length) h += '<p class="cal-sline">&#127979; ' + sc.map(esc).join(' &middot; ') + ' <a href="school-days-off-san-mateo.html">School days off &rarr;</a></p>';
+        h += ev.length ? '<ul>' + ev.map(function (e) { return '<li><a href="#ev-' + esc(e.id) + '"><strong>' + esc(e.n) + '</strong></a><span>' + esc([e.t, e.l].filter(Boolean).join(' · ')) + '</span></li>'; }).join('') + '</ul>' : '<p class="cal-none">No events we\'ve picked on this day yet. <a href="this-weekend.html">See this weekend &rarr;</a></p>';
+        document.getElementById('calDay').innerHTML = h;
+      }
+      document.getElementById('calGrid').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-day]'); if (!b) return;
+        sel = b.getAttribute('data-day'); draw();
+        if (window.gtag) gtag('event', 'calendar_day', { day: sel });
+      });
+      document.getElementById('calPrev').addEventListener('click', function () { cm--; if (cm < 0) { cm = 11; cy--; } sel = iso(cy, cm, 1) < today && cm === now.getMonth() ? today : iso(cy, cm, 1); draw(); });
+      document.getElementById('calNext').addEventListener('click', function () { cm++; if (cm > 11) { cm = 0; cy++; } sel = iso(cy, cm, 1); draw(); });
+      draw();
+      fetch('school-days-2026-27.json').then(function (r) { return r.json(); }).then(function (d) { SCH = d; draw(); }).catch(function () {});
+    })();
+    </script>
     <div class="ev-list">
-      <a class="ev" data-end="2027-01-10" href="https://onicerinks.com/" target="_blank" rel="noopener" style="--tc:#41614B;">
+      <a class="ev" id="ev-san-mateo-on-ice-2026" data-end="2027-01-10" href="https://onicerinks.com/" target="_blank" rel="noopener" style="--tc:#41614B;">
         <div class="ev-date"><span class="ev-mon">NOV</span><span class="ev-day">19</span></div>
         <div class="ev-body">
           <span class="ev-tag">Family</span>
@@ -149,7 +247,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-14" href="https://dsma.org/event/shop-small-to-win-big-in-san-mateo-2/" target="_blank" rel="noopener" style="--tc:#5E5446;">
+      <a class="ev" id="ev-shop-small-win-big-2026" data-end="2026-12-14" href="https://dsma.org/event/shop-small-to-win-big-in-san-mateo-2/" target="_blank" rel="noopener" style="--tc:#5E5446;">
         <div class="ev-date"><span class="ev-mon">NOV</span><span class="ev-day">23</span></div>
         <div class="ev-body">
           <span class="ev-tag">Shopping</span>
@@ -160,7 +258,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-13" href="https://dsma.org/event/sounds-of-the-season-business-casual-3/" target="_blank" rel="noopener" style="--tc:#5E5446;">
+      <a class="ev" id="ev-sounds-of-the-season-1213" data-end="2026-12-13" href="https://dsma.org/event/sounds-of-the-season-business-casual-3/" target="_blank" rel="noopener" style="--tc:#5E5446;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">13</span></div>
         <div class="ev-body">
           <span class="ev-tag">Holiday</span>
@@ -171,7 +269,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-13" href="https://dsma.org/events/" target="_blank" rel="noopener" style="--tc:#5E5446;">
+      <a class="ev" id="ev-kids-christmas-santa-piasc-1213" data-end="2026-12-13" href="https://dsma.org/events/" target="_blank" rel="noopener" style="--tc:#5E5446;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">13</span></div>
         <div class="ev-body">
           <span class="ev-tag">Holiday</span>
@@ -182,7 +280,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-13" href="https://dsma.org/event/holiday-ceramics-show-sale-at-central-park-2/" target="_blank" rel="noopener" style="--tc:#7D4E8C;">
+      <a class="ev" id="ev-holiday-ceramics-sale-1213" data-end="2026-12-13" href="https://dsma.org/event/holiday-ceramics-show-sale-at-central-park-2/" target="_blank" rel="noopener" style="--tc:#7D4E8C;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">13</span></div>
         <div class="ev-body">
           <span class="ev-tag">Market</span>
@@ -193,7 +291,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-13" href="https://sanmateopublic.libcal.com/event/18057522" target="_blank" rel="noopener" style="--tc:#41614B;">
+      <a class="ev" id="ev-persian-storytime-yalda-1213" data-end="2026-12-13" href="https://sanmateopublic.libcal.com/event/18057522" target="_blank" rel="noopener" style="--tc:#41614B;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">13</span></div>
         <div class="ev-body">
           <span class="ev-tag">Family</span>
@@ -204,7 +302,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-13" href="https://dsma.org/event/spin-the-wheel-night-at-color-me-mine/" target="_blank" rel="noopener" style="--tc:#5E5446;">
+      <a class="ev" id="ev-spin-the-wheel-cmm-1213" data-end="2026-12-13" href="https://dsma.org/event/spin-the-wheel-night-at-color-me-mine/" target="_blank" rel="noopener" style="--tc:#5E5446;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">13</span></div>
         <div class="ev-body">
           <span class="ev-tag">Workshop</span>
@@ -215,7 +313,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-15" href="https://www.cityofsanmateo.org/4669/500-E-4th-Ave-Block-20---Mixed-Use-Devel" target="_blank" rel="noopener" style="--tc:#8A6D3B;">
+      <a class="ev" id="ev-planning-commission-block-20-1215" data-end="2026-12-15" href="https://www.cityofsanmateo.org/4669/500-E-4th-Ave-Block-20---Mixed-Use-Devel" target="_blank" rel="noopener" style="--tc:#8A6D3B;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">15</span></div>
         <div class="ev-body">
           <span class="ev-tag">Community</span>
@@ -226,7 +324,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-16" href="https://dsma.org/event/christmas-kiln-cut-off/" target="_blank" rel="noopener" style="--tc:#5E5446;">
+      <a class="ev" id="ev-christmas-kiln-cutoff-1216" data-end="2026-12-16" href="https://dsma.org/event/christmas-kiln-cut-off/" target="_blank" rel="noopener" style="--tc:#5E5446;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">16</span></div>
         <div class="ev-body">
           <span class="ev-tag">Holiday</span>
@@ -237,7 +335,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-18" href="https://dsma.org/event/hot-cocoa-pottery-night/" target="_blank" rel="noopener" style="--tc:#5E5446;">
+      <a class="ev" id="ev-hot-cocoa-pottery-1218" data-end="2026-12-18" href="https://dsma.org/event/hot-cocoa-pottery-night/" target="_blank" rel="noopener" style="--tc:#5E5446;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">18</span></div>
         <div class="ev-body">
           <span class="ev-tag">Holiday</span>
@@ -248,7 +346,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-19" href="https://dsma.org/events/" target="_blank" rel="noopener" style="--tc:#7D4E8C;">
+      <a class="ev" id="ev-head-west-marketplace-1219" data-end="2026-12-19" href="https://dsma.org/events/" target="_blank" rel="noopener" style="--tc:#7D4E8C;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">19</span></div>
         <div class="ev-body">
           <span class="ev-tag">Market</span>
@@ -259,7 +357,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-19" href="https://sanmateopublic.libcal.com/event/17955080" target="_blank" rel="noopener" style="--tc:#5E5446;">
+      <a class="ev" id="ev-library-desmond-pringle-1219" data-end="2026-12-19" href="https://sanmateopublic.libcal.com/event/17955080" target="_blank" rel="noopener" style="--tc:#5E5446;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">19</span></div>
         <div class="ev-body">
           <span class="ev-tag">Holiday</span>
@@ -270,7 +368,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-19" href="https://dsma.org/event/learn-to-make-cinnamon-rolls-from-scratch-at-baking-arts-coffee/" target="_blank" rel="noopener" style="--tc:#5E5446;">
+      <a class="ev" id="ev-cinnamon-rolls-class-1219" data-end="2026-12-19" href="https://dsma.org/event/learn-to-make-cinnamon-rolls-from-scratch-at-baking-arts-coffee/" target="_blank" rel="noopener" style="--tc:#5E5446;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">19</span></div>
         <div class="ev-body">
           <span class="ev-tag">Workshop</span>
@@ -281,7 +379,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-20" href="https://dsma.org/event/muffins-with-mama/" target="_blank" rel="noopener" style="--tc:#41614B;">
+      <a class="ev" id="ev-muffins-with-mama-1220" data-end="2026-12-20" href="https://dsma.org/event/muffins-with-mama/" target="_blank" rel="noopener" style="--tc:#41614B;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">20</span></div>
         <div class="ev-body">
           <span class="ev-tag">Family</span>
@@ -292,7 +390,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-22" href="https://sanmateopublic.libcal.com/event/18062606" target="_blank" rel="noopener" style="--tc:#5E5446;">
+      <a class="ev" id="ev-library-teen-winter-party-1222" data-end="2026-12-22" href="https://sanmateopublic.libcal.com/event/18062606" target="_blank" rel="noopener" style="--tc:#5E5446;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">22</span></div>
         <div class="ev-body">
           <span class="ev-tag">Holiday</span>
@@ -303,7 +401,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-22" href="https://dsma.org/event/christmas-movie-night/" target="_blank" rel="noopener" style="--tc:#5E5446;">
+      <a class="ev" id="ev-cmm-christmas-movie-1222" data-end="2026-12-22" href="https://dsma.org/event/christmas-movie-night/" target="_blank" rel="noopener" style="--tc:#5E5446;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">22</span></div>
         <div class="ev-body">
           <span class="ev-tag">Holiday</span>
@@ -314,7 +412,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-23" href="https://dsma.org/event/ugly-christmas-sweater-night-raffle/" target="_blank" rel="noopener" style="--tc:#5E5446;">
+      <a class="ev" id="ev-cmm-ugly-sweater-raffle-1223" data-end="2026-12-23" href="https://dsma.org/event/ugly-christmas-sweater-night-raffle/" target="_blank" rel="noopener" style="--tc:#5E5446;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">23</span></div>
         <div class="ev-body">
           <span class="ev-tag">Holiday</span>
@@ -325,7 +423,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-28" href="https://dsma.org/event/kiddo-adventure-winter-camp/" target="_blank" rel="noopener" style="--tc:#41614B;">
+      <a class="ev" id="ev-kiddo-winter-camp-1228" data-end="2026-12-28" href="https://dsma.org/event/kiddo-adventure-winter-camp/" target="_blank" rel="noopener" style="--tc:#41614B;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">28</span></div>
         <div class="ev-body">
           <span class="ev-tag">Family</span>
@@ -336,7 +434,7 @@
           <span class="ev-cta">Details &rarr;</span>
         </div>
       </a>
-      <a class="ev" data-end="2026-12-31" href="https://dsma.org/events/" target="_blank" rel="noopener" style="--tc:#5E5446;">
+      <a class="ev" id="ev-nye-dinner-dance-piasc-1231" data-end="2026-12-31" href="https://dsma.org/events/" target="_blank" rel="noopener" style="--tc:#5E5446;">
         <div class="ev-date"><span class="ev-mon">DEC</span><span class="ev-day">31</span></div>
         <div class="ev-body">
           <span class="ev-tag">Holiday</span>

@@ -11,9 +11,9 @@
     gtag('js', new Date());
     (function(){var _i=false;try{var _p=new URLSearchParams(location.search);if(_p.get('internal')==='1')localStorage.setItem('sml-internal','1');if(_p.get('internal')==='0')localStorage.removeItem('sml-internal');_i=localStorage.getItem('sml-internal')==='1';}catch(e){}if(_i)gtag('set',{traffic_type:'internal'});gtag('config','G-ZBBC09ZJZQ',{});})();
   </script>
-  <!-- "Is there school tomorrow?" (Jason, 2026-12-13). Dates hand-entered from the districts' board-approved
+  <!-- "Is there school tomorrow?" (Jason, 2026-12-13). Dates hand-entered (in /school-days-2026-27.json) from the districts' board-approved
        2026-27 PDFs: SMFCSD (approved 2/22/2024) and SMUHSD (approved 10/23/2025). Update every summer for the
-       next school year: edit the CAL object below, the "checked" date, and the source links. -->
+       next school year: edit school-days-2026-27.json, the "checked" date, and the source links. -->
   <title>Is There School Tomorrow? San Mateo School Days Off 2026-27 | San Mateo Local</title>
   <meta name="description" content="Is there school tomorrow in San Mateo? Every 2026-27 day off, break and holiday for San Mateo-Foster City elementary and middle schools and San Mateo Union high schools." />
   <link rel="canonical" href="https://sanmateolocal.com/school-days-off-san-mateo.html" />
@@ -131,47 +131,8 @@
 
   <script>
   (function () {
-    // [start, end (inclusive), what, type]   types: break, holiday, staff (no school for students), min (minimum day), key (first/last day)
-    var CAL = {
-      smfcsd: { name: 'Elementary & middle (SMFCSD)', first: '2026-08-11', last: '2027-06-10', days: [
-        ['2026-08-10','2026-08-10','Staff work day','staff'],
-        ['2026-08-11','2026-08-11','First day of school','key'],
-        ['2026-09-07','2026-09-07','Labor Day','holiday'],
-        ['2026-09-21','2026-09-21','Yom Kippur','holiday'],
-        ['2026-10-02','2026-10-02','Staff development day','staff'],
-        ['2026-10-05','2026-10-09','Fall break','break'],
-        ['2026-11-11','2026-11-11','Veterans Day','holiday'],
-        ['2026-11-23','2026-11-27','Thanksgiving break (full week)','break'],
-        ['2026-12-17','2027-01-04','Winter break','break'],
-        ['2027-01-05','2027-01-05','Staff work day (students return Jan 6)','staff'],
-        ['2027-01-15','2027-01-15','Staff development day','staff'],
-        ['2027-01-18','2027-01-18','Martin Luther King Jr. Day','holiday'],
-        ['2027-02-15','2027-02-15',"Presidents' Day",'holiday'],
-        ['2027-03-26','2027-03-26','Staff development day','staff'],
-        ['2027-03-29','2027-04-02','Spring break','break'],
-        ['2027-05-31','2027-05-31','Memorial Day','holiday'],
-        ['2027-06-10','2027-06-10','Last day of school','key']
-      ]},
-      smuhsd: { name: 'High school (SMUHSD)', first: '2026-08-12', last: '2027-05-27', days: [
-        ['2026-08-10','2026-08-11','Teacher days','staff'],
-        ['2026-08-12','2026-08-12','First day of school','key'],
-        ['2026-09-07','2026-09-07','Labor Day','holiday'],
-        ['2026-09-11','2026-09-11','Minimum day','min'],
-        ['2026-10-12','2026-10-12','Professional development day','staff'],
-        ['2026-11-11','2026-11-11','Veterans Day','holiday'],
-        ['2026-11-25','2026-11-25','Staff recess','staff'],
-        ['2026-11-26','2026-11-27','Thanksgiving','holiday'],
-        ['2026-12-16','2026-12-18','Minimum days (fall semester ends Dec 18)','min'],
-        ['2026-12-21','2027-01-04','Winter break','break'],
-        ['2027-01-05','2027-01-05','Teacher workday (students return Jan 6)','staff'],
-        ['2027-01-18','2027-01-18','Martin Luther King Jr. Day','holiday'],
-        ['2027-01-25','2027-01-26','Professional development days','staff'],
-        ['2027-02-15','2027-02-15',"Presidents' Day",'holiday'],
-        ['2027-03-12','2027-03-12','Minimum day','min'],
-        ['2027-03-29','2027-04-02','Spring break','break'],
-        ['2027-05-25','2027-05-27','Minimum days (May 27 is the last day)','min']
-      ]}
-    };
+    // Dates live in /school-days-2026-27.json (shared with the Events month calendar). [start, end, what, type]
+    fetch('school-days-2026-27.json').then(function (r) { return r.json(); }).then(function (CAL) {
     var LABEL = { break: 'Break', holiday: 'Holiday', staff: 'No school', min: 'Minimum day', key: 'School day' };
     var PILL = { break: 'p-break', holiday: 'p-holiday', staff: 'p-staff', min: 'p-min', key: 'p-key' };
 
@@ -224,6 +185,7 @@
       b.addEventListener('click', function () { render(b.getAttribute('data-d')); });
     });
     render('smfcsd');
+    }).catch(function () { document.getElementById('answer').innerHTML = '<p class="note">Could not load the calendar. Try refreshing.</p>'; });
   })();
   </script>
 </body>
