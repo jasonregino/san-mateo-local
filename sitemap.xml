@@ -97,6 +97,8 @@
   <!-- NEIGHBORHOODS:END -->
   <url><loc>https://sanmateolocal.com/local-buzz.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://sanmateolocal.com/open-late-in-san-mateo.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sanmateolocal.com/school-days-off-san-mateo.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sanmateolocal.com/badge.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <!-- BUSINESS:START -->
   <url><loc>https://sanmateolocal.com/business/3-bees-coffee.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://sanmateolocal.com/business/pausa-bar-cookery.html</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
