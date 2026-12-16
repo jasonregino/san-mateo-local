@@ -184,7 +184,8 @@
     @media (prefers-reduced-motion: reduce) { .hoods .latest-rotator { position: static; min-height: 0; } .hoods .latest-rotator a { position: static; opacity: 1; transform: none; } }
     /* This Weekend lead + secondary (replaces the rotating ticker so the timely post is always visible) */
     .latest-lead { display: inline-flex; align-items: center; gap: 0.7rem; flex: 1 1 auto; min-width: 0; color: inherit; }
-    .latest-lead .ll-kick { flex: none; font-family: 'Inter', sans-serif; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; background: var(--clay); color: #fff; padding: 0.32rem 0.66rem; border-radius: 999px; white-space: nowrap; }
+    .latest-lead .ll-kick { flex: none; font-family: 'Inter', sans-serif; font-size: 0.84rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 800; background: var(--clay); color: #fff; padding: 0.5rem 1rem; border-radius: 999px; white-space: nowrap; box-shadow: 0 0 0 4px rgba(200,90,56,0.18), 0 6px 16px -6px rgba(165,73,43,0.55); }
+    .latest-lead .ll-dates { font-weight: 700; opacity: 0.95; }
     .latest-lead .ll-title { font-family: 'Cormorant Garamond', serif; font-size: 1.42rem; font-weight: 600; line-height: 1.18; letter-spacing: -0.01em; border-bottom: 1.5px solid transparent; }
     .latest-lead:hover .ll-title { border-bottom-color: var(--clay); }
     .latest-side { display: flex; align-items: center; gap: 0.4rem 1.2rem; flex: none; flex-wrap: wrap; }
@@ -192,7 +193,7 @@
     .latest-side a { font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; font-weight: 600; opacity: 1; border-bottom: 1px solid rgba(255,255,255,0.28); color: inherit; }
     .latest-side a:hover { border-bottom-color: var(--clay); opacity: 1; }
     .latest-side .hood-more { font-family: 'Inter', sans-serif; font-size: 0.84rem; font-weight: 600; letter-spacing: 0.02em; }
-    @media (max-width: 640px) { .latest-lead .ll-title { font-size: 1.2rem; } .latest-lead { gap: 0.5rem; } .latest-side { flex: 1 1 100%; } }
+    @media (max-width: 640px) { .latest-lead { display: grid; grid-template-columns: 1fr auto; gap: 0.65rem 0.5rem; align-items: center; } .latest-lead .ll-kick { grid-column: 1 / -1; justify-self: start; } .latest-lead .ll-title { font-size: 1.32rem; } .latest-side { flex: 1 1 100%; } }
 
     /* ===== Section scaffolding ===== */
     section { scroll-margin-top: 90px; }
@@ -429,7 +430,7 @@
   <div class="hoods" id="latest">
     <div class="wrap">
       <!-- LATEST:START -->
-      <a class="latest-lead" data-tw-date="2026-12-16" href="this-weekend.html"><span class="ll-kick">This Weekend</span><span class="ll-title">HEAD WEST With Santa, a Winter Formal and a Library Concert This Weekend</span><span aria-hidden="true">&rarr;</span></a>
+      <a class="latest-lead" data-tw-date="2026-12-16" href="this-weekend.html"><span class="ll-kick">This Weekend <span class="ll-dates">&middot; Dec 18–20</span></span><span class="ll-title">HEAD WEST With Santa, a Winter Formal and a Library Concert This Weekend</span><span aria-hidden="true">&rarr;</span></a>
       <div class="latest-side">
         <span class="side-label">Also new</span>
         <a href="whats-being-built-in-san-mateo.html">What's Being Built in San Mateo: Safeway, Block 20 and More</a>
