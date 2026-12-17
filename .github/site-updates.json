@@ -2,6 +2,12 @@
  "_about": "Site updates that are NOT blog posts (new pages, features, memorial additions). The Thursday newsletter draft lists entries dated within the last 10 days under 'New on San Mateo Local'. Add one whenever a non-post page or feature ships; check-site.mjs warns when a new page has no entry.",
  "updates": [
   {
+   "date": "2026-12-17",
+   "title": "Meet the local",
+   "url": "https://sanmateolocal.com/about.html",
+   "line": "The story behind San Mateo Local: born at Mills, raised on the Westside and in Shoreview, and still here."
+  },
+  {
    "date": "2026-12-01",
    "title": "Past word search puzzles",
    "url": "https://sanmateolocal.com/wordsearch.html#pastPuzzles",
