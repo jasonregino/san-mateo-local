@@ -948,6 +948,8 @@
       count.textContent=q?(shown+' of '+total+(total===1?' place':' places')):'';
     }
     input.addEventListener('input',apply);
+    // ?q=Talbot's opens the page already filtered to one place (used by the driving tour)
+    try{var q0=new URLSearchParams(location.search).get('q');if(q0){input.value=q0;apply();input.scrollIntoView({block:'start'});}}catch(e){}
   })();
   </script>
 
