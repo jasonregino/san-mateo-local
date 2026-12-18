@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBBC09ZJZQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    (function(){var _i=false;try{var _p=new URLSearchParams(location.search);if(_p.get('internal')==='1')localStorage.setItem('sml-internal','1');if(_p.get('internal')==='0')localStorage.removeItem('sml-internal');_i=localStorage.getItem('sml-internal')==='1';}catch(e){}if(_i)gtag('set',{traffic_type:'internal'});gtag('config','G-ZBBC09ZJZQ',{});})();
+  </script>
+  <title>San Mateo Then and Now: A Self-Guided Driving Tour | San Mateo Local</title>
+  <meta name="description" content="A self-guided San Mateo driving tour: 25 stops from Seal Point to Coyote Point, downtown, El Camino, Bay Meadows and Hillsdale. Where YouTube, Napster and PlayStation started, and the places locals remember." />
+  <link rel="canonical" href="https://sanmateolocal.com/san-mateo-driving-tour.html" />
+  <meta name="theme-color" content="#17323A" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="San Mateo Local" />
+  <meta property="og:title" content="San Mateo Then and Now: A Self-Guided Driving Tour" />
+  <meta property="og:description" content="25 stops, five legs, one afternoon. The San Mateo you remember, and the one it's becoming." />
+  <meta property="og:url" content="https://sanmateolocal.com/san-mateo-driving-tour.html" />
+  <meta property="og:image" content="https://sanmateolocal.com/images/tour/driving-tour-share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="San Mateo Then and Now: A Self-Guided Driving Tour" />
+  <meta name="twitter:description" content="25 stops, five legs, one afternoon. The San Mateo you remember, and the one it's becoming." />
+  <meta name="twitter:image" content="https://sanmateolocal.com/images/tour/driving-tour-share.jpg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <style>
+  :root{--tint:#E8EEF0;--btn:#0C5B62;--paper:#F6F0E4;--paper-2:#EFE7D5;--ink:#17323A;--soft:#47595C;--clay:#C85A38;--clay-deep:#A5492B;--bay:#0C5B62;--line:#E1D9C6;--card:#FFFDF7;--flag:#FFF1B8;--flag-ink:#5A4300}
+  *{box-sizing:border-box}
+  body{overflow-x:hidden;margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+  a{color:var(--bay);font-weight:600}
+  .wrap{max-width:46rem;margin:0 auto;padding:2rem 1rem 4rem}
+  .draft{background:var(--flag);color:var(--flag-ink);border:1.5px dashed #C9A227;border-radius:12px;padding:.9rem 1.1rem;font-size:.95rem}
+  .kick{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--clay-deep);font-weight:800;margin-top:1.6rem}
+  h1{font-family:'Cormorant Garamond',serif;font-size:2.6rem;line-height:1.05;margin:.3rem 0 .6rem;text-wrap:balance}
+  .dek{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;color:var(--soft);margin:0 0 1rem}
+  .glance{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin:1.2rem 0}
+  .glance p{margin:.25rem 0}
+  h2{font-family:'Cormorant Garamond',serif;font-size:1.7rem;margin:2.6rem 0 .2rem;padding-bottom:.4rem;border-bottom:2px solid var(--bay)}
+  .leg{color:var(--soft);font-size:.95rem;margin:.2rem 0 0}
+  .stop{margin:1.8rem 0}
+  .stop h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin:0 0 .1rem;line-height:1.2}
+  .stop h3 .n{display:inline-flex;align-items:center;justify-content:center;min-width:1.75rem;height:1.75rem;border-radius:50%;background:var(--clay);color:#fff;font:800 .82rem Inter,sans-serif;margin-right:.45rem;vertical-align:.15rem}
+  .star{font:700 .72rem Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--btn);color:#fff;border-radius:999px;padding:.15rem .55rem;margin-left:.4rem;vertical-align:.25rem}
+  .addr{font-size:.85rem;color:var(--soft);font-weight:600;letter-spacing:.03em;margin:0 0 .5rem}
+  .stop p{margin:.45rem 0}
+  .bn{background:var(--paper-2);border-left:3px solid var(--clay);border-radius:0 10px 10px 0;padding:.65rem .9rem;font-size:.95rem;margin:.7rem 0}
+  .bn b{color:var(--clay-deep);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;margin-right:.3rem}
+  .bn span{display:block}.bn span+span{margin-top:.3rem}
+  .more{font-size:.9rem;margin:.5rem 0 0}
+  .film{display:inline-block;background:var(--tint);color:var(--bay);font-size:.82rem;font-weight:700;border-radius:6px;padding:.1rem .45rem;margin:.2rem 0}
+  .r{background:var(--flag);color:var(--flag-ink);font-size:.85rem;font-weight:700;border-radius:6px;padding:.05rem .4rem}
+  .drive{font-size:.92rem;color:var(--soft);font-style:italic;margin:.9rem 0 0;padding-left:.9rem;border-left:2px dotted var(--line)}
+  figure{margin:.8rem 0}
+  figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+  figcaption{font-size:.78rem;color:var(--soft);margin-top:.3rem}
+  details.pop{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .9rem;margin:.6rem 0}
+  details.pop summary{cursor:pointer;font-weight:700;color:var(--bay)}
+  details.pop ul{margin:.5rem 0 .2rem;padding-left:1.1rem}
+  details.pop li{margin:.15rem 0}
+  .mapcard{margin:1.2rem 0}
+  #map{height:420px;border-radius:12px;border:1px solid var(--line)}
+  .mapnote{font-size:.82rem;color:var(--soft);margin:.4rem 0 0}
+  .pin{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font:800 11px Inter,sans-serif;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+  .go{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 0}
+  .btn{display:inline-block;background:var(--btn);color:#fff;text-decoration:none;border-radius:999px;padding:.45rem .95rem;font-size:.88rem}
+  .btn:hover,.btn:focus-visible{background:var(--ink)}
+  .choice{background:var(--card);border:2px solid var(--bay);border-radius:14px;padding:1rem 1.1rem;margin:1.2rem 0 .4rem}
+  .choice-h{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;margin:0 0 .2rem}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.8rem;margin-top:.7rem}
+  .opt{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:.8rem .9rem;display:flex;flex-direction:column}
+  .opt .btn{margin-top:auto;align-self:flex-start}
+  .opt .stat+p,.opt p:last-of-type{margin-bottom:.8rem}
+  .opt p{margin:.35rem 0}
+  .opt-h{font-weight:800;color:var(--clay-deep);margin:0 0 .2rem!important}
+  .stat{font-size:.88rem;font-weight:700;color:var(--bay)}
+  .ask{margin:.9rem 0;padding:.75rem 1rem;background:var(--card);border:1px dashed var(--bay);border-radius:10px}
+  .ask a{font-weight:700}
+  blockquote.memory{margin:.8rem 0;padding:.7rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:10px;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic}
+  blockquote.memory cite{display:block;font:600 .82rem Inter,sans-serif;font-style:normal;color:var(--soft);margin-top:.3rem}
+  figure.thumb{float:right;width:38%;max-width:200px;margin:.2rem 0 .6rem 1rem}
+  figure.thumb figcaption{font-size:.7rem}
+  .stop::after{content:"";display:block;clear:both}
+  ul.games{margin:.4rem 0 .6rem;padding-left:1.1rem}
+  ul.games li{margin:.2rem 0}
+  .photo{font:700 .72rem Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--clay);color:#fff;border-radius:999px;padding:.15rem .55rem;margin-left:.4rem;vertical-align:.25rem;white-space:nowrap}
+  .star,.photo{display:inline-block;white-space:nowrap;line-height:1.5}
+  .intro p{margin:.6rem 0;font-size:1.02rem}
+
+  [data-theme="dark"]{--paper:#181410;--paper-2:#241D17;--ink:#F2E7D4;--soft:#B6A88E;--clay:#E27D50;--clay-deep:#E27D50;--bay:#5BB8BE;--line:#3A2E24;--card:#211A15;--tint:#1F3236;--btn:#10717A}
+  [data-theme="dark"] .btn:hover,[data-theme="dark"] .btn:focus-visible{background:#0C5B62}
+  .wrap{padding-top:1rem}
+  header.site{border-bottom:1.5px solid var(--ink);background:var(--paper)}
+  header.site .bar{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px;padding:0 1.25rem}
+  .brand{display:flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--ink)}
+  .brand span{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.25rem;letter-spacing:-0.02em}
+  header nav a{color:var(--soft);text-decoration:none;font-size:.9rem;margin-left:1.2rem;font-weight:500}
+  header nav a:hover{color:var(--bay)}
+  .theme-toggle{background:none;border:1.5px solid var(--line);border-radius:999px;width:36px;height:36px;cursor:pointer;color:var(--ink);font-size:1rem;display:inline-flex;align-items:center;justify-content:center;flex:none;margin-left:.6rem}
+  .theme-toggle .sun{display:none}[data-theme="dark"] .theme-toggle .moon{display:none}[data-theme="dark"] .theme-toggle .sun{display:inline}
+  @media (max-width:560px){header nav{display:none}}
+  footer{border-top:1.5px solid var(--ink);margin-top:1rem;padding:2rem 0;color:var(--soft);font-size:.85rem}
+  footer .fw{max-width:46rem;margin:0 auto;padding:0 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;justify-content:space-between}
+  footer a{color:var(--soft);text-decoration:none;font-weight:500}
+  footer a:hover{color:var(--bay)}
+  footer .fnav a{margin-right:1rem}
+  .mapbtns{display:flex;gap:.5rem;margin:0 0 .5rem}
+  .mbtn{font:700 .85rem Inter,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.35rem .85rem;cursor:pointer}
+  .mbtn.on{background:var(--btn);border-color:var(--btn);color:#fff}
+  .stop{scroll-margin-top:1rem}
+  .leaflet-popup-content a{color:#0C5B62}
+</style>
+<script>(function(){try{var s=localStorage.getItem('sml-theme');document.documentElement.setAttribute('data-theme',s||'light');}catch(e){}})();</script>
+</head>
+<body>
+  <header class="site">
+    <div class="bar">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><circle cx="16" cy="14" r="6" fill="#C25B3A"/><path d="M1 27 Q9 19 16 23 T31 25 V32 H1 Z" fill="#41614B"/></svg>
+        <span>San Mateo Local</span>
+      </a>
+      <nav>
+        <a href="downtown-walking-tour.html">Walking Tour</a>
+        <a href="gone-but-not-forgotten.html">Gone But Not Forgotten</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch between day and night mode" onclick="(function(d){var t=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',t);try{localStorage.setItem('sml-theme',t)}catch(e){}})(document.documentElement)"><span class="moon" aria-hidden="true">&#9790;</span><span class="sun" aria-hidden="true">&#9728;</span></button>
+    </div>
+  </header>
+
+<div class="wrap">
+
+  <p class="kick">Explore San Mateo</p>
+  <h1>San Mateo Then and Now: A Driving Tour</h1>
+  <p class="dek">Load up the car, bring your parents or grandparents, and spend an afternoon driving through the San Mateo you remember, and the one it's becoming.</p>
+  <div class="intro">
+    <p>You'll start on top of an old city dump that's now one of the best bay views in town, and you'll finish there too. In between, you'll pass the corners where YouTube, Napster and PlayStation got their start, the racetrack where Seabiscuit won, the toy store every kid in town begged to visit, and a mall that's about to reinvent itself one more time.</p>
+    <p>You'll eat well along the way. Grab a musubi at Takahashi Market, here since 1906. Ravioli from Ravioli House, on B Street since the 1940s. A slice at Heidi's Pies, on El Camino since 1970. A burger at the Swingin' Door, pouring since 1955, and dinner at La Fonda, a family favorite since 1976.</p>
+    <p>Every stop has a then and a now: what used to be there, what's there today, and the story in between. Some you'll roll past with a "wait, that was there?" Some will make you pull over. Snap a photo at 15 of them and you'll join The Full Loop Club, with your name on our front page.</p>
+  </div>
+
+  <div class="glance">
+    <p><strong>Start and finish:</strong> Seal Point Park, 1901 J. Hart Clinton Dr</p>
+    <p><strong>Distance:</strong> about 19 miles of driving, plus a short walk downtown</p>
+    <p><strong>Time:</strong> about 2 hours of driving on a busy weekday, less on a weekend. Plan half a day with the stops.</p>
+    <p><strong>Five legs:</strong> the bay, downtown, down El Camino, Bay Meadows and Hillsdale, and back to the bay. Do it all, or pick a leg.</p>
+    <p><strong>How to use it:</strong> tap a leg's Google Maps button and it guides you stop to stop through that leg. When the leg ends, come back here and tap the next one. Downtown, you can walk a short loop or drive it, your choice.</p>
+  </div>
+
+  <div class="choice finish" id="finish">
+    <p class="choice-h">Join The Full Loop Club</p>
+    <p class="stat" style="margin:0 0 .4rem">15 stops. 15 photos. One hometown.</p>
+    <p>Before you start: drive the route and snap a photo at all 15 stops marked <span class="photo">📷 Photo stop</span>. They're the most picture-worthy spots on the tour. Send them to us, and we'll:</p>
+    <ul class="games">
+      <li>Add your photos to our gallery and the San Mateo Local pages for those places, with your name on them</li>
+      <li>Add your name to The Full Loop Club, featured on our front page</li>
+    </ul>
+    <p>Selfies welcome. Please keep other people's faces out unless they're in your group and say it's OK.</p>
+    <a class="btn" href="mailto:hello@sanmateolocal.com?subject=Full%20Loop%20Club%3A%20my%20tour%20photos">Send your tour photos</a>
+    <p class="stat" style="margin-top:.6rem">Tell us the name you want credited. By sending photos, you're OK with us posting them on San Mateo Local with that credit.</p>
+  </div>
+
+  <div class="mapcard">
+    <div class="mapbtns"><button type="button" class="mbtn on" data-view="all">Whole tour</button><button type="button" class="mbtn" data-view="downtown">Downtown close-up</button></div>
+    <div id="map" role="img" aria-label="Map of the 25 tour stops"></div>
+    <p class="mapnote">Numbered pins match the stops below. Tap a pin to jump to that stop. Lines connect stops in order, not the exact streets. Tap a leg's Google Maps button for turn-by-turn directions.</p>
+  </div>
+
+  <h2>Leg 1: The bay and the east side</h2>
+  <p class="leg">About 5 miles, 20 minutes of driving.</p>
+  <p class="go"><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=1901+J+Hart+Clinton+Dr,+San+Mateo,+CA&destination=545+1st+Ave,+San+Mateo,+CA&travelmode=driving&waypoints=1701+Coyote+Point+Dr,+San+Mateo,+CA|506+N+Delaware+St,+San+Mateo,+CA|406+E+3rd+Ave,+San+Mateo,+CA|221+S+Claremont+St,+San+Mateo,+CA" target="_blank" rel="noopener">Open Leg 1 in Google Maps</a></p>
+
+  <div class="stop" id="stop-1">
+    <h3><span class="n">1</span>Seal Point Park<span class="star">Take in the view</span><span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">1901 J. Hart Clinton Dr · <a href="/business/seal-point-park.html">our page</a></p>
+    <figure><img loading="lazy" src="/images/tour/seal-point.jpg" alt="Seal Point Park" onerror="this.parentNode.style.display='none'"><figcaption>Seal Point Park. Photo by mliu92, CC BY-SA 2.0, via Wikimedia Commons.</figcaption></figure>
+    <p>Start on top of the mound. You can drive up and look for a spot, but parking up top is limited, so most people park below and walk up. Once you're up there, face the water: Coyote Point, SFO and the San Francisco skyline are on your left, and the San Mateo Bridge stretches off to your right. The wind organ sits up top, and the bay breeze plays it.</p>
+    <p>Hard to believe, but this hill was the city dump. The East Third Avenue Landfill took San Mateo's trash from 1935 to 1982, about 1.73 million cubic yards of it on roughly 44 acres. It was capped and closed between 2000 and 2005, and reopened as a park, part of the same shoreline project as neighboring Ryder Park.</p>
+    <figure><img loading="lazy" src="/images/tour/jason-seal-point-bridge.jpg" alt="The San Mateo Bridge and the bay from the top of Seal Point" onerror="this.parentNode.style.display='none'"><figcaption>The view from the top: the San Mateo Bridge stretching across the bay. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <figure class="thumb"><img loading="lazy" src="/images/tour/jason-seal-point-art.jpg" alt="Public art sculptures on top of Seal Point" onerror="this.parentNode.style.display='none'"><figcaption>Public art up top. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <figure class="thumb"><img loading="lazy" src="/images/tour/jason-seal-point-path.jpg" alt="The bayfront path at Seal Point" onerror="this.parentNode.style.display='none'"><figcaption>The bay path at Seal Point. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <figure class="thumb"><img loading="lazy" src="/images/tour/jason-seal-point-art-bayview.jpg" alt="Two large polished metal sculptures on the gravel hilltop at Seal Point, with the bay behind" onerror="this.parentNode.style.display='none'"><figcaption>The hilltop art, with the whole bay behind it. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <div class="bn"><span><b>Before</b>The city landfill, 1935 to 1982.</span><span><b>Now</b>Bay views, walking paths, public art, a dog park, and windsurfers and kites when the afternoon wind picks up.</span></div>
+    <p class="drive">Drive: Highway 101 north one exit to Peninsula Avenue, then Coyote Point Drive into the park. About 3 miles. The park charges a $6 vehicle entry fee, waived for veterans, cars with a disabled placard, and seniors 62 and up on weekdays.</p>
+  </div>
+
+  <div class="stop" id="stop-2">
+    <h3><span class="n">2</span>Coyote Point and the lost "Coney Island of the West"<span class="star">Take a walk</span><span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">Coyote Point Dr · <a href="/business/coyote-point.html">our page</a></p>
+    <figure><img loading="lazy" src="/images/tour/pacific-city-entrance.png" alt="Pacific City entrance, 1922" onerror="this.parentNode.style.display='none'"><figcaption>Pacific City's entrance, 1922. Free photo (public domain), Daily Leader, May 24, 1922.</figcaption></figure>
+    <figure><img loading="lazy" src="/images/tour/pacific-city-crowds.webp" alt="Crowds at Pacific City" onerror="this.parentNode.style.display='none'"><figcaption>Crowds at Pacific City. Free photo (public domain).</figcaption></figure>
+    <p>On July 1, 1922, an amusement park called Pacific City opened right here, billed as the "Coney Island of the West." More than 100,000 people showed up on the Fourth of July. It had a giant wooden roller coaster called The Comet. But the strong afternoon winds and sewage in the bay drove the crowds away, and by 1925 it was gone.</p>
+    <p>One piece survived: its hand-carved 1921 Dentzel carousel now spins at the San Francisco Zoo. A historical marker near the board-sports rental tells the story.</p>
+    <p>During World War II the point became a Merchant Marine cadet school, and from 1946 to 1963 it was the main campus of San Mateo Junior College, today's College of San Mateo.</p>
+    <figure><img loading="lazy" src="/images/tour/coyote-point.jpg" alt="Coyote Point today" onerror="this.parentNode.style.display='none'"><figcaption>Coyote Point today. Photo by King of Hearts, CC BY-SA 4.0, via Wikimedia Commons.</figcaption></figure>
+    <p><strong>Park and take a mini hike.</strong> Start outside the perimeter. Depending on the weather, you might see people at the updated beach, and year round you'll see kite surfers. Walk east along the path to a spot where you can overlook the bay and see San Francisco and SFO, with planes coming in to land. Below is the marina, full of boats, and people fishing for striped bass, sting rays, sharks and sturgeon.</p>
+    <figure class="thumb"><img loading="lazy" src="/images/tour/jason-coyote-bluff-trail.jpg" alt="A shaded trail with a wooden fence along the bluff above the bay at Coyote Point" onerror="this.parentNode.style.display='none'"><figcaption>The bluff trail. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <figure class="thumb"><img loading="lazy" src="/images/tour/jason-coyote-sf-skyline.jpg" alt="The San Francisco skyline across the bay, seen from Coyote Point" onerror="this.parentNode.style.display='none'"><figcaption>San Francisco from the overlook. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <figure class="thumb"><img loading="lazy" src="/images/tour/jason-coyote-eucalyptus-path.jpg" alt="A paved path under tall eucalyptus trees at Coyote Point" onerror="this.parentNode.style.display='none'"><figcaption>The eucalyptus path. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <figure class="thumb"><img loading="lazy" src="/images/tour/jason-coyote-marina.jpg" alt="Sailboats tied up along a dock at the Coyote Point marina" onerror="this.parentNode.style.display='none'"><figcaption>Boats at the marina below. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <div class="bn"><span><b>Before</b>Pacific City amusement park (1922), then a wartime cadet school and a college campus.</span><span><b>Now</b>A bayfront park with a marina, trails and the CuriOdyssey science museum.</span></div>
+    <p class="drive">Drive: back out Peninsula Avenue, then left on North Delaware Street to San Mateo High. About a mile.</p>
+  </div>
+
+  <div class="stop" id="stop-3">
+    <h3><span class="n">3</span>San Mateo High School</h3>
+    <p class="addr">506 N Delaware St</p>
+    <figure><img loading="lazy" src="/images/tour/san-mateo-high.jpg" alt="San Mateo High School" onerror="this.parentNode.style.display='none'"><figcaption>San Mateo High School. Photo by mliu92, CC BY-SA 2.0, via Wikimedia Commons.</figcaption></figure>
+    <p>San Mateo High has turned out a remarkable list of graduates: the creator of Jeopardy!, a Country Music Hall of Famer, a three-time Oscar winner, a Masters champion and the co-founder of PayPal.</p>
+    <p><span class="film">On film: Dangerous Minds (1995)</span> Some indoor scenes were shot here. Most of the movie's school exteriors were filmed at Burlingame High.</p>
+    <details class="pop"><summary>Famous San Mateo High grads</summary>
+      <ul>
+        <li>Merv Griffin, 1942: creator of Jeopardy! and Wheel of Fortune</li>
+        <li>Conrad Hall, 1944: three-time Oscar winner for cinematography (Butch Cassidy and the Sundance Kid, American Beauty)</li>
+        <li>Lee Mendelson, 1950: producer of the Charlie Brown TV specials</li>
+        <li>Kris Kristofferson, 1954: songwriter and actor</li>
+        <li>Dan Duckhorn, 1955: Duckhorn Vineyards</li>
+        <li>George Archer, 1958: won the 1969 Masters</li>
+        <li>Dennis Haysbert, 1972: actor</li>
+        <li>Peter Thiel, 1985: co-founder of PayPal</li>
+        <li>David Binn, 1990: San Diego Chargers long snapper</li>
+        <li>Sam Francis, 1941: abstract painter</li>
+        <li>Also attended: Alicia Silverstone and Eric Dane. Atari co-founder Ted Dabney graduated here too.</li>
+      </ul>
+    </details>
+    <p class="drive">Drive: continue down Delaware and turn right on East 3rd Avenue.</p>
+  </div>
+
+  <div class="stop" id="stop-4">
+    <h3><span class="n">4</span>Verkada's headquarters, once a KFC</h3>
+    <p class="addr">406 E 3rd Ave</p>
+    <p>If you grew up around here, you may remember grabbing a bucket of chicken on this corner. In 2019 the city approved a new building to replace the old Kentucky Fried Chicken and three industrial buildings. Today it's the global headquarters of Verkada, which makes security cameras for schools and offices, finished in 2023 with 25 homes built in. <a href="/san-mateo-tech-hometown.html">More San Mateo tech history</a></p>
+    <div class="bn"><span><b>Before</b>A KFC and three industrial buildings.</span><span><b>Now</b>A 125,000-square-foot tech headquarters with homes.</span></div>
+    <p class="drive">Drive: turn left on Claremont Street to Takahashi Market.</p>
+  </div>
+
+  <div class="stop" id="stop-5">
+    <h3><span class="n">5</span>Claremont Street: Takahashi Market and Hassett Ace<span class="star">Grab a bite</span><span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">221 S Claremont St and 545 1st Ave · <a href="/business/takahashi-market.html">Takahashi Market</a> · <a href="/business/hassett-hardware.html">Hassett Ace</a></p>
+    <figure><img loading="lazy" src="/images/tour/takahashi.jpg" alt="Takahashi Market storefront" onerror="this.parentNode.style.display='none'"><figcaption>Takahashi Market today. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <p><strong>Takahashi Market</strong> has been here since 1906, when Tokutaro Takahashi opened a small general store. During World War II the family was sent to the Tanforan racetrack and then to internment camps, while son Kenge served in the famed 442nd Regimental Combat Team. They came home and reopened. Four generations later it's the Peninsula's go-to for poke and Spam musubi. <a href="/spotlight-takahashi-market.html">Read the full story</a></p>
+    <p><strong>Optional snack stop.</strong> Takahashi has great musubi options (open Wednesday through Sunday, closed Monday and Tuesday). Grab one to eat while you walk over toward Hassett Ace, the old Wisnom's, or save it for the rest of the trip. Park on the street if there's no parking on site.</p>
+    <p>Down the street, the <strong>San Mateo Buddhist Temple</strong> (2 S Claremont) grew from a first service held in a member's home in 1910. In its early years the congregation even met at Takahashi Market. It has been on Claremont since the early 1950s. The nearby Japanese American Community Center is staying put: the big Block 20 plan was changed to leave its building out. <a href="/whats-being-built-in-san-mateo.html">What's being built downtown</a></p>
+    <p>Around the corner on 1st Avenue is the hardware store generations of locals knew as <strong>Wisnom's</strong>, opened in 1905 and run by four generations of the Wisnom family before the Hassett family took over in 2009. The building was once a regional post office, and a wall of old bronze post office boxes is still hidden behind the shelves. <a href="/business/hassett-hardware.html">Hassett Ace Hardware</a></p>
+    <div class="bn"><span><b>Before</b>Wisnom's Hardware (1905 to 2009), in an old post office.</span><span><b>Now</b>Hassett Ace Hardware. Takahashi Market is still Takahashi Market.</span></div>
+    <p class="drive">Drive: head west a few blocks toward downtown and Central Park. That starts Leg 2.</p>
+  </div>
+
+  <h2>Leg 2: Downtown</h2>
+  <p class="leg">A short drive to Central Park, then a one-mile downtown loop you can walk or drive.</p>
+  <p class="go"><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=545+1st+Ave,+San+Mateo,+CA&destination=50+E+5th+Ave,+San+Mateo,+CA&travelmode=driving" target="_blank" rel="noopener">Drive to Central Park</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=50+E+5th+Ave,+San+Mateo,+CA&destination=50+E+5th+Ave,+San+Mateo,+CA&travelmode=walking&waypoints=505+S+B+St,+San+Mateo,+CA|445+S+B+St,+San+Mateo,+CA|222+E+4th+Ave,+San+Mateo,+CA|359+S+B+St,+San+Mateo,+CA|44+E+3rd+Ave,+San+Mateo,+CA|71+E+3rd+Ave,+San+Mateo,+CA|300+S+El+Camino+Real,+San+Mateo,+CA" target="_blank" rel="noopener">Walking route</a></p>
+
+  <div class="choice">
+      <p class="choice-h">Downtown: walk it or drive it</p>
+      <p>The next eight stops sit close together downtown. Pick whichever works for your group.</p>
+      <div class="opts">
+        <div class="opt">
+          <p class="opt-h">Walk the loop</p>
+          <p>Two easy ways to park:</p><ul><li><strong>Park at Central Park.</strong> The park fills the block between 5th Avenue (north), Laurel Avenue (east), 9th Avenue (south) and El Camino Real (west). There's an underground garage on the 5th Avenue side, and street parking on the other three sides, with a way into the park from every one. Walk east on 5th Avenue to Ravioli House on B Street and follow the stops in order. The loop ends back at the park, right where you parked.</li><li><strong>Or park near Ravioli House, Talbot's or the old Draeger's</strong> and start the walk right there. After Central Park, it's a short two-block walk back to your car.</li></ul>
+          <p class="stat">About 1.2 miles · about 2,500 steps · about 30 minutes of walking, plus time at each stop</p>
+          <p>Flat sidewalks the whole way, and walking skips the one-way streets.</p>
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=50+E+5th+Ave,+San+Mateo,+CA&destination=50+E+5th+Ave,+San+Mateo,+CA&travelmode=walking&waypoints=505+S+B+St,+San+Mateo,+CA|445+S+B+St,+San+Mateo,+CA|222+E+4th+Ave,+San+Mateo,+CA|359+S+B+St,+San+Mateo,+CA|44+E+3rd+Ave,+San+Mateo,+CA|71+E+3rd+Ave,+San+Mateo,+CA|300+S+El+Camino+Real,+San+Mateo,+CA" target="_blank" rel="noopener">Walking route</a>
+        </div>
+        <div class="opt">
+          <p class="opt-h">Stay in the car</p>
+          <p>Not up for the walk? Drive past the same stops instead. The stops come up in the same order as the walk. Downtown has one-way streets, so Google may take you around a block here and there. Just follow it, and you'll finish at Central Park.</p>
+          <p class="stat">About 1 mile · about 10 minutes of driving</p>
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=545+1st+Ave,+San+Mateo,+CA&destination=50+E+5th+Ave,+San+Mateo,+CA&travelmode=driving&waypoints=505+S+B+St,+San+Mateo,+CA|445+S+B+St,+San+Mateo,+CA|222+E+4th+Ave,+San+Mateo,+CA|359+S+B+St,+San+Mateo,+CA|44+E+3rd+Ave,+San+Mateo,+CA|71+E+3rd+Ave,+San+Mateo,+CA|300+S+El+Camino+Real,+San+Mateo,+CA" target="_blank" rel="noopener">Driving route</a>
+        </div>
+      </div>
+    </div>
+
+  <div class="stop" id="stop-6">
+    <h3><span class="n">6</span>Ravioli House<span class="star">Grab a bite</span><span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">505 S B St · <a href="/business/ravioli-house.html">our page</a></p>
+    <p>Handmade ravioli and Italian deli sandwiches on B Street since the 1940s, under a few different owners over the years. Worth a stop for lunch to go. It's a lunch spot, closed Sundays. <a href="/legacies.html">More San Mateo Legacies</a></p>
+    <p class="drive">Walk: a few doors up B Street to Talbot's.</p>
+  </div>
+
+  <div class="stop" id="stop-7">
+    <h3><span class="n">7</span>Talbot's Toyland<span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">445 S B St, at 5th Ave</p>
+    <figure><img loading="lazy" src="/images/tour/talbots.jpg" alt="Talbot's Toyland" onerror="this.parentNode.style.display='none'"><figcaption>Talbot's Toyland. Photo by Suiren2022, CC BY-SA 4.0, via Wikimedia Commons.</figcaption></figure>
+    <p>For 66 years, this was where San Mateo kids pressed their noses against the glass. Talbot's opened in 1953 and kept growing by taking over its neighbors one at a time, a dry cleaner, then a paint store, then a bank, until it held 45,000 toys. It was still run by the founding family, three generations in, when it closed in early 2020. Who remembers going to the train section and the RC car tracks?</p>
+    <p><span class="film">On film: Nine Months (1995)</span> The store was the set for the slapstick fistfight between Hugh Grant, Tom Arnold and a giant purple dinosaur named "Arnie."</p>
+    <div class="bn"><span><b>Before</b>Talbot's Toyland, 1953 to 2020.</span><span><b>Now</b>The building still stands, with kids' silhouettes in the windows. The city approved a new project here in May 2026: 71 affordable homes plus offices and shops.</span></div>
+    <p class="drive">Walk: look across the street to the old Draeger's.</p>
+  </div>
+
+  <div class="stop" id="stop-8">
+    <h3><span class="n">8</span>Levy Bros. and Wollmer's Music, East 4th Avenue</h3>
+    <p class="addr">222 and 225 E 4th Ave</p>
+    <figure><img loading="lazy" src="/images/tour/draegers.jpg" alt="The Draeger's Market building on East 4th Avenue" onerror="this.parentNode.style.display='none'"><figcaption>The Draeger's building in 2022, where Levy Bros. once stood. Photo by <a href="https://www.flickr.com/photos/mliu92/52511562908/">mliu92</a>, CC BY-SA 2.0, via Flickr.</figcaption></figure>
+    <p>Levy Bros. started in Half Moon Bay in 1872 and came to San Mateo around 1900. From 1931 its San Mateo store was at 51 E 3rd Ave, and in 1952 it moved into a grand new store on this block, complete with San Mateo's first escalator. The company closed for good in 1986. Draeger's Market took over the spot in 1997 and closed in February 2025, and the building is coming down for a new project with offices, below-market-rate homes and a smaller grocery store. <a href="/whats-being-built-in-san-mateo.html">See the plans</a></p>
+    <p>Across the street at 225 E 4th Ave, where the T-Mobile is now, was <strong>Wollmer's Music</strong>, which moved here from Burlingame in the early 1980s and closed in 2006.</p>
+    <div class="bn"><span><b>Before</b>Levy Bros. department store, then Draeger's Market. Wollmer's Music across the street.</span><span><b>Now</b>Demolition and a new building on the way. T-Mobile at 225.</span></div>
+    <p class="more"><a href="/gone-but-not-forgotten.html">More of what's gone: Gone But Not Forgotten</a></p>
+    <p class="drive">Walk: up B Street to the old Thrifty, between 3rd and 4th.</p>
+  </div>
+
+  <div class="stop" id="stop-9">
+    <h3><span class="n">9</span>The Baywood Theater, then Thrifty<span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">359 S B St</p>
+    <p>Look down at the entrance. The terrazzo still spells out "Thrifty Cut Rate Drug Stores," but this building started as something grander. The Baywood Theater opened on August 20, 1931, a 1,081-seat Streamline Moderne movie palace, the biggest in San Mateo. It closed in 1953 and became a Thrifty, home of the ice cream counter every '80s and '90s kid remembers.</p>
+    <p>The ice cream counter sat up at the front of the store. After the grown-ups paid at the register, heading to that counter was the treat. Most people grabbed a scoop, or a double, on the way out. Chocolate chip and butter pecan were the favorites. What was yours?</p>
+    <div class="bn"><span><b>Before</b>The Baywood Theater (1931 to 1953), then Thrifty.</span><span><b>Now</b>CorePower Yoga.</span></div>
+    <p class="drive">Walk: to 3rd Avenue. Need a coffee? <a href="/business/3-bees-coffee.html">3 Bees Coffee</a> is right on 3rd at 224 E 3rd Ave.</p>
+  </div>
+
+  <div class="stop" id="stop-10">
+    <h3><span class="n">10</span>The Benjamin Franklin<span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">44 E 3rd Ave</p>
+    <figure><img loading="lazy" src="/images/tour/ben-franklin-postcard.jpg" alt="Hotel Benjamin Franklin postcard" onerror="this.parentNode.style.display='none'"><figcaption>Hotel Benjamin Franklin postcard, about 1930 to 1945. Free photo (public domain), Tichnor Brothers; Boston Public Library.</figcaption></figure>
+    <p>Opened June 28, 1927, at nine stories it towered over downtown. It isn't named for the Founding Father: the name blends its original owners, A.C. Franklin and Benjamin Getz. It went up where the Peninsula Hotel once stood, a converted mansion that burned in 1920. From 1946 until 2003, it housed United Airlines crews on layovers.</p>
+    <figure><img loading="lazy" src="/images/tour/draper.jpg" alt="Draper University today" onerror="this.parentNode.style.display='none'"><figcaption>The building today as Draper University. Photo by mliu92, CC BY-SA 2.0, via Wikimedia Commons.</figcaption></figure>
+    <div class="bn"><span><b>Before</b>The Peninsula Hotel, then the Hotel Benjamin Franklin.</span><span><b>Now</b>Draper University, a startup school. Tim Draper bought the building in 2011.</span></div>
+    <p class="more">Like old buildings? Park and walk our <a href="/downtown-walking-tour.html">downtown walking tour</a> another day.</p>
+    <p class="drive">Walk: a few doors along 3rd.</p>
+  </div>
+
+  <div class="stop" id="stop-11">
+    <h3><span class="n">11</span>The block where YouTube started<span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">66 and 71 E 3rd Ave · <a href="/business/amici-s-east-coast-pizzeria.html">Amici's</a></p>
+    <figure><img loading="lazy" src="/images/tour/youtube-hq-2006.jpg" alt="Amici's East Coast Pizzeria and Ni-Mo Japanese Cuisine on East 3rd Avenue in 2006, with YouTube's first office upstairs" onerror="this.parentNode.style.display='none'"><figcaption>YouTube's first office was upstairs, above Amici's and a Japanese restaurant, in 2006. Photo by <a href="https://commons.wikimedia.org/wiki/File:Youtubeheadquarters.jpg">Coolcaesar</a>, CC BY-SA 3.0, via Wikimedia Commons.</figcaption></figure>
+    <figure><img loading="lazy" src="/images/tour/sm-theatre.jpg" alt="The old San Mateo Theatre building on East 3rd Avenue" onerror="this.parentNode.style.display='none'"><figcaption>The old San Mateo Theatre building, across 3rd Avenue from Amici's, in 2021. YouTube's office was on the other side of the street. Photo by <a href="https://www.flickr.com/photos/mliu92/51079911442/">mliu92</a>, CC BY-SA 2.0, via Flickr.</figcaption></figure>
+    <p>Look up as you pass Amici's East Coast Pizzeria. In 2005, YouTube's first office was upstairs at 71 East 3rd Avenue, before it moved to San Bruno in 2006 and sold to Google for $1.65 billion. Right across 3rd Avenue at 66 is the old San Mateo Theatre, which stopped showing movies long ago but was never torn down. It's offices and shops today.</p>
+    <div class="bn"><span><b>Before</b>YouTube's first office and a movie theater, on one block.</span><span><b>Now</b>Amici's is still serving pizza. There's no plaque.</span></div>
+    <p class="more"><a href="/san-mateo-tech-hometown.html">The full tech story: You've Used More San Mateo Than You Think</a></p>
+    <p class="drive">Walk: keep going up 3rd Avenue and cross El Camino Real. The mosaic is right there, facing El Camino.</p>
+  </div>
+
+  <div class="stop" id="stop-12">
+    <h3><span class="n">12</span>El Camino at 3rd and 4th: the Giannini mosaic and Napster's bank<span class="star">Worth a stop</span><span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">300 S El Camino Real (mosaic) and the corner building next door at 4th Avenue: 390 S El Camino Real (US Bank) and 4 W 4th Ave (the old Napster floors)</p>
+    <figure><img loading="lazy" src="/images/tour/giannini-mosaic.jpg" alt="The 1963 Giannini mosaic mural" onerror="this.parentNode.style.display='none'"><figcaption>Photo by Shannon Badiee, public domain, via Wikimedia Commons.</figcaption></figure>
+    <p>Once you cross El Camino, look up at the wall facing the street. This huge 1963 mosaic, five panels about 25 feet high and 90 feet across, tells the life story of A.P. Giannini, who lived in San Mateo for decades, at his Seven Oaks estate on El Cerrito Avenue, and founded the Bank of Italy, which became Bank of America. It was designed by artist Louis Macouillard and set tile by tile by Alfonso Pardiñas. A 1972 photo in the San Mateo County Historical Association's collection calls it the "Giannini Memorial."</p>
+    <p>Now look at the building right next door, to the south, on the corner of 4th Avenue and El Camino. Today it's a US Bank.</p>
+    <p>In 1999 and 2000, the most talked-about company in music worked out of the top floors of this building, back when it was a Union Bank. On May 3, 2000, Metallica's Lars Ulrich hand-delivered boxes holding about 60,000 pages of Napster usernames to the company here. Napster moved to Redwood City that July.</p>
+    <div class="bn"><span><b>Before</b>Napster upstairs in a bank with a drive-through and a red Union Bank sign.</span><span><b>Now</b>A US Bank, with a coworking space and rooftop deck upstairs where Napster used to be. The 1963 mosaic is still on the Bank of America wall.</span></div>
+    <p class="drive">Walk: south on El Camino two blocks to Central Park, where you parked.</p>
+  </div>
+
+  <div class="stop" id="stop-13">
+    <h3><span class="n">13</span>Central Park<span class="star">Take a walk</span><span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">Bounded by 5th Avenue, Laurel Avenue, 9th Avenue and El Camino Real · <a href="/business/central-park.html">our page</a></p>
+    <figure><img loading="lazy" src="/images/tour/central-park.jpg" alt="Central Park, San Mateo" onerror="this.parentNode.style.display='none'"><figcaption>Central Park. Free photo (public domain) by Schmiteye, via Wikimedia Commons.</figcaption></figure>
+    <figure class="thumb"><img loading="lazy" src="/images/tour/jason-central-park-gate.jpg" alt="The Central Park entrance arch on El Camino Real" onerror="this.parentNode.style.display='none'"><figcaption>The Central Park arch. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <p>You're back where you parked. Finish the walk with a loop through the park.</p>
+    <p>In 1922 the city paid $80,000 for the first 16 acres of the Kohl estate and made it San Mateo's first public park. The mansion briefly housed the brand-new junior college before it came down in 1928. Park and walk: the Japanese Tea Garden (designed in 1966 by Nagao Sakurai, once a landscape architect for Tokyo's Imperial Palace), the stone pagoda from sister city Toyonaka (1963), Leon the copper giraffe (1978) and the little train, running since 1948.</p>
+    <figure><img loading="lazy" src="/images/tour/jason-tea-garden.jpg" alt="The pond in the Japanese Tea Garden at Central Park" onerror="this.parentNode.style.display='none'"><figcaption>The Japanese Tea Garden. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <figure class="thumb"><img loading="lazy" src="/images/tour/jason-tea-garden-koi.jpg" alt="Koi in the Japanese Tea Garden pond" onerror="this.parentNode.style.display='none'"><figcaption>Say hi to the koi. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <figure class="thumb"><img loading="lazy" src="/images/tour/jason-leon-giraffe.jpg" alt="Leon, the copper giraffe statue, on the lawn at Central Park" onerror="this.parentNode.style.display='none'"><figcaption>Leon the giraffe, by the tennis courts. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <figure class="thumb"><img loading="lazy" src="/images/tour/jason-central-park-lights.jpg" alt="A tree wrapped in holiday lights in Central Park" onerror="this.parentNode.style.display='none'"><figcaption>Central Park at the holidays. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <div class="bn"><span><b>Before</b>The Kohl family estate.</span><span><b>Now</b>The city's central park, free and open every day.</span></div>
+    <p class="drive">Back in the car: south on El Camino Real to Jack's, just past Borel Avenue.</p>
+  </div>
+
+  <h2>Leg 3: Down El Camino</h2>
+  <p class="leg">About 5 miles, 30 minutes of driving in traffic.</p>
+  <p class="go"><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=50+E+5th+Ave,+San+Mateo,+CA&destination=106+E+25th+Ave,+San+Mateo,+CA&travelmode=driving&waypoints=1750+S+El+Camino+Real,+San+Mateo,+CA|1941+S+El+Camino+Real,+San+Mateo,+CA|451+W+20th+Ave,+San+Mateo,+CA|2121+S+El+Camino+Real,+San+Mateo,+CA|2310+S+El+Camino+Real,+San+Mateo,+CA" target="_blank" rel="noopener">Open Leg 3 in Google Maps</a></p>
+
+  <div class="stop" id="stop-14">
+    <h3><span class="n">14</span>The Borel estate, and where Santana and the Grateful Dead recorded</h3>
+    <p class="addr">1750 S El Camino Real (Jack's, the old Lyon's) and 1737 S El Camino Real (the studio), across the street from each other, near Borel Ave and Highway 92</p>
+    <p>In 1874, Swiss banker Antoine Borel paid $25,000 for 300 acres here. His estate's chapel was torn down in December 1961 to make room for Highway 92, but its bell, a 1908 gift from Borel, lives on at Hillbarn Theatre in Foster City.</p>
+    <p>Right by the old estate grounds, El Camino later picked up a piece of rock history. Park by Jack's, the old Lyon's, and look across El Camino at the spa-supply store. That's the old studio. You could throw a baseball at it.</p>
+    <p>Pacific Recording, at 1737 South El Camino, opened in 1968 as the Bay Area's first 16-track studio. Santana recorded its first two albums here, the Grateful Dead cut part of Aoxomoxoa, and the Doobie Brothers made their debut. Right across El Camino at 1750, where you're parked, was Lyon's, the all-night booth-and-counter coffee shop.</p>
+    <p>One more local link: Neal Schon, who joined Santana as a teenager and went on to co-found Journey, went to Aragon High here in San Mateo. He left before graduating to chase a rock career.</p>
+    <blockquote class="memory">&ldquo;While attending Borel I was privileged to take a tour as member of the student council.&rdquo;<cite>Frank G., who grew up in San Mateo</cite></blockquote>
+    <div class="bn"><span><b>Before</b>Antoine Borel's 300-acre estate. Later, Pacific Recording at 1737 and Lyon's across the street at 1750.</span><span><b>Now</b>Offices and shops along El Camino and Highway 92. The old studio building at 1737 is a spa-supply store, and Jack's Restaurant and Bar is in the old Lyon's at 1750.</span></div>
+    <p class="more"><a href="/gone-but-not-forgotten.html">Both are on Gone But Not Forgotten</a></p>
+    <p class="drive">Drive: south on El Camino toward 20th Avenue.</p>
+  </div>
+
+  <div class="stop" id="stop-15">
+    <h3><span class="n">15</span>Heidi's Pies<span class="star">Grab a bite</span><span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">1941 S El Camino Real · <a href="/business/heidis-pies.html">our page</a></p>
+    <figure class="thumb"><img loading="lazy" src="/images/tour/heidis.jpg" alt="A slice of Heidi's blueberry pie" onerror="this.parentNode.style.display='none'"><figcaption>Heidi's blueberry pie. Photo by Willis Lam, CC BY-SA 2.0, via Wikimedia Commons.</figcaption></figure>
+    <p>Pie break. Heidi's has been serving pies on El Camino since 1970, and Victor Caamal has worked here for more than 50 of those years. It was set to close in 2025 until a lease extension saved it for a few more years, so go while you can.</p>
+    <p class="drive">Drive: turn right on 20th Avenue and head west, toward the hills, to Serra.</p>
+  </div>
+
+  <div class="stop" id="stop-16">
+    <h3><span class="n">16</span>Serra High</h3>
+    <p class="addr">451 W 20th Ave</p>
+    <figure><img loading="lazy" src="/images/tour/serra-high.jpg" alt="Serra High main entrance" onerror="this.parentNode.style.display='none'"><figcaption>Serra High's main entrance. Photo by BrokenSphere, CC BY-SA 3.0, via Wikimedia Commons.</figcaption></figure>
+    <p>Few high schools anywhere can match this sports lineup: Barry Bonds (class of 1982), Hall of Famer Lynn Swann (1970) and Tom Brady (1995), who was also drafted as a catcher by the Montreal Expos that same year. Big leaguers Gregg Jefferies and Jim Fregosi went here too.</p>
+    <p class="drive">Drive: back down 20th to El Camino, turn right, and head south. You can't miss the tower.</p>
+  </div>
+
+  <div class="stop" id="stop-17">
+    <h3><span class="n">17</span>Tower Plaza, the old Bay View building</h3>
+    <p class="addr">2121 S El Camino Real</p>
+    <p>You can't miss it: 12 stories and 169 feet of concrete, built around 1974. In the 1970s it was the headquarters of Bay View Federal Savings, which is where the Bay View name comes from. Locals who watched it go up remember it looking like it was built from the top down.</p>
+    <div class="bn"><span><b>Before</b>Bay View Federal Savings' headquarters.</span><span><b>Now</b>Offices, with a plan to turn the tower into 144 apartments.</span></div>
+    <p class="drive">Drive: continue south on El Camino to 23rd Avenue.</p>
+  </div>
+
+  <div class="stop" id="stop-18">
+    <h3><span class="n">18</span>La Fonda</h3>
+    <p class="addr">2310 S El Camino Real · <a href="/business/la-fonda-de-san-mateo.html">our page</a></p>
+    <p>A family Mexican restaurant serving San Mateo since 1976, in a house built in the 1920s.</p>
+    <p class="drive">Drive: two blocks south, then left on 25th Avenue.</p>
+  </div>
+
+  <div class="stop" id="stop-19">
+    <h3><span class="n">19</span>25th Avenue and the Swingin' Door<span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">106 E 25th Ave · <a href="/25th-avenue-san-mateo.html">25th Avenue guide</a></p>
+    <figure><img loading="lazy" src="/images/tour/swingin-door.jpg" alt="The painted Swingin' Door sign with a Union Jack" onerror="this.parentNode.style.display='none'"><figcaption>The Swingin' Door's painted wall, 2007. Photo by <a href="https://www.flickr.com/photos/eekim/1370591146/">eekim</a>, CC BY 2.0, via Flickr.</figcaption></figure>
+    <p>The Swingin' Door opened in December 1955, started by the Fey brothers, grandsons of the man who invented the slot machine. Around 1969 someone fired a gunshot through the front door, and the bullet is still lodged in the bar. It ran as the Prince of Wales pub from 1971 until 2006, when the original name came back. Its fiery XXX burger made it onto the Food Network show Heat Seekers. <a href="/business/swingin-door.html">our page</a></p>
+    <p><span class="film">On film: Chasing Mavericks (2012)</span> In October 2011, film crews closed 25th Avenue and Hacienda Street and dressed the storefronts to stand in for Santa Cruz.</p>
+    <p class="drive">Drive: east on 25th, then left on Delaware into the Event Center.</p>
+  </div>
+
+  <h2>Leg 4: Bay Meadows and Hillsdale</h2>
+  <p class="leg">About 2 miles, 13 minutes of driving.</p>
+  <p class="go"><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=106+E+25th+Ave,+San+Mateo,+CA&destination=60+31st+Ave,+San+Mateo,+CA&travelmode=driving&waypoints=1346+Saratoga+Dr,+San+Mateo,+CA|Franklin+Pkwy+%26+S+Delaware+St,+San+Mateo,+CA" target="_blank" rel="noopener">Open Leg 4 in Google Maps</a></p>
+
+  <div class="stop" id="stop-20">
+    <h3><span class="n">20</span>The County Fair and Bay Meadows<span class="star">Worth a stop</span><span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">San Mateo County Event Center, 1346 Saratoga Dr, then Franklin Pkwy · <a href="/business/sm-county-event-center.html">Event Center</a> · <a href="/bay-meadows.html">Bay Meadows guide</a></p>
+    <figure><img loading="lazy" src="/images/tour/bay-meadows-2008.jpg" alt="Bay Meadows, August 2008" onerror="this.parentNode.style.display='none'"><figcaption>Racing at Bay Meadows on its final weekend, August 16, 2008. Free photo (public domain), by Seeyardee.</figcaption></figure>
+    <p><strong>The fair.</strong> Pull into the Event Center first. This is where the San Mateo County Fair happens every June. It started in 1926 as the "Little Flower Show" at McKinley School in Burlingame. In 1935 it moved next door to the racetrack as the San Mateo County Products &amp; Floral Fiesta, and it's been on this ground ever since. The 2024 fair was its 90th.</p>
+    <p>Today it runs about nine days in early June, with rides, food, pig races and a Main Stage where the concerts are free with fair admission. The Main Stage has drawn some big names over the years: Boyz II Men and The Pointer Sisters (2012), Kansas and The Spinners (2016), War, Smash Mouth and The Ohio Players (2017), Sheila E. and Sugar Ray (2018), The Commodores and Gloria Gaynor (2022), American Idol winner Iam Tongi for the 90th (2024) and Jefferson Starship (2025).</p>
+    <p>Bay Area favorite Tower of Power keeps coming back, with shows in 2011, 2012, 2016 and 2017. Its late-1970s bassist, Victor Conte, later lived in San Mateo.</p>
+    <p>One more first happened here: the very first Maker Faire, in April 2006. About 20,000 people came to see what tinkerers and inventors had built. It grew into a worldwide event and drew more than 125,000 to the Event Center by 2018.</p>
+    <p><strong>The racetrack.</strong> Then drive Franklin Parkway, through what used to be the track. For nearly 75 years this was San Mateo's grandstand. Bay Meadows Racetrack opened November 13, 1934. Founder William P. Kyne made it a place of firsts, including one of the first photo-finish cameras in racing. Seabiscuit won the Bay Meadows Handicap here in 1937 and 1938, and a young Willie Shoemaker won his first stakes race here. The last race was run on August 17, 2008, during the County Fair meet.</p>
+    <p>Does anyone else remember the playground in the center of the track? To get there, you walked through an actual tunnel under the racetrack to the infield.</p>
+    <p><span class="film">On film: The Killing (1956)</span> Stanley Kubrick shot the racetrack scenes here, with the track renamed "Lansdowne."</p>
+    <figure><img loading="lazy" src="/images/tour/fiesta-hall.jpg" alt="Fiesta Hall at the Event Center" onerror="this.parentNode.style.display='none'"><figcaption>Fiesta Hall at the San Mateo County Event Center. Free photo (CC0) by Pedro Xing, via Wikimedia Commons.</figcaption></figure>
+    <figure><img loading="lazy" src="/images/tour/jason-bay-meadows-caltrain.jpg" alt="Hillsdale Caltrain station with the new Bay Meadows office buildings and the Roblox headquarters" onerror="this.parentNode.style.display='none'"><figcaption>The new Bay Meadows from the Hillsdale Caltrain platform. Roblox's headquarters is the glass building at the far end. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <p>Today the old track is a whole neighborhood of homes, parks and offices on about 83 acres, steps from the Hillsdale Caltrain station. Roblox moved its headquarters here on January 1, 2025, on the old racetrack land.</p>
+    <figure><img loading="lazy" src="/images/tour/bay-meadows-station.jpg" alt="Bay Meadows today" onerror="this.parentNode.style.display='none'"><figcaption>Bay Meadows today. Free photo (CC0) by Pedro Xing, via Wikimedia Commons.</figcaption></figure>
+    <div class="bn"><span><b>Before</b>Bay Meadows Racetrack, 1934 to 2008, with the County Fair next door since 1935.</span><span><b>Now</b>The Bay Meadows neighborhood and Roblox's headquarters. The fair is still here every June.</span></div>
+    <p class="drive">Drive: out to Saratoga Drive, then right on Franklin Parkway through the new Bay Meadows neighborhood, toward 31st Avenue and Hillsdale.</p>
+  </div>
+
+  <div class="stop" id="stop-21">
+    <h3><span class="n">21</span>Hillsdale Shopping Center<span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">60 31st Ave · <a href="/business/hillsdale-shopping-center.html">our page</a></p>
+    <figure><img loading="lazy" src="/images/tour/hillsdale-1950s.jpg" alt="Hillsdale Shopping Center, 1950s postcard" onerror="this.parentNode.style.display='none'"><figcaption>Hillsdale in the 1950s. Free photo (public domain), postcard via Wikimedia Commons.</figcaption></figure>
+    <p>Hillsdale has reinvented itself about once a generation, and it's about to do it again.</p>
+    <p><strong>1950s: open air.</strong> Developer David Bohannon opened Hillsdale in 1954 as an open-air center on old dairy-farm land, anchored by a brand-new Macy's. Sears had already picked the site for one of its first suburban stores. While it was being built, the Bohannons gave sculptor Beniamino Bufano a place to live and a studio in the basement. His smooth animal sculptures are still here, and they're staying through the redevelopment. Remember the Farmer's Market at the north end, with the Hofbrau and the Capri Room? <a href="/hillsdale.html">More Hillsdale memories</a></p>
+    <p><strong>1962 to 1982: under one roof.</strong> The Emporium, "the Big E," joined in 1962 and stayed until the chain folded in the mid-1990s. In 1982 the outdoor center was torn down and rebuilt as the two-level enclosed mall most of us grew up with, opening with Northern California's first Nordstrom.</p>
+    <p><strong>2016 to now: the North Block.</strong> Sears closed in April 2016. Its spot became the North Block, an open-air row of restaurants and a dine-in luxury cinema that opened in late 2017, plus places like Pinstripes for bowling and bocce.</p>
+    <p><strong>Next: a neighborhood.</strong> The rest of the mall is lined up for its biggest change yet. The plan the city accepted as complete in June 2026 calls for up to 1,670 homes, offices of eight to ten stories along El Camino, and three-story townhomes next to the neighbors. The North Block stays. A full environmental review comes next, with a public meeting planned for early 2027.</p>
+    <p>Across El Camino at 3011 was the Hillsdale Cinema, which opened December 22, 1966 and was a weekend ritual until the late 1990s. It has been a furniture store since 2000.</p>
+    <figure><img loading="lazy" src="/images/tour/jason-hillsdale-tree.jpg" alt="The Christmas tree at Hillsdale's North Block" onerror="this.parentNode.style.display='none'"><figcaption>The North Block at Christmas. Photo by Jason, San Mateo Local.</figcaption></figure>
+    <div class="bn"><span><b>Before</b>An open-air 1950s shopping center, and the Hillsdale Cinema across the street.</span><span><b>Now</b>An enclosed mall plus the North Block, with a plan to turn most of it into homes, offices and shops. <a href="/hillsdale-mall-redevelopment-environmental-review.html">Follow the plan</a></span></div>
+    <p class="ask">📸 <strong>Got old Hillsdale photos?</strong> The open-air center, the Emporium, the Farmer's Market, the 1982 mall opening, the Hillsdale Cinema. If you or your family took them, we'd love to share them here, credited to you. <a href="mailto:hello@sanmateolocal.com?subject=Old%20Hillsdale%20photos">Send them our way</a>.</p>
+    <figure><img loading="lazy" src="/images/tour/csm.jpg" alt="College of San Mateo entrance" onerror="this.parentNode.style.display='none'"><figcaption>College of San Mateo. Photo by Csmwebmaster, CC BY 3.0, via Wikimedia Commons.</figcaption></figure>
+    <p class="more">Optional detour: drive up West Hillsdale to the College of San Mateo, opened on the hilltop in 1963. Park in the lot on the north side of campus for a wonderful view looking out to the north and east, over the city and the bay. <span class="film">On film: Copycat (1995)</span> The lecture scene was shot in the campus library.</p>
+    <details class="pop"><summary>Famous College of San Mateo alumni</summary>
+      <ul>
+        <li>John Madden: Super Bowl-winning Raiders coach and the voice of NFL football</li>
+        <li>Bill Walsh: coached the 49ers to three Super Bowl wins</li>
+        <li>Dick Vermeil: coached the Rams to a Super Bowl win</li>
+        <li>Julian Edelman: Patriots receiver and Super Bowl MVP</li>
+        <li>Bill Ring: 49ers running back</li>
+        <li>Daniel Nava: outfielder on the 2013 World Series champion Red Sox</li>
+        <li>Keith Hernandez: All-Star first baseman for the Cardinals and Mets</li>
+        <li>Archie Williams: 1936 Olympic gold medalist in the 400 meters</li>
+        <li>Jon Miller: Giants broadcaster, honored by the Baseball Hall of Fame</li>
+        <li>Dana Carvey: Saturday Night Live and Wayne's World</li>
+        <li>Kurtwood Smith: actor, That '70s Show and RoboCop</li>
+        <li>Greg Proops: comedian, Whose Line Is It Anyway?</li>
+        <li>Phil Lesh: bassist for the Grateful Dead</li>
+        <li>Lindsey Buckingham: guitarist and singer for Fleetwood Mac</li>
+        <li>J. Craig Venter: scientist who helped map the human genome</li>
+        <li>Jerry Hill: former California state senator</li>
+        <li>Merv Griffin and Dennis Haysbert went here too, after San Mateo High. Hometown kids, twice over.</li>
+      </ul>
+    </details>
+    <p class="drive">Drive: east to East Hillsdale Boulevard, just before Highway 101.</p>
+  </div>
+
+  <h2>Leg 5: Back to the bay</h2>
+  <p class="leg">About 5.5 miles, 30 minutes of driving, ending where you started.</p>
+  <p class="go"><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=60+31st+Ave,+San+Mateo,+CA&destination=1901+J+Hart+Clinton+Dr,+San+Mateo,+CA&travelmode=driving&waypoints=342+E+Hillsdale+Blvd,+San+Mateo,+CA|477+E+Hillsdale+Blvd,+San+Mateo,+CA|1450+Fashion+Island+Blvd,+San+Mateo,+CA|2207+Bridgepointe+Pkwy,+San+Mateo,+CA" target="_blank" rel="noopener">Open Leg 5 in Google Maps</a></p>
+
+  <div class="stop" id="stop-22">
+    <h3><span class="n">22</span>Village Foods, now BevMo</h3>
+    <p class="addr">342 E Hillsdale Blvd</p>
+    <p>For 51 years this was Village Foods, the only grocery within walking distance of San Mateo Village and Glendale Village. Owner Hank Henning gave every little kid a free slice of baloney, and later their kids too, and a free sandwich to anyone down on their luck. In 2000 the landlord turned it into a Beverages &amp; More.</p>
+    <div class="bn"><span><b>Before</b>Village Foods, about 1949 to 2000.</span><span><b>Now</b>BevMo.</span></div>
+    <p class="drive">Drive: a block east, by the freeway.</p>
+  </div>
+
+  <div class="stop" id="stop-23">
+    <h3><span class="n">23</span>The Honeymoon Suite</h3>
+    <p class="addr">477 E Hillsdale Blvd, by Highway 101</p>
+    <figure><img loading="lazy" src="/images/tour/honeymoon-suite.jpg" alt="The Hillsdale Inn honeymoon tower" onerror="this.parentNode.style.display='none'"><figcaption>The honeymoon tower at the Hillsdale Inn, shortly before it came down. Photo by Lars Aronsson, CC BY-SA 2.0, via Flickr.</figcaption></figure>
+    <p>If you drove 101 before 2001, you remember it: a six-sided tower on stilts in the Hillsdale Inn parking lot, with the Hillsdale Inn sign on its roof. Built around the mid-1960s, it was used as a honeymoon suite, reached by an accordion staircase. It sat empty for about 20 years before inspectors declared it unsafe, and it came down on April 5, 2001.</p>
+    <p>Too bad, because it would have been the photo stop of the whole tour. If you ever snapped a picture of it, we'd love to see it.</p>
+    <div class="bn"><span><b>Before</b>The Hillsdale Inn and its honeymoon tower.</span><span><b>Now</b>The empty old inn, with an early plan for about 276 homes.</span></div>
+    <p class="drive">Drive: cross Highway 101 on East Hillsdale, then follow Fashion Island Boulevard.</p>
+  </div>
+
+  <div class="stop" id="stop-24">
+    <h3><span class="n">24</span>EA's old headquarters, and a taco stop<span class="star">Grab a bite</span></h3>
+    <p class="addr">1450 Fashion Island Blvd</p>
+    <p>In the mid-1990s, the company behind Madden ran its business from here, filling four San Mateo buildings before moving to Redwood Shores in 1998. Electronic Arts started in San Mateo in 1982 and stayed 16 years.</p>
+    <p>Look at what came out while EA called San Mateo home:</p>
+    <ul class="games">
+      <li><strong>1983:</strong> Pinball Construction Set, Archon, M.U.L.E. and One on One: Dr. J vs. Larry Bird</li>
+      <li><strong>1985:</strong> The Bard's Tale</li>
+      <li><strong>1987:</strong> Skate or Die!</li>
+      <li><strong>1988:</strong> John Madden Football, the start of Madden</li>
+      <li><strong>1991:</strong> Road Rash and NHL Hockey, the start of EA's NHL series</li>
+      <li><strong>1992:</strong> Desert Strike</li>
+      <li><strong>1993:</strong> FIFA International Soccer, the start of FIFA</li>
+      <li><strong>1994:</strong> The Need for Speed and NBA Live 95</li>
+    </ul>
+    <p>Partner studios built many of these, but EA picked them, published them and sold them from San Mateo. If you played games in the '80s or '90s, a lot of your childhood started on this boulevard.</p>
+    <p>While you're here, grab a taco from <a href="/business/la-carreta-san-mateo.html">La Carreta</a>, the taco truck parked at 1410 Fashion Island Boulevard. It's there weekdays for lunch and early dinner, Saturdays for lunch, and closed Sundays.</p>
+    <div class="bn"><span><b>Before</b>Electronic Arts' headquarters.</span><span><b>Now</b>Century Centre, an office building.</span></div>
+    <p class="drive">Drive: stay on Fashion Island Boulevard, then Mariners Island Boulevard to Bridgepointe.</p>
+  </div>
+
+  <div class="stop" id="stop-25">
+    <h3><span class="n">25</span>PlayStation, and the mall that used to be here<span class="photo">📷 Photo stop</span></h3>
+    <p class="addr">2207 Bridgepointe Pkwy · <a href="/bridgepointe-shopping-center.html">Bridgepointe</a></p>
+    <figure><img loading="lazy" src="/images/tour/sony-hq.jpg" alt="Sony Interactive Entertainment, San Mateo" onerror="this.parentNode.style.display='none'"><figcaption>Sony Interactive Entertainment in San Mateo. Photo by Coolcaesar, CC BY-SA 4.0, via Wikimedia Commons.</figcaption></figure>
+    <p>The global business behind PlayStation is run from these buildings, the old Siebel Systems campus. Sony moved in around 2013 and made San Mateo the worldwide home of PlayStation in 2016.</p>
+    <p>Do what everyone does: snap a photo in front of the PlayStation logo. Then send it our way (see The Full Loop Club at the top).</p>
+    <p>Across the way stood Fashion Island, the mall that opened in the early 1980s and closed in 1996, home of the Gold Mine arcade and the Mann 6 theater. One piece outlasted it: the ice rink. It closed in 2013, locals fought to save it, and it reopened in 2017. <a href="/fashion-island.html">Read the Fashion Island story</a></p>
+    <div class="bn"><span><b>Before</b>Siebel Systems' campus, and Fashion Island mall.</span><span><b>Now</b>PlayStation's global headquarters, the Bridgepointe shopping center and the ice rink.</span></div>
+    <p class="drive">Drive: Mariners Island Boulevard to East 3rd Avenue, which becomes J. Hart Clinton Drive, back to Seal Point.</p>
+  </div>
+
+  <p class="more" style="font-size:1rem">Got your 15 photos? <a href="mailto:hello@sanmateolocal.com?subject=Full%20Loop%20Club%3A%20my%20tour%20photos">Send them in</a> and join <a href="#finish">The Full Loop Club</a>.</p>
+
+  <h2>Back where you started</h2>
+  <p>Finish on top of the mound at Seal Point. From up here you can see a lot of the route you just drove: the bay, the old dump that became a park, and a town that keeps reinventing itself without losing what makes it home.</p>
+  <p>Grew up here and know a stop we missed? <a href="/suggest.html">Tell us</a>. More history: <a href="/gone-but-not-forgotten.html">Gone But Not Forgotten</a> · <a href="/legacies.html">San Mateo Legacies</a> · <a href="/downtown-walking-tour.html">Downtown walking tour</a> · <a href="/san-mateo-tech-hometown.html">San Mateo's tech history</a> · <a href="/about.html">Meet the local</a></p>
+</div>
+  <footer>
+    <div class="fw">
+      <div class="fnav">
+        <a href="index.html">Guide</a>
+        <a href="downtown-walking-tour.html">Walking Tour</a>
+        <a href="gone-but-not-forgotten.html">Gone But Not Forgotten</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+      <div>© 2026 San Mateo Local &middot; Made by a local, for locals &middot; <a href="https://www.youtube.com/@sanmateolocal" target="_blank" rel="noopener">Watch on YouTube &rarr;</a></div>
+    </div>
+  </footer>
+  <script src="/ask-widget.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+  var pts=[["Seal Point Park", 37.5734034, -122.301077, 1], ["Coyote Point", 37.5876659, -122.3263234, 1], ["San Mateo High", 37.5786289, -122.3290024, 1], ["Verkada, once a KFC", 37.5661398, -122.3210929, 1], ["Claremont Street", 37.5670544, -122.3207656, 1], ["Ravioli House", 37.5640819, -122.3204497, 2], ["Talbot's Toyland", 37.5645042, -122.3207608, 2], ["Levy Bros. and Wollmer's", 37.5648236, -122.3219254, 2], ["Baywood Theater, then Thrifty", 37.5650914, -122.3216566, 2], ["The Benjamin Franklin", 37.563472, -122.3249606, 2], ["The YouTube block", 37.564099, -122.3249208, 2], ["Giannini mosaic and Napster", 37.5626048, -122.3261277, 2], ["Central Park", 37.5621107, -122.321976, 2], ["Borel estate, Pacific Recording and Lyon's", 37.5515565, -122.312944, 3], ["Heidi's Pies", 37.5489994, -122.3102347, 3], ["Serra High", 37.5458532, -122.3174836, 3], ["Tower Plaza", 37.5476316, -122.3080022, 3], ["La Fonda", 37.5452031, -122.3068319, 3], ["25th Avenue", 37.5450888, -122.3046053, 3], ["Bay Meadows and the Fairgrounds", 37.5462408, -122.3015389, 4], ["Hillsdale", 37.5395676, -122.3013617, 4], ["Village Foods, now BevMo", 37.5417809, -122.2898082, 5], ["The Honeymoon Suite", 37.5430666, -122.2891455, 5], ["EA's old headquarters", 37.556779, -122.2874821, 5], ["PlayStation", 37.5616721, -122.2842384, 5]];
+  var colors={1:'#0C5B62',2:'#C85A38',3:'#7A5C1E',4:'#3E6B3A',5:'#5B4A8A'};
+  var map=L.map('map',{scrollWheelZoom:false});
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+  var line=pts.map(function(p){return [p[1],p[2]];}); line.push(line[0]);
+  L.polyline(line,{color:'#17323A',weight:2,opacity:.55,dashArray:'5 6'}).addTo(map);
+  pts.forEach(function(p,i){
+    var icon=L.divIcon({className:'',html:'<div class="pin" style="background:'+colors[p[3]]+'">'+(i+1)+'</div>',iconSize:[26,26],iconAnchor:[13,13]});
+    L.marker([p[1],p[2]],{icon:icon,title:(i+1)+'. '+p[0]}).addTo(map).bindPopup('<strong>'+(i+1)+'. '+p[0]+'</strong><br><a href="#stop-'+(i+1)+'">Go to this stop</a>');
+  });
+  var all=L.latLngBounds(line), dt=L.latLngBounds(line.slice(5,13));
+  map.fitBounds(all,{padding:[20,20]});
+  document.querySelectorAll('.mbtn').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.mbtn').forEach(function(x){x.classList.remove('on');});b.classList.add('on');map.fitBounds(b.getAttribute('data-view')==='downtown'?dt:all,{padding:[30,30]});});});
+})();
+</script>
+</body>
+</html>
