@@ -16,6 +16,10 @@ on:
         description: 'Also run the Premium rankings check now (1 = yes)'
         required: false
         default: '0'
+      rolling_days:
+        description: 'On-demand snapshot: compare the last N days with the N before (e.g. 30). Leave blank for the monthly scoreboard.'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -43,4 +47,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           FORCE_QUARTERLY: ${{ github.event.inputs.force_quarterly }}
+          ROLLING_DAYS: ${{ github.event.inputs.rolling_days }}
         run: node .github/site-scoreboard.mjs

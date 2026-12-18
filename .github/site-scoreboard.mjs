@@ -36,8 +36,18 @@ const lastMonthStart = new Date(Date.UTC(lastMonthEnd.getUTCFullYear(), lastMont
 const prevEnd = new Date(lastMonthStart - 86400000);
 const prevStart = new Date(Date.UTC(prevEnd.getUTCFullYear(), prevEnd.getUTCMonth(), 1));
 const monthName = (d) => d.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-const LAST = { start: iso(lastMonthStart), end: iso(lastMonthEnd), name: monthName(lastMonthStart) };
-const PREV = { start: iso(prevStart), end: iso(prevEnd), name: monthName(prevStart) };
+let LAST = { start: iso(lastMonthStart), end: iso(lastMonthEnd), name: monthName(lastMonthStart) };
+let PREV = { start: iso(prevStart), end: iso(prevEnd), name: monthName(prevStart) };
+// On-demand snapshot: ROLLING_DAYS=30 compares the last 30 days (ending 3 days ago, for Search Console lag)
+// with the 30 before, and writes to its own issue (label site-snapshot) so the monthly one is untouched.
+const ROLLING = parseInt(process.env.ROLLING_DAYS || '0', 10);
+if (ROLLING > 0) {
+  const short = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const e1 = new Date(now - 3 * 86400000), s1 = new Date(e1 - (ROLLING - 1) * 86400000);
+  const e2 = new Date(s1 - 86400000), s2 = new Date(e2 - (ROLLING - 1) * 86400000);
+  LAST = { start: iso(s1), end: iso(e1), name: `The last ${ROLLING} days (${short(s1)} to ${short(e1)})` };
+  PREV = { start: iso(s2), end: iso(e2), name: `the ${ROLLING} days before` };
+}
 
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
 function change(a, b, lowerIsBetter = false) {
@@ -62,7 +72,7 @@ async function gaTotals(range) {
   return { people: v[0], visits: v[1], views: v[2] };
 }
 async function gaTopPages(range) {
-  const j = await ga({ dateRanges: [{ startDate: range.start, endDate: range.end }], dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'screenPageViews' }], orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: 8 });
+  const j = await ga({ dateRanges: [{ startDate: range.start, endDate: range.end }], dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'screenPageViews' }], orderBys: [{ metric: { metricName: 'screenPageViews' }, desc: true }], limit: ROLLING ? 15 : 8 });
   return (j.rows || []).map((r) => ({ page: r.dimensionValues[0].value, views: +r.metricValues[0].value }));
 }
 
@@ -84,7 +94,7 @@ async function gscTotals(range) {
   return { clicks: r.clicks, impressions: r.impressions, position: r.position };
 }
 async function gscTopQueries(range) {
-  const j = await gsc({ startDate: range.start, endDate: range.end, type: 'web', dimensions: ['query'], rowLimit: 8 });
+  const j = await gsc({ startDate: range.start, endDate: range.end, type: 'web', dimensions: ['query'], rowLimit: ROLLING ? 15 : 8 });
   return (j.rows || []).map((r) => ({ q: r.keys[0], clicks: r.clicks, impressions: r.impressions, position: r.position }));
 }
 
@@ -137,10 +147,11 @@ try {
 const subs = await subscribers();
 L.push(`**Newsletter subscribers:** ${subs === null ? 'could not read Buttondown' : fmt(subs)}`, '');
 L.push('_What moves these numbers: steady local stories, Best-Of guides, new openings and events. Look at which pages led the list above._');
-await upsertIssue('site-scoreboard', `Site scoreboard: ${LAST.name}`, L.join('\n'));
+if (ROLLING > 0) await upsertIssue('site-snapshot', `Site snapshot: ${LAST.name}`, L.join('\n'));
+else await upsertIssue('site-scoreboard', `Site scoreboard: ${LAST.name}`, L.join('\n'));
 
 // ---- Quarterly Premium-article rankings ----
-const quarterly = process.env.FORCE_QUARTERLY === '1' || [0, 3, 6, 9].includes(now.getUTCMonth());
+const quarterly = !ROLLING && (process.env.FORCE_QUARTERLY === '1' || [0, 3, 6, 9].includes(now.getUTCMonth()));
 if (quarterly) {
   const end = new Date(now - 3 * 86400000), start = new Date(end - 90 * 86400000);
   const page = readFileSync('premium-business-page.html', 'utf8');
