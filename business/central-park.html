@@ -132,6 +132,10 @@
     .f-nav { display:flex; flex-direction:column; gap:0.4rem; }
     .f-nav a { font-size:0.92rem; color:var(--ink-soft); }
     .f-copy { width:100%; border-top:1px solid var(--line); margin-top:1.3rem; padding-top:1.3rem; font-size:0.8rem; color:var(--ink-soft); }
+    .biz-photos .ph-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:0.9rem; }
+    .biz-photos figure { margin:0; }
+    .biz-photos img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px; border:1px solid var(--line); display:block; }
+    .biz-photos figcaption { color:var(--ink-soft); font-size:0.85rem; margin-top:0.4rem; line-height:1.4; }
   </style>
   <script>(function(){try{document.documentElement.classList.add('js');var s=localStorage.getItem('sml-theme');var t=s||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
@@ -176,6 +180,15 @@
     <section class="blk">
       <h2>About Central Park &amp; Japanese Garden</h2>
       <p>A sixteen-acre downtown park with a 1960s Japanese tea garden and koi ponds, a kids playground, and tennis courts. The beloved miniature train that ran here since the late 1940s is retired for now while the city looks for a replacement, but the garden and playground keep it a downtown favorite.</p>
+    </section>
+
+    <section class="blk biz-photos">
+      <h2>Photos</h2>
+      <div class="ph-grid">
+      <figure><a href="/images/gallery/central-park-leon-giraffe.jpg" target="_blank" rel="noopener"><img src="/images/gallery/central-park-leon-giraffe.jpg" alt="Leon, the copper giraffe statue, standing on the lawn near the tennis courts at Central Park" loading="lazy"></a><figcaption>Leon the copper giraffe, on the lawn by the tennis courts. Photo: San Mateo Local</figcaption></figure>
+      <figure><a href="/images/gallery/central-park-tea-garden-pond.jpg" target="_blank" rel="noopener"><img src="/images/gallery/central-park-tea-garden-pond.jpg" alt="The pond in the Japanese Tea Garden at Central Park" loading="lazy"></a><figcaption>The Japanese Tea Garden pond. Photo: San Mateo Local</figcaption></figure>
+      <figure><a href="/images/gallery/central-park-koi.jpg" target="_blank" rel="noopener"><img src="/images/gallery/central-park-koi.jpg" alt="Koi swimming among rocks in the tea garden pond" loading="lazy"></a><figcaption>The koi in the tea garden pond. Photo: San Mateo Local</figcaption></figure>
+      </div>
     </section>
 
     <section class="blk"><h2>Good to know</h2><div class="chips"><span class="chip">Park</span><span class="chip">Downtown</span><span class="chip">Free</span></div></section>

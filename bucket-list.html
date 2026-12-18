@@ -64,6 +64,7 @@
     label.item:hover{background:var(--paper-2)}
     label.item input{margin-top:.15rem;width:20px;height:20px;accent-color:var(--green);flex:none;cursor:pointer}
     label.item .txt{font-size:1.02rem}
+    label.item .pic{margin-left:auto;width:88px;height:66px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex:none}
     label.item input:checked ~ .txt{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--bay)}
     /* share */
     .share{margin:2rem 0 1rem;text-align:center;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:1.6rem}
@@ -178,7 +179,7 @@
         ["b30","A walk out to Seal Point and the Bay overlook"]
       ]},
       {h:"📍 Only-in-San-Mateo landmarks", items:[
-        ["b31","Find Leon, the copper giraffe at Central Park"],
+        ["b31","Find Leon, the copper giraffe at Central Park","/images/gallery/central-park-leon-giraffe-thumb.jpg"],
         ["b32","Walk Bay Meadows, built on the old racetrack"],
         ["b33","The Saturday farmers' market at the College of San Mateo"],
         ["b34","A day at the San Mateo County Fair"],
@@ -256,7 +257,9 @@
           save(state); update();
         });
         var span = document.createElement("span"); span.className = "txt"; span.textContent = it[1];
-        l.appendChild(cb); l.appendChild(span); sec.appendChild(l);
+        l.appendChild(cb); l.appendChild(span);
+        if (it[2]) { var im = document.createElement("img"); im.className = "pic"; im.src = it[2]; im.alt = ""; im.loading = "lazy"; l.appendChild(im); }
+        sec.appendChild(l);
       });
       list.appendChild(sec);
     });
