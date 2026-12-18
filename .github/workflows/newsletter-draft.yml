@@ -12,7 +12,12 @@ name: Weekly newsletter draft
 on:
   schedule:
     - cron: '30 7 * * 4'   # Thursdays 07:30 UTC (~11:30pm Wednesday Pacific). Overnight so the preview is waiting Thursday morning despite GitHub's late starts; re-run by hand after the Thursday This Weekend update
-  workflow_dispatch: {}       # lets Jason run it on demand from the Actions tab
+  workflow_dispatch:          # lets Jason run it on demand from the Actions tab
+    inputs:
+      subject:
+        description: 'Optional subject line (leave blank for the automatic one)'
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -28,4 +33,5 @@ jobs:
       - name: Build newsletter draft + email Jason a preview
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          NEWSLETTER_SUBJECT: ${{ github.event.inputs.subject }}
         run: node .github/newsletter-draft.mjs

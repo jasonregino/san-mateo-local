@@ -305,7 +305,8 @@ const cards = buzzCards();
 const openings = newOpenings(cards);
 const buzz = buzzSpecials(cards);
 const ws = wordSearch();
-const subject = buildSubject({ openings, events, posts, ws });
+// NEWSLETTER_SUBJECT (workflow_dispatch input) overrides the auto-subject on a hand re-run.
+const subject = (process.env.NEWSLETTER_SUBJECT || '').trim() || buildSubject({ openings, events, posts, ws });
 const updates = siteUpdates();
 const body = buildBody({ posts, events, news, council, buzz, openings, ws , updates });
 
