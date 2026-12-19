@@ -117,6 +117,12 @@
   .mbtn.on{background:var(--btn);border-color:var(--btn);color:#fff}
   .stop{scroll-margin-top:1rem}
   .leaflet-popup-content a{color:#0C5B62}
+  .legnav{position:sticky;top:0;z-index:1000;display:flex;gap:.4rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:var(--paper);border-bottom:1px solid var(--line);padding:.55rem 0;margin:1.6rem 0 0}
+  .legnav::-webkit-scrollbar{display:none}
+  .legnav a{flex:none;font:700 .8rem Inter,sans-serif;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:.35rem .75rem;white-space:nowrap}
+  .legnav a.on{background:var(--btn);border-color:var(--btn);color:#fff}
+  h2[id^="leg-"],.stop{scroll-margin-top:3.6rem}
+
 </style>
 <script>(function(){try{var s=localStorage.getItem('sml-theme');document.documentElement.setAttribute('data-theme',s||'light');}catch(e){}})();</script>
 </head>
@@ -143,7 +149,7 @@
   <div class="intro">
     <p>You'll start on top of an old city dump that's now one of the best bay views in town, and you'll finish there too. In between, you'll pass the corners where YouTube, Napster and PlayStation got their start, the racetrack where Seabiscuit won, the toy store every kid in town begged to visit, and a mall that's about to reinvent itself one more time.</p>
     <p>You'll eat well along the way. Grab a musubi at Takahashi Market, here since 1906. Ravioli from Ravioli House, on B Street since the 1940s. A slice at Heidi's Pies, on El Camino since 1970. A burger at the Swingin' Door, pouring since 1955, and dinner at La Fonda, a family favorite since 1976.</p>
-    <p>Most stops have a then and a now: what used to be there, what's there today, and the story in between. Some you'll roll past with a "wait, that was there?" Some will make you pull over. Snap a photo at all 15 photo stops and you'll join The Full Loop Club, with your name on our front page.</p>
+    <p>Most stops have a then and a now: what used to be there, what's there today, and the story in between. Some you'll roll past with a "wait, that was there?" Some will make you pull over. Snap a photo at any 15 of the 18 photo stops and you'll join The Full Loop Club, with your name on our front page.</p>
   </div>
 
   <div class="glance">
@@ -161,8 +167,8 @@
 
   <div class="choice finish" id="finish">
     <p class="choice-h">Join The Full Loop Club</p>
-    <p class="stat" style="margin:0 0 .4rem">15 photo stops. 15 photos. One hometown.</p>
-    <p>Before you start: drive the route and snap a photo at all 15 stops marked <span class="photo">📷 Photo stop</span>. They're the most picture-worthy spots on the tour. Send them to us, and we'll:</p>
+    <p class="stat" style="margin:0 0 .4rem">18 photo stops. Any 15. One hometown.</p>
+    <p>Before you start: drive the route and snap a photo at any 15 of the 18 stops marked <span class="photo">📷 Photo stop</span>. They're the most picture-worthy spots on the tour. If one's closed or fenced off the day you go, just skip it. Send them to us, and we'll:</p>
     <ul class="games">
       <li>Add your photos to our gallery and the San Mateo Local pages for those places, with your name on them</li>
       <li>Add your name to The Full Loop Club, featured on our front page</li>
@@ -174,11 +180,13 @@
 
   <div class="mapcard">
     <div class="mapbtns"><button type="button" class="mbtn on" data-view="all">Whole tour</button><button type="button" class="mbtn" data-view="downtown">Downtown close-up</button></div>
-    <div id="map" role="img" aria-label="Map of the 25 tour stops"></div>
+    <div id="map" style="scroll-margin-top:4rem" role="img" aria-label="Map of the 25 tour stops"></div>
     <p class="mapnote">Numbered pins match the stops below. Tap a pin to jump to that stop. Lines connect stops in order, not the exact streets. Tap a leg's Google Maps button for turn-by-turn directions.</p>
   </div>
 
-  <h2>Leg 1: The bay and the east side</h2>
+  <nav class="legnav" aria-label="Jump to a leg"><a href="#map">Map</a><a href="#leg-1">1 · Bay</a><a href="#leg-2">2 · Downtown</a><a href="#leg-3">3 · El Camino</a><a href="#leg-4">4 · Bay Meadows</a><a href="#leg-5">5 · Back to the bay</a></nav>
+
+  <h2 id="leg-1">Leg 1: The bay and the east side</h2>
   <p class="leg">About 5 miles, 20 minutes of driving.</p>
   <p class="go"><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=1901+J+Hart+Clinton+Dr,+San+Mateo,+CA&destination=545+1st+Ave,+San+Mateo,+CA&travelmode=driving&waypoints=1701+Coyote+Point+Dr,+San+Mateo,+CA|506+N+Delaware+St,+San+Mateo,+CA|406+E+3rd+Ave,+San+Mateo,+CA|221+S+Claremont+St,+San+Mateo,+CA" target="_blank" rel="noopener">Open Leg 1 in Google Maps</a></p>
 
@@ -258,7 +266,7 @@
     <p class="drive">Drive: head west a few blocks toward downtown and Central Park. That starts Leg 2.</p>
   </div>
 
-  <h2>Leg 2: Downtown</h2>
+  <h2 id="leg-2">Leg 2: Downtown</h2>
   <p class="leg">A short drive to Central Park, then a one-mile downtown loop you can walk or drive.</p>
   <p class="go"><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=545+1st+Ave,+San+Mateo,+CA&destination=50+E+5th+Ave,+San+Mateo,+CA&travelmode=driving" target="_blank" rel="noopener">Drive to Central Park</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=50+E+5th+Ave,+San+Mateo,+CA&destination=50+E+5th+Ave,+San+Mateo,+CA&travelmode=walking&waypoints=505+S+B+St,+San+Mateo,+CA|445+S+B+St,+San+Mateo,+CA|222+E+4th+Ave,+San+Mateo,+CA|359+S+B+St,+San+Mateo,+CA|44+E+3rd+Ave,+San+Mateo,+CA|71+E+3rd+Ave,+San+Mateo,+CA|300+S+El+Camino+Real,+San+Mateo,+CA" target="_blank" rel="noopener">Walking route</a></p>
 
@@ -367,7 +375,7 @@
     <p class="drive">Back in the car: south on El Camino Real to Jack's, just past Borel Avenue.</p>
   </div>
 
-  <h2>Leg 3: Down El Camino</h2>
+  <h2 id="leg-3">Leg 3: Down El Camino</h2>
   <p class="leg">About 5 miles, 30 minutes of driving in traffic.</p>
   <p class="go"><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=50+E+5th+Ave,+San+Mateo,+CA&destination=106+E+25th+Ave,+San+Mateo,+CA&travelmode=driving&waypoints=1750+S+El+Camino+Real,+San+Mateo,+CA|1941+S+El+Camino+Real,+San+Mateo,+CA|451+W+20th+Ave,+San+Mateo,+CA|2121+S+El+Camino+Real,+San+Mateo,+CA|2310+S+El+Camino+Real,+San+Mateo,+CA" target="_blank" rel="noopener">Open Leg 3 in Google Maps</a></p>
 
@@ -401,7 +409,7 @@
   </div>
 
   <div class="stop" id="stop-17">
-    <h3><span class="n">17</span>Tower Plaza, the old Bay View building</h3>
+    <h3><span class="n">17</span>Tower Plaza, the old Bay View building<span class="photo">📷 Photo stop</span></h3>
     <p class="addr">2121 S El Camino Real</p>
     <p>You can't miss it: 12 stories and 169 feet of concrete, built around 1974. In the 1970s it was the headquarters of Bay View Federal Savings, which is where the Bay View name comes from. Locals who watched it go up remember it looking like it was built from the top down.</p>
     <div class="bn"><span><b>Before</b>Bay View Federal Savings' headquarters.</span><span><b>Now</b>Offices, with a plan to turn the tower into 144 apartments.</span></div>
@@ -409,7 +417,7 @@
   </div>
 
   <div class="stop" id="stop-18">
-    <h3><span class="n">18</span>La Fonda</h3>
+    <h3><span class="n">18</span>La Fonda<span class="photo">📷 Photo stop</span></h3>
     <p class="addr">2310 S El Camino Real · <a href="/business/la-fonda-de-san-mateo.html">our page</a></p>
     <p>A family Mexican restaurant serving San Mateo since 1976, in a house built in the 1920s.</p>
     <p class="drive">Drive: two blocks south, then left on 25th Avenue.</p>
@@ -424,7 +432,7 @@
     <p class="drive">Drive: east on 25th, then left on Delaware into the Event Center.</p>
   </div>
 
-  <h2>Leg 4: Bay Meadows and Hillsdale</h2>
+  <h2 id="leg-4">Leg 4: Bay Meadows and Hillsdale</h2>
   <p class="leg">About 2 miles, 13 minutes of driving.</p>
   <p class="go"><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=106+E+25th+Ave,+San+Mateo,+CA&destination=60+31st+Ave,+San+Mateo,+CA&travelmode=driving&waypoints=1346+Saratoga+Dr,+San+Mateo,+CA|Franklin+Pkwy+%26+S+Delaware+St,+San+Mateo,+CA" target="_blank" rel="noopener">Open Leg 4 in Google Maps</a></p>
 
@@ -433,9 +441,11 @@
     <p class="addr">San Mateo County Event Center, 1346 Saratoga Dr, then Franklin Pkwy · <a href="/business/sm-county-event-center.html">Event Center</a> · <a href="/bay-meadows.html">Bay Meadows guide</a></p>
     <figure><img loading="lazy" src="/images/tour/bay-meadows-2008.jpg" alt="Bay Meadows, August 2008" onerror="this.parentNode.style.display='none'"><figcaption>Racing at Bay Meadows on its final weekend, August 16, 2008. Free photo (public domain), by Seeyardee.</figcaption></figure>
     <p><strong>The fair.</strong> Pull into the Event Center first. This is where the San Mateo County Fair happens every June. It started in 1926 as the "Little Flower Show" at McKinley School in Burlingame. In 1935 it moved next door to the racetrack as the San Mateo County Products &amp; Floral Fiesta, and it's been on this ground ever since. The 2024 fair was its 90th.</p>
+    <details class="pop"><summary>More fair history: the concerts and the first Maker Faire</summary>
     <p>Today it runs about nine days in early June, with rides, food, pig races and a Main Stage where the concerts are free with fair admission. The Main Stage has drawn some big names over the years: Boyz II Men and The Pointer Sisters (2012), Kansas and The Spinners (2016), War, Smash Mouth and The Ohio Players (2017), Sheila E. and Sugar Ray (2018), The Commodores and Gloria Gaynor (2022), American Idol winner Iam Tongi for the 90th (2024) and Jefferson Starship (2025).</p>
     <p>Bay Area favorite Tower of Power keeps coming back, with shows in 2011, 2012, 2016 and 2017. Its late-1970s bassist, Victor Conte, later lived in San Mateo.</p>
     <p>One more first happened here: the very first Maker Faire, in April 2006. About 20,000 people came to see what tinkerers and inventors had built. It grew into a worldwide event and drew more than 125,000 to the Event Center by 2018.</p>
+    </details>
     <p><strong>The racetrack.</strong> Then drive Franklin Parkway, through what used to be the track. For nearly 75 years this was San Mateo's grandstand. Bay Meadows Racetrack opened November 13, 1934. Founder William P. Kyne made it a place of firsts, including one of the first photo-finish cameras in racing. Seabiscuit won the Bay Meadows Handicap here in 1937 and 1938, and a young Willie Shoemaker won his first stakes race here. The last race was run on August 17, 2008, during the County Fair meet.</p>
     <p>Does anyone else remember the playground in the center of the track? To get there, you walked through an actual tunnel under the racetrack to the infield.</p>
     <p><span class="film">On film: The Killing (1956)</span> Stanley Kubrick shot the racetrack scenes here, with the track renamed "Lansdowne."</p>
@@ -452,10 +462,12 @@
     <p class="addr">60 31st Ave · <a href="/business/hillsdale-shopping-center.html">our page</a></p>
     <figure><img loading="lazy" src="/images/tour/hillsdale-1950s.jpg" alt="Hillsdale Shopping Center, 1950s postcard" onerror="this.parentNode.style.display='none'"><figcaption>Hillsdale in the 1950s. Free photo (public domain), postcard via Wikimedia Commons.</figcaption></figure>
     <p>Hillsdale has reinvented itself about once a generation, and it's about to do it again.</p>
+    <details class="pop"><summary>How Hillsdale changed, era by era</summary>
     <p><strong>1950s: open air.</strong> Developer David Bohannon opened Hillsdale in 1954 as an open-air center on old dairy-farm land, anchored by a brand-new Macy's. Sears had already picked the site for one of its first suburban stores. While it was being built, the Bohannons gave sculptor Beniamino Bufano a place to live and a studio in the basement. His smooth animal sculptures are still here, and they're staying through the redevelopment. Remember the Farmer's Market at the north end, with the Hofbrau and the Capri Room? <a href="/hillsdale.html">More Hillsdale memories</a></p>
     <p><strong>1962 to 1982: under one roof.</strong> The Emporium, "the Big E," joined in 1962 and stayed until the chain folded in the mid-1990s. In 1982 the outdoor center was torn down and rebuilt as the two-level enclosed mall most of us grew up with, opening with Northern California's first Nordstrom.</p>
     <p><strong>2016 to now: the North Block.</strong> Sears closed in April 2016. Its spot became the North Block, an open-air row of restaurants and a dine-in luxury cinema that opened in late 2017, plus places like Pinstripes for bowling and bocce.</p>
     <p><strong>Next: a neighborhood.</strong> The rest of the mall is lined up for its biggest change yet. The plan the city accepted as complete in June 2026 calls for up to 1,670 homes, offices of eight to ten stories along El Camino, and three-story townhomes next to the neighbors. The North Block stays. A full environmental review comes next, with a public meeting planned for early 2027.</p>
+    </details>
     <p>Across El Camino at 3011 was the Hillsdale Cinema, which opened December 22, 1966 and was a weekend ritual until the late 1990s. It has been a furniture store since 2000.</p>
     <figure><img loading="lazy" src="/images/tour/jason-hillsdale-tree.jpg" alt="The Christmas tree at Hillsdale's North Block" onerror="this.parentNode.style.display='none'"><figcaption>The North Block at Christmas. Photo by Jason, San Mateo Local.</figcaption></figure>
     <div class="bn"><span><b>Before</b>An open-air 1950s shopping center, and the Hillsdale Cinema across the street.</span><span><b>Now</b>An enclosed mall plus the North Block, with a plan to turn most of it into homes, offices and shops. <a href="/hillsdale-mall-redevelopment-environmental-review.html">Follow the plan</a></span></div>
@@ -486,7 +498,7 @@
     <p class="drive">Drive: east to East Hillsdale Boulevard, just before Highway 101.</p>
   </div>
 
-  <h2>Leg 5: Back to the bay</h2>
+  <h2 id="leg-5">Leg 5: Back to the bay</h2>
   <p class="leg">About 5.5 miles, 30 minutes of driving, ending where you started.</p>
   <p class="go"><a class="btn" href="https://www.google.com/maps/dir/?api=1&origin=60+31st+Ave,+San+Mateo,+CA&destination=1901+J+Hart+Clinton+Dr,+San+Mateo,+CA&travelmode=driving&waypoints=342+E+Hillsdale+Blvd,+San+Mateo,+CA|477+E+Hillsdale+Blvd,+San+Mateo,+CA|1450+Fashion+Island+Blvd,+San+Mateo,+CA|2207+Bridgepointe+Pkwy,+San+Mateo,+CA" target="_blank" rel="noopener">Open Leg 5 in Google Maps</a></p>
 
@@ -509,10 +521,10 @@
   </div>
 
   <div class="stop" id="stop-24">
-    <h3><span class="n">24</span>EA's old headquarters, and a taco stop<span class="star">Grab a bite</span></h3>
+    <h3><span class="n">24</span>EA's old headquarters, and a taco stop<span class="star">Grab a bite</span><span class="photo">📷 Photo stop</span></h3>
     <p class="addr">1450 Fashion Island Blvd · <a href="/san-mateo-tech-hometown.html">San Mateo tech history</a></p>
     <p>In the mid-1990s, the company behind Madden ran its business from here, filling four San Mateo buildings before moving to Redwood Shores in 1998. Electronic Arts started in San Mateo in 1982 and stayed 16 years.</p>
-    <p>Look at what came out while EA called San Mateo home:</p>
+    <details class="pop"><summary>See the games EA released from San Mateo</summary>
     <ul class="games">
       <li><strong>1983:</strong> Pinball Construction Set, Archon, M.U.L.E. and One on One: Dr. J vs. Larry Bird</li>
       <li><strong>1985:</strong> The Bard's Tale</li>
@@ -524,6 +536,7 @@
       <li><strong>1994:</strong> The Need for Speed and NBA Live 95</li>
     </ul>
     <p>Partner studios built many of these, but EA picked them, published them and sold them from San Mateo. If you played games in the '80s or '90s, a lot of your childhood started on this boulevard.</p>
+    </details>
     <p>While you're here, grab a taco from <a href="/business/la-carreta-san-mateo.html">La Carreta</a>, the taco truck parked at 1410 Fashion Island Boulevard. It's there weekdays for lunch and early dinner, Saturdays for lunch, and closed Sundays.</p>
     <div class="bn"><span><b>Before</b>Electronic Arts' headquarters.</span><span><b>Now</b>Century Centre, an office building.</span></div>
     <p class="drive">Drive: stay on Fashion Island Boulevard, then Mariners Island Boulevard to Bridgepointe.</p>
@@ -575,6 +588,14 @@
   var all=L.latLngBounds(line), dt=L.latLngBounds(line.slice(5,13));
   map.fitBounds(all,{padding:[20,20]});
   document.querySelectorAll('.mbtn').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.mbtn').forEach(function(x){x.classList.remove('on');});b.classList.add('on');map.fitBounds(b.getAttribute('data-view')==='downtown'?dt:all,{padding:[30,30]});});});
+})();
+</script>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.legnav a[href^="#leg-"]'));
+  var heads=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function mark(){var y=window.scrollY+90,cur=-1;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+  window.addEventListener('scroll',mark,{passive:true});mark();
 })();
 </script>
 </body>
