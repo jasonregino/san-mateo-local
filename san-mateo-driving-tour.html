@@ -11,8 +11,8 @@
     gtag('js', new Date());
     (function(){var _i=false;try{var _p=new URLSearchParams(location.search);if(_p.get('internal')==='1')localStorage.setItem('sml-internal','1');if(_p.get('internal')==='0')localStorage.removeItem('sml-internal');_i=localStorage.getItem('sml-internal')==='1';}catch(e){}if(_i)gtag('set',{traffic_type:'internal'});gtag('config','G-ZBBC09ZJZQ',{});})();
   </script>
-  <title>San Mateo Then and Now: A Self-Guided Driving Tour | San Mateo Local</title>
-  <meta name="description" content="A self-guided San Mateo driving tour: 25 stops from Seal Point to Coyote Point, downtown, El Camino, Bay Meadows and Hillsdale. Where YouTube, Napster and PlayStation started, and the places locals remember." />
+  <title>San Mateo Driving Tour: Then and Now | San Mateo Local</title>
+  <meta name="description" content="A self-guided San Mateo driving tour: 25 stops from Seal Point to Hillsdale, including where YouTube, Napster and PlayStation got their start." />
   <link rel="canonical" href="https://sanmateolocal.com/san-mateo-driving-tour.html" />
   <meta name="theme-color" content="#17323A" />
   <meta property="og:type" content="website" />
@@ -48,7 +48,7 @@
   .leg{color:var(--soft);font-size:.95rem;margin:.2rem 0 0}
   .stop{margin:1.8rem 0}
   .stop h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin:0 0 .1rem;line-height:1.2}
-  .stop h3 .n{display:inline-flex;align-items:center;justify-content:center;min-width:1.75rem;height:1.75rem;border-radius:50%;background:var(--clay);color:#fff;font:800 .82rem Inter,sans-serif;margin-right:.45rem;vertical-align:.15rem}
+  .stop h3 .n{display:inline-flex;align-items:center;justify-content:center;min-width:1.75rem;height:1.75rem;border-radius:50%;background:#A5492B;color:#fff;font:800 .82rem Inter,sans-serif;margin-right:.45rem;vertical-align:.15rem}
   .star{font:700 .72rem Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--btn);color:#fff;border-radius:999px;padding:.15rem .55rem;margin-left:.4rem;vertical-align:.25rem}
   .addr{font-size:.85rem;color:var(--soft);font-weight:600;letter-spacing:.03em;margin:0 0 .5rem}
   .stop p{margin:.45rem 0}
@@ -91,7 +91,7 @@
   .stop::after{content:"";display:block;clear:both}
   ul.games{margin:.4rem 0 .6rem;padding-left:1.1rem}
   ul.games li{margin:.2rem 0}
-  .photo{font:700 .72rem Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--clay);color:#fff;border-radius:999px;padding:.15rem .55rem;margin-left:.4rem;vertical-align:.25rem;white-space:nowrap}
+  .photo{font:700 .72rem Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:#A5492B;color:#fff;border-radius:999px;padding:.15rem .55rem;margin-left:.4rem;vertical-align:.25rem;white-space:nowrap}
   .star,.photo{display:inline-block;white-space:nowrap;line-height:1.5}
   .intro p{margin:.6rem 0;font-size:1.02rem}
 
@@ -583,7 +583,7 @@
   var line=pts.map(function(p){return [p[1],p[2]];}); line.push(line[0]);
   L.polyline(line,{color:'#17323A',weight:2,opacity:.55,dashArray:'5 6'}).addTo(map);
   pts.forEach(function(p,i){
-    var icon=L.divIcon({className:'',html:'<div class="pin" style="background:'+colors[p[3]]+'">'+(i+1)+'</div>',iconSize:[26,26],iconAnchor:[13,13]});
+    var icon=L.divIcon({className:'',html:'<div class="pin" style="background:'+colors[p[3]]+'">'+(i+1)+'</div>',iconSize:[26,26],iconAnchor:(i===21?[0,13]:i===22?[26,13]:[13,13])});
     L.marker([p[1],p[2]],{icon:icon,title:(i+1)+'. '+p[0]}).addTo(map).bindPopup('<strong>'+(i+1)+'. '+p[0]+'</strong><br><a href="#stop-'+(i+1)+'">Go to this stop</a>');
   });
   var all=L.latLngBounds(line), dt=L.latLngBounds(line.slice(5,13));
@@ -594,8 +594,8 @@
 <script>
 (function(){
   var links=[].slice.call(document.querySelectorAll('.legnav a[href^="#leg-"]'));
-  var heads=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
-  function mark(){var y=window.scrollY+90,cur=-1;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});links.forEach(function(a,i){a.classList.toggle('on',i===cur);});}
+  var last=-2;var heads=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function mark(){var y=window.scrollY+90,cur=-1;heads.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)cur=i;});links.forEach(function(a,i){a.classList.toggle('on',i===cur);});if(cur!==last){last=cur;var a=links[cur],n=a&&a.parentNode;if(a&&n)n.scrollLeft=a.offsetLeft-n.offsetLeft-n.clientWidth/2+a.offsetWidth/2;}}
   window.addEventListener('scroll',mark,{passive:true});mark();
 })();
 </script>

@@ -949,7 +949,7 @@
     }
     input.addEventListener('input',apply);
     // ?q=Talbot's opens the page already filtered to one place (used by the driving tour)
-    try{var q0=new URLSearchParams(location.search).get('q');if(q0){input.value=q0;apply();input.scrollIntoView({block:'start'});}}catch(e){}
+    try{var q0=new URLSearchParams(location.search).get('q');if(q0){input.value=q0;apply();var ex=cards.filter(function(c){var h=c.querySelector('h3');return h&&h.textContent.trim().toLowerCase()===q0.trim().toLowerCase();});if(ex.length){cards.forEach(function(c){c.style.display=ex.indexOf(c)>-1?'':'none';});count.textContent=ex.length+' of '+total+(total===1?' place':' places');}input.scrollIntoView({block:'start'});}}catch(e){}
   })();
   </script>
 
