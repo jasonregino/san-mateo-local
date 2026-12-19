@@ -99,6 +99,7 @@
     .listing-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.3rem; padding:2.5rem 0 1rem; }
     .listing { border:1.5px solid var(--ink); border-top:4px solid var(--bay-deep); background:var(--card); box-shadow:0 2px 6px -3px rgba(34,29,22,0.16); padding:1.4rem 1.4rem 1.5rem; display:flex; flex-direction:column; transition:transform 0.18s ease, box-shadow 0.18s ease; }
     .listing:hover { transform:translateY(-4px); box-shadow:0 16px 34px -20px rgba(34,29,22,0.45); }
+    .listing.tour-card { border:2px solid var(--bay); }
     .listing.featured { background:#FBE7DC; border:2px solid var(--clay); box-shadow:0 8px 28px -8px rgba(194,91,58,0.55); overflow:hidden; }
     [data-theme="dark"] .listing.featured { background:#3A2A1C; }
     .listing.featured:hover { box-shadow:0 22px 46px -14px rgba(194,91,58,0.62); }
@@ -243,6 +244,20 @@
   <main class="wrap">
     <p class="no-results" id="noResults"></p>
     <div class="listing-grid">
+      <article class="listing reveal tour-card" data-bucket="family-culture" data-kw="tour self-guided driving walking history then and now">
+        <span class="l-type">Self-Guided Tour</span>
+        <h3><a href="/san-mateo-driving-tour.html">San Mateo Then and Now: A Driving Tour</a></h3>
+        <p class="l-meta">Starts and ends at Seal Point Park &middot; about 19 miles</p>
+        <p class="l-desc">A self-guided drive through the San Mateo you remember and the one it&#39;s becoming: 25 stops, from Coyote Point&#39;s lost amusement park to the corners where YouTube and PlayStation got their start. Bring your parents or grandparents.</p>
+        <div class="l-acts"><a class="act" href="/san-mateo-driving-tour.html">See the tour</a></div>
+      </article>
+      <article class="listing reveal tour-card" data-bucket="family-culture" data-kw="tour self-guided driving walking history then and now">
+        <span class="l-type">Self-Guided Tour</span>
+        <h3><a href="/downtown-walking-tour.html">Historic Downtown San Mateo: A Walking Tour</a></h3>
+        <p class="l-meta">Downtown &middot; on foot</p>
+        <p class="l-desc">A self-guided stroll past the Wisnom buildings, the Benjamin Franklin Hotel, old City Hall and B Street&#39;s old storefronts.</p>
+        <div class="l-acts"><a class="act" href="/downtown-walking-tour.html">See the tour</a></div>
+      </article>
       <article class="listing reveal" data-bucket="parks-trails" data-h="480~1140|1920~2580|3360~4020|4800~5460|6240~6900|7680~8340|9120~9780" data-kw="walk run bike dog-friendly views">
         <span class="l-pick">&#9733; Local&#39;s pick</span>
         <span class="l-type">Trail</span>
