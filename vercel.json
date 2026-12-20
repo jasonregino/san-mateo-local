@@ -150,5 +150,11 @@
       "destination": "/local-services.html",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/:path([^.]+)",
+      "destination": "/:path.html"
+    }
   ]
 }
