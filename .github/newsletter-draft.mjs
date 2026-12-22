@@ -266,6 +266,23 @@ function buildBody({ posts, events, news, council, buzz = [], openings = [], ws 
   }
   // The sign-up gift, in every issue: Buttondown's free plan can't send a custom welcome email.
   L.push(`New here? [Grab your free San Mateo Puzzle Pack](${SITE}/downloads/san-mateo-puzzle-pack.pdf), three printable word searches with answer keys.`, '');
+  // Standing ask for locals' photos. The prompt follows the month so it never reads stale.
+  const PHOTO_PROMPTS = [
+    'A crisp January morning at Central Park, or the first new spot you tried this year?',
+    'Rainy-day downtown, a cozy cafe window, or the bay after a storm?',
+    'Spring blossoms in your neighborhood, or the Japanese Garden starting to bloom?',
+    'Wildflowers at Sugarloaf, a sunny patio, or a favorite storefront?',
+    'Sunset at Coyote Point, a farmers market haul, or your favorite taco truck?',
+    'The County Fair, a summer evening downtown, or a Little League game?',
+    'Fourth of July, the beach at Coyote Point, or a long summer night out?',
+    'An outdoor concert, a late-summer sunset, or the view from the top of Sugarloaf?',
+    'Back-to-school mornings, a sunset walk, or a shop you love?',
+    'Fall colors, Halloween porches, or a cozy spot for a warm drink?',
+    'Leaves on the ground at Central Park, a Thanksgiving table at a local spot, or a misty bay morning?',
+    'Holiday lights in your neighborhood, a festive storefront, or a winter walk by the bay?',
+  ];
+  L.push('## Got a photo of San Mateo?');
+  L.push(`${PHOTO_PROMPTS[new Date().getMonth()]} Hit reply and attach it, and tell me how you'd like to be credited (first name, Instagram handle, or no credit). I pick a few for our [locals' gallery](${SITE}/photos.html).`, '');
   L.push('## Think you know your hometown?');
   L.push(`Twenty questions, no Googling. [Take the quiz](${SITE}/quiz.html).`, '');
   L.push("That's the week. Thanks for reading, and feel free to reply anytime. I read every one.", '');

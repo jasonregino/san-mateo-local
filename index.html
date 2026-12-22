@@ -313,6 +313,11 @@
     .involve-card h3 { font-size: 1.45rem; margin-bottom: 0.5rem; }
     .involve-card p { color: var(--ink-soft); margin-bottom: 1.3rem; }
     @media (max-width: 760px) { .involve .wrap { grid-template-columns: 1fr; } }
+    .involve-card.share-card { grid-column: 1 / -1; border-top-color: var(--clay); display: grid; grid-template-columns: 1fr 1.2fr; gap: 1.6rem; align-items: center; }
+    .share-card .share-pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; align-items: start; }
+    .share-card .share-pics img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1.5px solid var(--ink); }
+    .share-card .share-pics a:hover img { opacity: .9; }
+    @media (max-width: 760px) { .involve-card.share-card { grid-template-columns: 1fr; } }
     @media (max-width: 760px) { .news .wrap { grid-template-columns: 1fr; gap: 1.5rem; } }
 
     /* ===== Footer ===== */
@@ -810,9 +815,22 @@
       <div class="involve-card reveal">
         <p class="label">For locals</p>
         <h3>What's your favorite spot?</h3>
-        <p>Locals run this guide. <a href="suggest.html" style="color:var(--bay); font-weight:600;">Got a favorite? Vote on the Best Of &rarr;</a> Or snap a photo at a favorite spot and tag @sanmateolocal on Instagram, and we'll share it. Want it in our <a href="photos.html" style="color:var(--bay); font-weight:600;">locals' gallery</a>? Send it our way.</p>
+        <p>Locals run this guide. <a href="suggest.html" style="color:var(--bay); font-weight:600;">Got a favorite? Vote on the Best Of &rarr;</a> Tell us the burrito, the coffee or the barber you'd send a friend to. A person reads every pick, and no business can pay its way on.</p>
         <a class="btn btn-sun" href="suggest.html">Vote on the Best Of</a>
-        <a class="btn btn-outline" href="photos.html#share" style="margin-left:.5rem;">Share your photos</a>
+      </div>
+      <div class="involve-card share-card reveal">
+        <div>
+          <p class="label">Share your photos</p>
+          <h3>Got a great shot of San Mateo?</h3>
+          <p>A favorite storefront, a sunset at the bay, Cruise Night, a night out downtown. Send it in and we'll feature it in our <a href="photos.html" style="color:var(--bay); font-weight:600;">locals' gallery</a> with your name or Instagram handle. On Instagram? Tag @sanmateolocal and we'll share it there too.</p>
+          <a class="btn btn-bay" href="photos.html#share">Send us a photo</a>
+          <a class="btn btn-outline" href="photos.html" style="margin-left:.5rem;">See the gallery</a>
+        </div>
+        <div class="share-pics">
+          <a href="photos.html"><img src="images/home-share-1.jpg" alt="A red 1957 Chevy Bel Air at San Mateo Cruise Night" loading="lazy" width="480" height="360"></a>
+          <a href="photos.html"><img src="images/home-share-2.jpg" alt="The tea house and a red Japanese maple in Central Park" loading="lazy" width="480" height="360"></a>
+          <a href="photos.html"><img src="images/home-share-3.jpg" alt="The lawn and big trees at Central Park" loading="lazy" width="480" height="360"></a>
+        </div>
       </div>
     </div>
   </section>
