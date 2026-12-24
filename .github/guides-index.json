@@ -1,5 +1,11 @@
 [
  {
+  "slug": "storm-season-in-san-mateo",
+  "kicker": "Guide",
+  "date": "2026-12-23",
+  "updated": null
+ },
+ {
   "slug": "san-mateo-tech-hometown",
   "kicker": "Around Town",
   "date": "2026-12-17",
@@ -237,7 +243,7 @@
   "slug": "whats-changing-in-san-mateo-january-2027",
   "kicker": "Local News",
   "date": "2026-12-01",
-  "updated": null
+  "updated": "2026-12-23"
  },
  {
   "slug": "whats-being-built-in-san-mateo",
