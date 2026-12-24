@@ -2,12 +2,6 @@
  "_about": "Site updates that are NOT blog posts (new pages, features, memorial additions). The Thursday newsletter draft lists entries dated within the last 10 days under 'New on San Mateo Local'. Add one whenever a non-post page or feature ships; check-site.mjs warns when a new page has no entry.",
  "updates": [
   {
-   "date": "2026-12-23",
-   "title": "What's Changing in January: El Camino Real lane closures added",
-   "url": "https://sanmateolocal.com/whats-changing-in-san-mateo-january-2027.html",
-   "line": "El Camino Real drops to one lane each way through April, with left turns banned at seven cross streets."
-  },
-  {
    "date": "2026-12-18",
    "title": "San Mateo Then and Now: a self-guided driving tour",
    "url": "https://sanmateolocal.com/san-mateo-driving-tour.html",

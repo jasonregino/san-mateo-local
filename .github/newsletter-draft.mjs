@@ -224,7 +224,9 @@ function buildBody({ posts, events, news, council, buzz = [], openings = [], ws 
     L.push('## New on San Mateo Local');
     for (const o of openings) L.push(`- **${o.name}**: ${o.blurb} [Take a look](${o.url})`);
     for (const p of posts) L.push(`- [${p.title}](${p.url})${p.dek ? `. ${p.dek}` : ''}`);
-    for (const u of updates) L.push(`- [${u.title}](${u.url}). ${u.line}`);
+    // Skip a site update whose page is already listed as a post this week (no double listing).
+    const postUrls = new Set(posts.map(p => p.url.split('?')[0]));
+    for (const u of updates) if (!postUrls.has(u.url.split('?')[0])) L.push(`- [${u.title}](${u.url}). ${u.line}`);
     L.push('');
   }
 
