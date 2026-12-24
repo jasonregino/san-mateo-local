@@ -384,5 +384,9 @@
     }catch(e){}
   })();
   </script>
+<script>
+/* Sample page: placeholder links show a short note instead of doing nothing */
+(function(){var t;document.addEventListener('click',function(e){var a=e.target.closest('a[href="#"]');if(!a)return;e.preventDefault();var n=document.getElementById('sample-note');if(!n){n=document.createElement('div');n.id='sample-note';n.setAttribute('role','status');n.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 32px);background:#1d2b2f;color:#fff;padding:.75rem 1.1rem;border-radius:10px;font:500 15px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);z-index:9999;text-align:center';document.body.appendChild(n);}n.textContent='This is a sample page. On a real Premium page, this goes to the business\'s own link.';n.style.display='block';clearTimeout(t);t=setTimeout(function(){n.style.display='none';},3200);});})();
+</script>
 </body>
 </html>
