@@ -90,7 +90,7 @@
   <script>(function(){try{document.documentElement.classList.add('js');var s=localStorage.getItem('sml-theme');var t=s||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
 <body>
-<!-- BUZZ-FRESH: added=2026-12-21 events=2 -->
+<!-- BUZZ-FRESH: added=2026-12-31 events=2 -->
   <div style="background:var(--paper-2); border-bottom:1px solid var(--line); font-size:0.82rem; text-align:center; padding:0.5rem 1rem;"><a href="for-business-owners.html" style="color:var(--ink-soft);">Own a San Mateo business? <strong style="color:var(--bay-deep);">Get on the guide &rarr;</strong></a></div>
   <div style="background:var(--paper); border-bottom:1px solid var(--line); font-size:0.8rem; text-align:center; padding:0.4rem 1rem; color:var(--ink-soft);">Now featuring <strong class="bizcount" style="color:var(--bay-deep); font-weight:700;">1,101</strong> local, independent San Mateo businesses and counting</div>
   <script>fetch('/concierge-data.json').then(function(r){return r.json();}).then(function(d){var n=d&&(d.localCount||(d.places&&d.places.length));if(n)document.querySelectorAll('.bizcount').forEach(function(e){e.textContent=n.toLocaleString();});}).catch(function(){});</script>
@@ -139,11 +139,11 @@
       <button class="chip" data-f="Featured"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Featured</button>
       <button class="chip" data-f="New &amp; Verified"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> New & Verified</button>
       <button class="chip" data-f="City News"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> City News</button>
-      <button class="chip" data-f="Menu"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Menu</button>
       <button class="chip" data-f="Live Music"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> Live Music</button>
       <button class="chip" data-f="Arts"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Arts</button>
       <button class="chip" data-f="Deal"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> Deal</button>
       <button class="chip" data-f="Happy Hour"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Happy Hour</button>
+      <button class="chip" data-f="Menu"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Menu</button>
       <button class="chip" data-f="Event"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Event</button>
     </div>
     <div class="buzz-grid">
@@ -199,7 +199,7 @@
         </a>
         <a class="bcard" href="/business/shipman-swim-school.html" data-type="New &amp; Verified" style="--tc:#2E7D32; animation-delay:0.25s;">
           
-          <div class="bcard-top"><span class="pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> New &amp; Verified</span><span class="fresh">Added Dec 14</span></div>
+          <div class="bcard-top"><span class="pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> New &amp; Verified</span></div>
           
           <h3>Shipman Swim School</h3>
           <p class="meta">On W 20th Ave</p>
@@ -209,7 +209,7 @@
         </a>
         <a class="bcard" href="/business/house-glow-cleaning.html" data-type="New &amp; Verified" style="--tc:#2E7D32; animation-delay:0.30000000000000004s;">
           
-          <div class="bcard-top"><span class="pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> New &amp; Verified</span><span class="fresh">Added Dec 14</span></div>
+          <div class="bcard-top"><span class="pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> New &amp; Verified</span></div>
           
           <h3>House Glow Cleaning</h3>
           <p class="meta">On Concar Dr</p>
@@ -219,7 +219,7 @@
         </a>
         <a class="bcard" href="/business/woofers-dog-spa.html" data-type="New &amp; Verified" style="--tc:#2E7D32; animation-delay:0.35000000000000003s;">
           
-          <div class="bcard-top"><span class="pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> New &amp; Verified</span></div>
+          <div class="bcard-top"><span class="pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> New &amp; Verified</span><span class="fresh">Added Dec 20</span></div>
           
           <h3>Woofers Dog Spa</h3>
           <p class="meta">Comes to your home</p>
@@ -229,7 +229,7 @@
         </a>
         <a class="bcard" href="/business/precision-tree-care.html" data-type="New &amp; Verified" style="--tc:#2E7D32; animation-delay:0.4s;">
           
-          <div class="bcard-top"><span class="pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> New &amp; Verified</span></div>
+          <div class="bcard-top"><span class="pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> New &amp; Verified</span><span class="fresh">Added Dec 21</span></div>
           
           <h3>Precision Tree Care Inc.</h3>
           <p class="meta">Comes to you</p>
@@ -237,24 +237,24 @@
           <div class="likes" data-like="precision-tree-care"><span role="button" tabindex="0" class="heart" aria-pressed="false" title="Tap to like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.1 5 2.9 1.4-1.8 2.9-2.9 5-2.9 3.8 0 6.1 3.8 4.6 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="lbl">Picked by a local</span></span></div>
           <span class="go">Take a look &rarr;</span>
         </a>
-        <a class="bcard" href="https://www.cityofsanmateo.org/" data-type="City News" style="--tc:#17323A; animation-delay:0.45s;">
+        <a class="bcard" href="san-mateo-flood-december-2026.html" data-type="City News" style="--tc:#17323A; animation-delay:0.45s;">
           
-          <div class="bcard-top"><span class="pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> City News</span><span class="fresh">Added Dec 15</span></div>
+          <div class="bcard-top"><span class="pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> City News</span><span class="new-badge" data-new-until="2027-01-07">New</span></div>
+          
+          <h3>After the December 29 Flood</h3>
+          <p class="meta">Citywide · Who to call, help, sandbags</p>
+          <p class="d">More than 2.5 inches of rain fell in three hours and the City declared a local emergency. Who to call, help for flooded homes and free sandbags.</p>
+          
+          <span class="go">Take a look &rarr;</span>
+        </a>
+        <a class="bcard" href="https://www.cityofsanmateo.org/" data-type="City News" style="--tc:#17323A; animation-delay:0.5s;">
+          
+          <div class="bcard-top"><span class="pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> City News</span></div>
           
           <h3>Nicole Fernandez Is San Mateo's 2027 Mayor</h3>
           <p class="meta">City Hall · Selected Dec 7</p>
           <p class="d">The City Council picked Nicole Fernandez as Mayor and Danielle Cwirko-Godycki as Deputy Mayor. Seema Patel joins the Council for District 3.</p>
           
-          <span class="go">Take a look &rarr;</span>
-        </a>
-        <a class="bcard bcard-span" href="/business/rise-woodfire-pizza-rotisserie.html" data-type="Menu" style="--tc:#8A6D3B; animation-delay:0.5s;">
-          
-          <div class="bcard-top"><span class="pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Menu</span></div>
-          <img class="bcard-logo" src="/images/logos/rise-woodfire-logo.jpg" alt="Rise Woodfire Pizza &amp; Rotisserie" loading="lazy">
-          <h3>Rise Woodfire Pizza &amp; Rotisserie</h3>
-          <p class="meta">At the train station</p>
-          <p class="d">Rise Woodfire is offering holiday meal packages this season: a Holiday Turkey Feast, a Holiday Prime Rib Feast, and a Woodfire Holiday Feast. Contact Rise for details and ordering.</p>
-          <div class="likes" data-like="rise-woodfire-pizza-rotisserie"><span role="button" tabindex="0" class="heart" aria-pressed="false" title="Tap to like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.1 5 2.9 1.4-1.8 2.9-2.9 5-2.9 3.8 0 6.1 3.8 4.6 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="lbl">Picked by a local</span></span></div>
           <span class="go">Take a look &rarr;</span>
         </a>
         <a class="bcard" href="eat-drink.html" data-type="Live Music" style="--tc:#2E7D8A; animation-delay:0.55s;">
@@ -355,16 +355,6 @@
           <p class="meta">224 E 3rd Ave</p>
           <p class="d">15% off when you spend $15 or more. Mention the code DSMA.</p>
           <div class="likes" data-like="3-bees-coffee"><span role="button" tabindex="0" class="heart" aria-pressed="false" title="Tap to like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.1 5 2.9 1.4-1.8 2.9-2.9 5-2.9 3.8 0 6.1 3.8 4.6 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="lbl">Picked by a local</span></span></div>
-          <span class="go">Take a look &rarr;</span>
-        </a>
-        <a class="bcard" href="/business/porterhouse.html" data-type="Menu" style="--tc:#8A6D3B; animation-delay:0.6s;">
-          
-          <div class="bcard-top"><span class="pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; flex:none;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> Menu</span></div>
-          
-          <h3>Porterhouse</h3>
-          <p class="meta">164 S B St</p>
-          <p class="d">Open Christmas Eve and Christmas Day, 1 to 8:30pm.</p>
-          <div class="likes" data-like="porterhouse"><span role="button" tabindex="0" class="heart" aria-pressed="false" title="Tap to like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.2 4.5 7 4.5c2.1 0 3.6 1.1 5 2.9 1.4-1.8 2.9-2.9 5-2.9 3.8 0 6.1 3.8 4.6 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="lbl">Picked by a local</span></span></div>
           <span class="go">Take a look &rarr;</span>
         </a>
         <a class="bcard" href="/business/naya-dessert-cafe.html" data-type="Menu" style="--tc:#8A6D3B; animation-delay:0.6s;">
