@@ -58,6 +58,7 @@
     footer a{color:var(--ink-soft);text-decoration:none}
     footer a:hover{color:var(--bay)}
     footer .fnav a{margin-right:1rem}
+    @media (max-width:520px){.brand span,nav a{white-space:nowrap} .brand span{font-size:1.05rem} nav a{font-size:.82rem;margin-left:.75rem}}
   </style>
   <style>
     .feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.4rem 1.5rem 1.5rem;margin:1.6rem 0}
@@ -65,7 +66,7 @@
     .feat h2{border:0;margin:.6rem 0 .2rem;padding:0;font-size:1.6rem}
     .feat .when{color:var(--clay);font-weight:700;font-size:.9rem;margin:0 0 .4rem}
     .feat figure{margin:1rem 0 0}
-    .feat figure a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+    .feat figure > a{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
     .feat figure img{display:block;width:100%;height:auto}
     .feat figcaption{font-size:.88rem;color:var(--ink-soft);margin-top:.5rem}
     .two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
@@ -142,7 +143,7 @@
 
       <div class="price">
         <h2>$149, one time</h2>
-        <p>That covers all three: the homepage card and the pin for 30 days, and the story page for good. We write it, you approve it. You never touch a keyboard.</p>
+        <p>That covers all three: the homepage card and the pin for 30 days, and the story page for good. We write it, you approve it.</p>
         <a class="btn" href="for-business-owners.html#spotlight">Feature my business &rarr;</a>
       </div>
       <p class="after">After 30 days, the homepage card and the pin come off, and your story stays. Want to keep your spot at the top of your category? Add a <a href="for-business-owners.html#compare">Featured Listing</a> for $39 a month.</p>

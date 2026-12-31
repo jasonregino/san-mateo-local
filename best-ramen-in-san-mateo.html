@@ -276,12 +276,12 @@
       <p style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:1.2rem; margin-bottom:0.7rem;">Where your Spotlight shows up</p>
       <p style="color:var(--ink-soft); margin:0.3rem 0;"><strong>1 &middot; A 30-day feature card on the homepage</strong>, where locals land first. <a href="images/spotlight-demo/homepage-card.jpg" class="lb-link" data-cap="The Business Spotlight card on the homepage. This is Takahashi Market&rsquo;s." style="color:var(--bay-deep); font-weight:600;">See where it goes &rarr;</a></p>
       <p style="color:var(--ink-soft); margin:0.3rem 0;"><strong>2 &middot; Pinned to the top of your category page</strong>, with a Featured badge, for 30 days. <a href="images/spotlight-demo/category-pin.jpg" class="lb-link" data-cap="Takahashi Market pinned to the top of the Shopping page, with the Featured banner." style="color:var(--bay-deep); font-weight:600;">See where it goes &rarr;</a></p>
-      <p style="color:var(--ink-soft); margin:0.3rem 0;"><strong>3 &middot; This permanent story page</strong>, on its own clean URL, built to be found in Google long after. See real ones: <a href="images/spotlight-demo/story-takahashi.jpg" class="lb-link" data-cap="Takahashi Market&rsquo;s story page. Read it at sanmateolocal.com/spotlight-takahashi-market" style="color:var(--bay-deep); font-weight:600;">Takahashi Market &rarr;</a> &middot; <a href="images/spotlight-demo/story-rise.jpg" class="lb-link" data-cap="Rise Woodfire&rsquo;s story page. Read it at sanmateolocal.com/rise-woodfire-train-station-brunch" style="color:var(--bay-deep); font-weight:600;">Rise Woodfire &rarr;</a></p>
+      <p style="color:var(--ink-soft); margin:0.3rem 0;"><strong>3 &middot; This permanent story page</strong>, on its own clean URL, built to be found in Google long after. See real ones: <a href="images/spotlight-demo/story-takahashi.jpg" class="lb-link" data-cap="Takahashi Market&rsquo;s story page. &lt;a href=&quot;spotlight-takahashi-market.html&quot; style=&quot;color:#F6C445;font-weight:700&quot;&gt;Read the full story &amp;rarr;&lt;/a&gt;" style="color:var(--bay-deep); font-weight:600;">Takahashi Market &rarr;</a> &middot; <a href="images/spotlight-demo/story-rise.jpg" class="lb-link" data-cap="Rise Woodfire&rsquo;s story page. &lt;a href=&quot;rise-woodfire-train-station-brunch.html&quot; style=&quot;color:#F6C445;font-weight:700&quot;&gt;Read the full story &amp;rarr;&lt;/a&gt;" style="color:var(--bay-deep); font-weight:600;">Rise Woodfire &rarr;</a></p>
     </div>
     <div class="locals-cta" style="margin:1.6rem 0 1.5rem; padding:1.4rem 1.6rem; background:var(--paper-2); border:1px solid var(--line); border-radius:12px; font-size:1rem; text-align:center;">
       <strong style="font-size:1.15rem;">Want a feature like this for your business?</strong>
       <p style="color:var(--ink-soft); margin:0.5rem 0 1rem;">We write it from your answers. $149, one time, and the story stays up for good. <a href="spotlight-whats-included.html" style="color:var(--bay-deep); font-weight:600;">See everything that&#39;s included &rarr;</a></p>
-      <a href="for-business-owners.html#feature" style="display:inline-block; background:var(--clay); color:#fff; font-weight:700; padding:0.8rem 1.6rem; border-radius:8px;">Start your Business Spotlight &rarr;</a>
+      <a href="for-business-owners.html#spotlight" style="display:inline-block; background:var(--clay); color:#fff; font-weight:700; padding:0.8rem 1.6rem; border-radius:8px;">Start your Business Spotlight &rarr;</a>
     </div>
     <a class="back" href="for-business-owners.html#feature">&larr; Back to features</a>
   </article>
@@ -313,16 +313,17 @@
   .lb.open{display:flex;}
   .lb figure{margin:0;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;gap:.7rem;}
   .lb img{max-width:100%;max-height:calc(100vh - 7rem);object-fit:contain;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff;}
+  .lb .lb-full{color:#F6C445;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;text-align:center;}
   .lb figcaption{color:#F5EFE4;font-family:'Inter',sans-serif;font-size:.95rem;text-align:center;}
   .lb button{position:absolute;top:.8rem;right:1rem;background:#F5EFE4;color:#17323A;border:0;border-radius:999px;width:2.6rem;height:2.6rem;font-size:1.5rem;line-height:1;cursor:pointer;}
   .lb button:focus-visible{outline:3px solid #F6C445;outline-offset:2px;}
 </style>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Preview"><button type="button" aria-label="Close preview">&times;</button><figure><img alt="" /><figcaption></figcaption></figure></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Preview"><button type="button" aria-label="Close preview">&times;</button><figure><img alt="" /><figcaption></figcaption><a class="lb-full" href="#" target="_blank" rel="noopener">Open full size &#8599;</a></figure></div>
 <script>
 (function(){
   var lb=document.getElementById('lb'),img=lb.querySelector('img'),cap=lb.querySelector('figcaption'),btn=lb.querySelector('button'),last=null;
   function close(){lb.classList.remove('open');document.body.style.overflow='';if(last)last.focus();}
-  document.querySelectorAll('.lb-link').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();last=a;img.src=a.getAttribute('href');var c=a.getAttribute('data-cap')||'';cap.innerHTML=c;img.alt=cap.textContent;lb.classList.add('open');document.body.style.overflow='hidden';btn.focus();});});
+  document.querySelectorAll('.lb-link').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();last=a;img.src=a.getAttribute('href');lb.querySelector('.lb-full').href=a.getAttribute('href');var c=a.getAttribute('data-cap')||'';cap.innerHTML=c;img.alt=cap.textContent;lb.classList.add('open');document.body.style.overflow='hidden';btn.focus();});});
   btn.addEventListener('click',close);
   lb.addEventListener('click',function(e){if(e.target===lb)close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
