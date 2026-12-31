@@ -631,10 +631,11 @@
           </div>
         </div>
         <div class="spot-card spot-cta" style="flex:1 1 320px; background:var(--paper-2); border:2px dashed var(--bay); border-radius:14px; padding:1.7rem 1.9rem; display:flex; flex-direction:column;">
+          <img src="images/spotlight-your-business.jpg" alt="Illustration of a local storefront with a sign that says Your Business Here" loading="lazy" style="display:block; width:calc(100% + 3.8rem); max-width:none; aspect-ratio:9/5; height:auto; object-fit:cover; margin:-1.7rem -1.9rem 1.2rem; border-radius:12px 12px 0 0;" />
           <p style="font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--bay); font-weight:800; margin-bottom:.4rem;">For local business owners</p>
-          <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; margin-bottom:.6rem;">Put your business in the Spotlight</h2>
+          <h2 style="font-family:'Cormorant Garamond',serif; font-size:1.8rem; margin-bottom:.6rem;">Spotlight your business</h2>
           <p style="color:var(--ink-soft);">We sit down with you and write a real story about your business, then feature it right here on the homepage and pin you to the top of your category for 30 days. Your story page stays up for good, so locals and Google keep finding it.</p>
-          <p style="margin-top:.9rem; font-size:.92rem; color:var(--ink);"><strong>$149, one time.</strong> We write it, you approve it.</p>
+          <p style="margin-top:.9rem; font-size:.92rem; color:var(--ink);">We write it, you approve it.</p>
           <div style="margin-top:auto; padding-top:1rem;">
             <a href="for-business-owners.html#spotlight" style="color:var(--bay); font-weight:700;">Feature my business &rarr;</a> <span style="color:var(--ink-soft);">&middot;</span> <a href="spotlight-whats-included.html" style="color:var(--bay); font-weight:700;">See what&#39;s included &rarr;</a>
           </div>
@@ -644,7 +645,7 @@
         (function(){
           var track=document.getElementById('spotTrack');
           if(!track)return;
-          // Story cards rotate one at a time; the "Put your business in the Spotlight" card (.spot-cta) always shows.
+          // Story cards rotate one at a time; the "Spotlight your business" card (.spot-cta) always shows.
           var cards=[].slice.call(track.querySelectorAll('.spot-card:not(.spot-cta)'));
           if(cards.length<2)return;
           var off=0;
