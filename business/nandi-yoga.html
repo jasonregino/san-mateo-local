@@ -132,6 +132,16 @@
     .f-nav { display:flex; flex-direction:column; gap:0.4rem; }
     .f-nav a { font-size:0.92rem; color:var(--ink-soft); }
     .f-copy { width:100%; border-top:1px solid var(--line); margin-top:1.3rem; padding-top:1.3rem; font-size:0.8rem; color:var(--ink-soft); }
+    .cu-card { display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:12px; overflow:hidden; }
+    .cu-card + .cu-card { margin-top:0.8rem; }
+    .cu-flyer { display:block; background:var(--paper-2); padding:0.8rem; text-align:center; }
+    .cu-flyer img { width:100%; max-width:380px; height:auto; border-radius:6px; display:inline-block; }
+    .cu-txt { padding:1rem 1.1rem; display:flex; flex-direction:column; gap:0.3rem; }
+    .cu-k { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:700; color:var(--teal-deep); }
+    .cu-txt strong { font-family:'Cormorant Garamond',Georgia,serif; font-size:1.3rem; line-height:1.2; color:var(--ink); }
+    .cu-l { font-size:0.92rem; color:var(--ink); }
+    .cu-d { font-size:0.92rem; color:var(--ink-soft); line-height:1.45; }
+    .cu-go { font-size:0.9rem; font-weight:700; color:var(--teal-deep); margin-top:0.3rem; }
   </style>
   <script>(function(){try{document.documentElement.classList.add('js');var s=localStorage.getItem('sml-theme');var t=s||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
@@ -176,6 +186,14 @@
     <section class="blk">
       <h2>About Nandi Yoga</h2>
       <p>An established studio running more than sixty-five weekly classes across Iyengar, flow, restorative, prenatal, and kids' yoga since 2008.</p>
+    </section>
+
+    <section class="blk biz-coming">
+      <h2>Coming up</h2>
+      <div class="cu-card" data-end="2027-01-09"><div class="cu-txt"><span class="cu-k">Saturday, January 9 &middot; 1 to 4 PM</span><strong>Slow Your Roll: Winter Seasonal Balance</strong><span class="cu-l">Nandi Yoga, 309 8th Ave</span><span class="cu-d">Giselle Mari leads a therapy-ball rolling session paired with slow, meditative Yin Yoga. Balls are available to borrow at the studio.</span><a class="cu-go" href="/events.html">See all San Mateo events &rarr;</a></div></div>
+      <div class="cu-card" data-end="2027-01-10"><div class="cu-txt"><span class="cu-k">Sunday, January 10 &middot; 1:30 to 3:30 PM</span><strong>Inversion Immersion with Wendy Klein</strong><span class="cu-l">Nandi Yoga, 309 8th Ave</span><span class="cu-d">A workshop on handstand, forearm balance and headstand, using the wall and props. For students with some yoga experience. $50.</span><a class="cu-go" href="/events.html">See all San Mateo events &rarr;</a></div></div>
+      <div class="cu-card" data-end="2027-01-23"><div class="cu-txt"><span class="cu-k">Saturday, January 23 &middot; 1 to 3 PM</span><strong>The Art of Opening: Heart, Chest and Spine</strong><span class="cu-l">Nandi Yoga, 309 8th Ave</span><span class="cu-d">An intermediate Iyengar workshop with Sue Phan on backbends and chest opening, using chairs and props. $60.</span><a class="cu-go" href="/events.html">See all San Mateo events &rarr;</a></div></div>
+      <script>(function(){var n=new Date(),t=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');document.querySelectorAll('.cu-card[data-end]').forEach(function(c){if(c.getAttribute('data-end')<t)c.style.display='none';});var s=document.querySelector('.biz-coming');if(s&&!s.querySelector('.cu-card:not([style*="none"])'))s.style.display='none';})();</script>
     </section>
 
     <section class="blk"><h2>Good to know</h2><div class="chips"><span class="chip">Yoga</span><span class="chip">Downtown</span><span class="chip">Mid-range</span></div></section>
