@@ -448,6 +448,95 @@
   </div>
   <script>(function(){var e=document.getElementById('flood-alert');if(e&&new Date()>new Date(e.getAttribute('data-until')+'T23:59:59'))e.style.display='none';})();</script>
 
+  <!-- ===== Weather line (Jason 2026-12-31). Open-Meteo (current + rain) + NWS alerts, fetched in the visitor's browser, cached 15 min. Hidden until data loads. ===== -->
+  <style>
+    .wx{background:var(--paper-2);border-bottom:1.5px solid var(--line);font-family:'Inter',sans-serif;color:var(--ink);}
+    .wx[hidden]{display:none;}
+    .wx .wrap{display:flex;align-items:center;gap:.35rem .9rem;flex-wrap:wrap;padding-top:.6rem;padding-bottom:.6rem;font-size:.95rem;line-height:1.4;}
+    .wx a{color:inherit;text-decoration:none;}
+    .wx .wx-now{font-weight:700;}
+    .wx .wx-now b{font-size:1.05rem;}
+    .wx .wx-ic{display:inline-flex;align-items:center;justify-content:center;width:1.75em;height:1.75em;border-radius:50%;background:#5E7F8F;vertical-align:middle;margin-right:.15rem;}
+    [data-theme="dark"] .wx .wx-ic{background:transparent;width:auto;height:auto;}
+    .wx .wx-rain{color:var(--ink-soft);}
+    .wx .wx-rain strong{color:var(--ink);font-weight:700;}
+    .wx .wx-src{margin-left:auto;font-size:.72rem;color:var(--ink-soft);}
+    .wx .wx-src a{text-decoration:underline;text-underline-offset:2px;}
+    .wx .wx-alert{background:#B3261E;color:#fff;font-weight:800;padding:.28rem .7rem;border-radius:4px;font-size:.88rem;}
+    .wx .wx-alert:hover,.wx .wx-alert:focus-visible{background:#8E1D17;}
+    .wx a:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+    @media (max-width:560px){.wx .wx-src{margin-left:0;width:100%;}}
+  </style>
+  <div class="wx" id="wx" hidden>
+    <div class="wrap">
+      <span id="wx-alerts" style="display:contents"></span>
+      <a class="wx-now" id="wx-now" href="https://forecast.weather.gov/MapClick.php?lat=37.563&amp;lon=-122.3255" target="_blank" rel="noopener"></a>
+      <span class="wx-rain" id="wx-rain"></span>
+      <span class="wx-src">San Mateo weather &middot; <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> &amp; <a href="https://www.weather.gov/mtr/" target="_blank" rel="noopener">NWS</a></span>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var LAT=37.563, LON=-122.3255, KEY='sml-wx-v1', TTL=15*60*1000;
+    var box=document.getElementById('wx'); if(!box) return;
+    function desc(c, day){
+      if(c===0) return day?['☀️','Sunny']:['🌙','Clear'];
+      if(c===1||c===2) return day?['🌤️','Partly cloudy']:['☁️','Partly cloudy'];
+      if(c===3) return ['☁️','Cloudy'];
+      if(c===45||c===48) return ['🌫️','Foggy'];
+      if(c>=51&&c<=57) return ['🌦️','Drizzle'];
+      if(c===61||c===80) return ['🌦️','Light rain'];
+      if(c===63||c===81) return ['🌧️','Raining'];
+      if(c===65||c===82) return ['🌧️','Heavy rain'];
+      if(c===66||c===67) return ['🌧️','Freezing rain'];
+      if(c>=71&&c<=77||c===85||c===86) return ['🌨️','Snow'];
+      if(c>=95) return ['⛈️','Thunderstorms'];
+      return ['🌡️',''];
+    }
+    function inch(x){ if(x<0.05) return ''; return ', about '+(Math.round(x*10)/10)+' in'; }
+    function when(iso){
+      var d=new Date(iso), now=new Date();
+      var t=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles'}).replace(':00','');
+      var same=d.toLocaleDateString('en-US',{timeZone:'America/Los_Angeles'})===now.toLocaleDateString('en-US',{timeZone:'America/Los_Angeles'});
+      return same? t : d.toLocaleDateString('en-US',{weekday:'short',timeZone:'America/Los_Angeles'})+' '+t;
+    }
+    function render(w, alerts){
+      try{
+        var cur=w.current, dy=w.daily, ic=desc(cur.weather_code, cur.is_day===1);
+        document.getElementById('wx-now').innerHTML='<span class="wx-ic" aria-hidden="true">'+ic[0]+'</span> <b>'+Math.round(cur.temperature_2m)+'&deg;</b>'+(ic[1]?' &middot; '+ic[1]+' now':'');
+        var p0=dy.precipitation_probability_max[0], p1=dy.precipitation_probability_max[1];
+        var r='';
+        if(p0!=null) r+='Rain today: <strong>'+p0+'%</strong>'+(p0>=30?inch(dy.precipitation_sum[0]):'');
+        if(p1!=null) r+=' &middot; Tomorrow: <strong>'+p1+'%</strong>';
+        document.getElementById('wx-rain').innerHTML=r;
+        var RANK={Warning:0,Watch:1,Advisory:2,Statement:3};
+        function rk(e){var m=/(Warning|Watch|Advisory|Statement)$/.exec(e||'');return m?RANK[m[1]]:4;}
+        var list=(alerts||[]).slice().sort(function(x,y){return rk(x.event)-rk(y.event);}).slice(0,2);
+        var holder=document.getElementById('wx-alerts'); holder.innerHTML='';
+        list.forEach(function(a){
+          var el=document.createElement('a'); el.className='wx-alert';
+          el.textContent='\u26A0\uFE0F '+a.event+(a.ends||a.expires?' until '+when(a.ends||a.expires):'');
+          if(/flood|rain|storm|wind|surf|coastal/i.test(a.event)){ el.href='san-mateo-flood-december-2026.html'; }
+          else { el.href='https://alerts.weather.gov/search?point='+LAT+','+LON; el.target='_blank'; el.rel='noopener'; }
+          holder.appendChild(el);
+        });
+        box.hidden=false;
+      }catch(e){}
+    }
+    try{ var c=JSON.parse(sessionStorage.getItem(KEY)||'null'); if(c&&Date.now()-c.t<TTL){ render(c.w,c.a); return; } }catch(e){}
+    var wU='https://api.open-meteo.com/v1/forecast?latitude='+LAT+'&longitude='+LON+'&current=temperature_2m,weather_code,is_day&daily=precipitation_probability_max,precipitation_sum&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FLos_Angeles&forecast_days=2';
+    var aU='https://api.weather.gov/alerts/active?point='+LAT+','+LON;
+    var aP=fetch(aU,{headers:{'Accept':'application/geo+json'}}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+      if(!j||!j.features) return [];
+      var now=Date.now();
+      return j.features.map(function(f){return f.properties;}).filter(function(p){return p.status==='Actual' && p.messageType!=='Cancel' && new Date(p.ends||p.expires).getTime()>now;});
+    }).catch(function(){return [];});
+    fetch(wU).then(function(r){return r.json();}).then(function(w){
+      return aP.then(function(a){ render(w,a); try{sessionStorage.setItem(KEY,JSON.stringify({t:Date.now(),w:w,a:a}));}catch(e){} });
+    }).catch(function(){});
+  })();
+  </script>
+
   <!-- ===== Latest from the guide strip (auto-updated by scripts/build-blog.mjs) ===== -->
   <div class="hoods" id="latest">
     <div class="wrap">
