@@ -61,7 +61,7 @@ leads.sort((a, b) => b.days - a.days || b.lastDate.localeCompare(a.lastDate) || 
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
 const weekAgo = new Date(Date.now() - 7 * 86400000).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
 const nice = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-const top = leads.slice(0, 10);
+const top = leads.slice(0, Number(process.env.WARM_TOP) || 10); // WARM_TOP: manual-run input to scan the whole list
 
 // ---- Contact finder (2026-10-23, Jason: "copy-paste messages would be an immense help") ----
 // Reads each lead's own website (home + common contact pages) for a public email and an

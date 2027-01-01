@@ -8,7 +8,12 @@ name: Friday warm leads
 on:
   schedule:
     - cron: '7 15 * * 5'   # Fridays 15:07 UTC (~8am Pacific). Weekday only, no day-of-month.
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      top:
+        description: 'How many leads to look up and email (default 10)'
+        required: false
+        default: '10'
 
 permissions:
   contents: read
@@ -34,4 +39,5 @@ jobs:
           GA_TOKEN: ${{ steps.auth.outputs.access_token }}
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
           WARM_SKIP: ${{ secrets.WARM_SKIP }}
+          WARM_TOP: ${{ github.event.inputs.top || '10' }}
         run: node .github/warm-leads.mjs
