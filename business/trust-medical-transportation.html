@@ -132,6 +132,10 @@
     .f-nav { display:flex; flex-direction:column; gap:0.4rem; }
     .f-nav a { font-size:0.92rem; color:var(--ink-soft); }
     .f-copy { width:100%; border-top:1px solid var(--line); margin-top:1.3rem; padding-top:1.3rem; font-size:0.8rem; color:var(--ink-soft); }
+    .biz-photos .ph-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:0.9rem; }
+    .biz-photos figure { margin:0; }
+    .biz-photos img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:12px; border:1px solid var(--line); display:block; }
+    .biz-photos figcaption { color:var(--ink-soft); font-size:0.85rem; margin-top:0.4rem; line-height:1.4; }
   </style>
   <script>(function(){try{document.documentElement.classList.add('js');var s=localStorage.getItem('sml-theme');var t=s||'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 </head>
@@ -157,7 +161,7 @@
   <div class="hero">
     <div class="hero-inner">
       <a class="hero-back" href="/local-services.html">&larr; Local Services</a>
-      <div class="hero-mark" aria-hidden="true">T</div>
+      <img class="hero-logo" src="/images/logos/trust-medical-transportation-logo.jpg" alt="Trust Medical Transportation (TMT) logo" />
       <div class="hero-kicker">Gurney &amp; wheelchair transportation</div>
       <h1>Trust Medical Transportation (TMT)</h1>
       <div class="hero-loc">San Bruno, California &middot; serves San Mateo</div>
@@ -176,6 +180,13 @@
     <section class="blk">
       <h2>About Trust Medical Transportation (TMT)</h2>
       <p style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);margin-bottom:0.5rem;">In their own words</p><p>Trust Medical Transportation (TMT) is a direct gurney transportation provider, not a broker. Gurney transport first, with wheelchair and ambulatory medical transportation also available. Open 24/7, serving San Mateo and San Francisco from their base in San Bruno.</p>
+    </section>
+
+    <section class="blk biz-photos">
+      <h2>Photos</h2>
+      <div class="ph-grid">
+      <figure><a href="/images/gallery/trust-medical-transportation-fleet.jpg" target="_blank" rel="noopener"><img src="/images/gallery/trust-medical-transportation-fleet.jpg" alt="A row of white Trust Medical Transportation vans with the red TMT logo, parked in a lot" loading="lazy"></a><figcaption>The TMT fleet. Photo: Trust Medical Transportation</figcaption></figure>
+      </div>
     </section>
 
     <section class="blk"><h2>Good to know</h2><div class="chips"><span class="chip">Gurney transport</span><span class="chip">Wheelchair transport</span><span class="chip">Ambulatory rides</span><span class="chip">Open 24/7</span><span class="chip">Direct provider, not a broker</span></div></section>
